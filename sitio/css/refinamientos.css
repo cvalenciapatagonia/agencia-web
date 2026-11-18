@@ -314,15 +314,13 @@
 .rg-cap[data-guion="3"] .rg-ico svg{color:#1fa855}
 .rg-cap[data-guion="4"] .rg-ico svg{color:#3e5870}
 .rg-cap[data-guion="5"] .rg-ico svg{color:#d6249f}
-.rg-cap.vuela .rg-ico{opacity:0!important}
-.rg-vuelo{position:fixed;left:0;top:0;z-index:41;display:grid;place-items:center;border-radius:50%;background:#fff;pointer-events:none;
-  box-shadow:0 12px 26px -12px rgba(58,40,24,.6);will-change:transform;transform-origin:50% 50%}
-.rg-vuelo svg{width:56%;height:56%}
-.rg-vuelo-estela{position:fixed;z-index:40;pointer-events:none;overflow:visible}
-.rg-vuelo-estela path{fill:none;stroke:#3e5870;stroke-width:2;stroke-linecap:round;opacity:.55}
+.rg-cap.vuela .rg-ico{animation:ico-parte .5s cubic-bezier(.4,0,1,1) forwards}
+@keyframes ico-parte{0%{opacity:1;transform:scale(1)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(.35)}}
 .ri-llega{animation:ri-llega .55s var(--suave)}
-@keyframes ri-llega{0%{box-shadow:0 0 0 0 rgba(62,88,112,.55)}100%{box-shadow:0 0 0 14px rgba(62,88,112,0)}}
-@media (prefers-reduced-motion:reduce){.ri-llega{animation:none}}
+@keyframes ri-llega{0%{box-shadow:0 0 0 0 rgba(62,88,112,.6)}100%{box-shadow:0 0 0 16px rgba(62,88,112,0)}}
+.ri-llega svg{animation:ri-pop .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ri-pop{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ri-llega,.ri-llega svg{animation:none}}
 /* Índice abajo a la izquierda: arriba queda solo el ícono grande del capítulo; la pista se abre hacia arriba */
 .relato-activo .relato-indice{top:auto;bottom:5vh}
 .relato-activo .relato-indice .ri-pista{top:auto;bottom:calc(100% + 10px)}
@@ -364,3 +362,5 @@
 .rg-cap>*{width:100%;max-width:560px}
 .relato-activo .relato-guion .rg-cap{left:clamp(24px,2.4vw,64px);right:clamp(24px,2.4vw,64px)}
 .relato-activo .relato-indice .ri-pista{left:0;right:0;transform:none;margin-inline:auto;width:max-content}
+/* Altura estándar: todos los capítulos parten desde la misma línea (la del capítulo más alto, calculada en js) */
+.relato-activo .relato-guion .rg-cap{justify-content:flex-start;padding-top:var(--cap-desfase,0px)}

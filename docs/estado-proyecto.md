@@ -67,6 +67,12 @@
 > 1280×680, 1440×740, 1440×900, 1920×1080 y 2560×1300.
 > Centrado horizontal: el texto, el ícono y el índice quedan centrados en el sector crema (de 0 al borde de la foto, `--col2-izq`),
 > con márgenes iguales a izquierda y derecha en 1440, 1920 y 2560 de ancho; la pista del índice también va centrada.
+> **Cambio posterior (2026-11-17)**: se quitó la estela y el viaje del ícono (cruzaba la caja de descripción). Ahora el ícono grande se
+> encoge y desvanece en su lugar y, 0,3 s después, el botón del índice lo recibe con un rebote y un anillo. Sin elementos flotantes;
+> 143 fps medidos, sin errores de consola.
+> **Altura estándar (2026-11-17)**: los 6 capítulos parten a la misma altura, la del capítulo más alto (el 1) centrado en su zona; ya no
+> cambia de posición según el largo del texto. Se calcula en `fijarAlturaCapitulos` (`relato.js`, variable `--cap-desfase`) y se recalcula al
+> cambiar el tamaño. Verificado en 1280×680, 1440×740, 1440×900, 1920×1080 y 2560×1300.
 > Código: `vuelo`/`lanzarVuelo` en `sitio/js/relato.js`; estilos `.rg-ico`, `.rg-vuelo` en `css/relato-apps.css` y `css/refinamientos.css`.
 
 > **Ajustes de marca y contacto (2026-11-16)**: WhatsApp configurado (+56 9 5225 5580, en `sitio/js/config.js`);

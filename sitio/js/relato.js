@@ -607,6 +607,25 @@
         if (k > 0) tl.to(pasos[k - 1], { opacity: 0.4, duration: 0.2, ease: 'power2.out' }, m);
       });
     });
+    // Altura estándar: todos los capítulos parten a la misma altura, la que le corresponde al más alto (el 1) centrado en su
+    // zona. Así el bloque no cambia de posición según el largo del texto. Se recalcula al cambiar el tamaño de la ventana.
+    var guionCont = seccion.querySelector('.relato-guion');
+    function fijarAlturaCapitulos() {
+      if (!guionCont || !guionCaps.length) return;
+      var alto = 0, zona = 0;
+      guionCaps.forEach(function (g) {
+        if (!g) return;
+        var cab = g.querySelector('.rg-cab'), como = g.querySelector('.rg-como');
+        if (!cab || !como) return;
+        zona = g.clientHeight;
+        alto = Math.max(alto, como.offsetTop + como.offsetHeight - cab.offsetTop);
+      });
+      guionCont.style.setProperty('--cap-desfase', Math.max(0, Math.round((zona - alto) / 2)) + 'px');
+    }
+    fijarAlturaCapitulos();
+    window.addEventListener('resize', fijarAlturaCapitulos);
+    ST.addEventListener('refresh', fijarAlturaCapitulos);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fijarAlturaCapitulos);
     // Cada ícono del índice reproduce su capítulo desde el inicio.
     var repetir = Array.prototype.slice.call(seccion.querySelectorAll('[data-repetir]'));
     function irACapitulo(ev) { reproducirCap(+ev.currentTarget.getAttribute('data-repetir')); }
@@ -623,15 +642,13 @@
     var btnPausa = control && control.querySelector('.rc-pausa'), btnAntCap = control && control.querySelector('.rc-ant'), btnSigCap = control && control.querySelector('.rc-sig');
     function inicioCap(c) { return Math.max(0.3, PASOS[c][0] - 0.2); }
     function finCap(c) { return c < PASOS.length - 1 ? PASOS[c + 1][0] - 0.3 : PASOS[c][2] + 1.85; }
-    // Vuelo del ícono del capítulo: al terminar, sale de su lugar junto a «Capítulo N» y viaja en curva (con una
-    // estela fina, la misma técnica del hero) hasta su botón del índice, que late al recibirlo. Solo se lanza
-    // en reproducción continua; con pausa, saltos o navegación manual no hay vuelo (se ve el estado final).
-    var vuelo = { espera: null, tl: null, copia: null, traza: null, destino: null };
-    var DURACION_VUELO = 0.95;
+    // Traspaso del ícono del capítulo: al terminar, el ícono grande junto a «Capítulo N» se encoge y se desvanece en su
+    // lugar (sin viajar: así no cruza la caja de descripción) y, un instante después, su botón del índice lo recibe con
+    // un rebote y un anillo. Solo en reproducción continua; con pausa, saltos o navegación manual no hay efecto.
+    var vuelo = { espera: null, tl: null, destino: null };
+    var DURACION_VUELO = 0.8;
     function terminarVuelo() {
       if (vuelo.tl) { vuelo.tl.kill(); vuelo.tl = null; }
-      if (vuelo.copia) { vuelo.copia.remove(); vuelo.copia = null; }
-      if (vuelo.traza) { vuelo.traza.remove(); vuelo.traza = null; }
       if (vuelo.destino) { vuelo.destino.classList.remove('ri-llega'); vuelo.destino = null; }
     }
     function limpiarVuelo() {
@@ -640,44 +657,14 @@
       guionCaps.forEach(function (g) { if (g) g.classList.remove('vuela'); });
     }
     function lanzarVuelo(c) {
-      var cap = guionCaps[c], ico = cap && cap.querySelector('.rg-ico'), boton = indice[c], dest = boton && boton.querySelector('svg');
-      if (!ico || !dest || enPausa || !aLaVista) return;
-      var a = ico.getBoundingClientRect(), b = dest.getBoundingClientRect();
-      if (!a.width || !b.width) return;
+      var cap = guionCaps[c], boton = indice[c];
+      if (!cap || !boton || enPausa || !aLaVista) return;
       terminarVuelo();
-      var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
-      var cx = Math.min(x0, x1) - 70, cy = (y0 + y1) / 2;   // el índice está abajo: la curva baja abriéndose hacia el margen izquierdo
-      var copia = ico.cloneNode(true), NS = 'http://www.w3.org/2000/svg';
-      copia.className = 'rg-vuelo';
-      copia.style.width = a.width + 'px'; copia.style.height = a.height + 'px';
-      var svgIco = ico.querySelector('svg'), svgCopia = copia.querySelector('svg');
-      if (svgIco && svgCopia) svgCopia.style.color = getComputedStyle(svgIco).color;
-      var traza = document.createElementNS(NS, 'svg'), camino = document.createElementNS(NS, 'path');
-      traza.setAttribute('class', 'rg-vuelo-estela'); traza.setAttribute('aria-hidden', 'true');
-      var mx = Math.min(x0, x1, cx) - 6, my = Math.min(y0, y1) - 6;
-      var ancho = Math.max(x0, x1, cx) + 6 - mx, alto = Math.max(y0, y1) + 6 - my;   // la capa mide solo lo que ocupa la curva
-      traza.setAttribute('width', ancho); traza.setAttribute('height', alto); traza.setAttribute('viewBox', '0 0 ' + ancho + ' ' + alto);
-      traza.style.left = mx + 'px'; traza.style.top = my + 'px';
-      camino.setAttribute('d', 'M' + (x0 - mx) + ' ' + (y0 - my) + 'Q' + (cx - mx) + ' ' + (cy - my) + ' ' + (x1 - mx) + ' ' + (y1 - my));
-      traza.appendChild(camino);
-      document.body.appendChild(traza); document.body.appendChild(copia);
-      var largo = camino.getTotalLength(), k = { t: 0 }, fin = b.width / a.width, mw = a.width / 2, mh = a.height / 2;
-      gsap.set(camino, { strokeDasharray: largo, strokeDashoffset: largo });
-      gsap.set(copia, { x: x0 - mw, y: y0 - mh });
-      cap.classList.add('vuela');
-      vuelo.copia = copia; vuelo.traza = traza;
-      vuelo.tl = gsap.timeline({ onComplete: function () {
-        terminarVuelo();
-        boton.classList.add('ri-llega'); vuelo.destino = boton;
-        setTimeout(function () { boton.classList.remove('ri-llega'); }, 650);
-      } })
-        .to(k, { t: 1, duration: DURACION_VUELO, ease: 'power2.inOut', onUpdate: function () {
-          var t = k.t, u = 1 - t;
-          gsap.set(copia, { x: u * u * x0 + 2 * u * t * cx + t * t * x1 - mw, y: u * u * y0 + 2 * u * t * cy + t * t * y1 - mh, scale: 1 + (fin - 1) * t });
-        } }, 0)
-        .to(camino, { strokeDashoffset: 0, duration: DURACION_VUELO, ease: 'power2.inOut' }, 0)
-        .to(copia, { opacity: 0, duration: 0.16, ease: 'power2.in' }, DURACION_VUELO - 0.16)
-        .to(traza, { opacity: 0, duration: 0.4, ease: 'power2.out' }, DURACION_VUELO - 0.1);
+      cap.classList.add('vuela');   // el ícono grande se va (animación CSS: encoge y se desvanece)
+      vuelo.destino = boton;
+      vuelo.tl = gsap.timeline()
+        .call(function () { boton.classList.add('ri-llega'); }, null, 0.32)   // el botón del índice lo recibe
+        .call(function () { boton.classList.remove('ri-llega'); vuelo.destino = null; }, null, DURACION_VUELO + 0.4);
     }
     function detener() {
       if (reproduccion) { reproduccion.kill(); reproduccion = null; }
@@ -912,6 +899,9 @@
       if (rotulos && contenedorRotulos) contenedorRotulos.insertBefore(rotulos, telefono);
       Array.prototype.forEach.call(seccion.querySelectorAll('.relato-velo'), function (v) { v.remove(); });
       repetir.forEach(function (b) { b.removeEventListener('click', irACapitulo); });
+      window.removeEventListener('resize', fijarAlturaCapitulos);
+      ST.removeEventListener('refresh', fijarAlturaCapitulos);
+      if (guionCont) guionCont.style.removeProperty('--cap-desfase');
       detener();
       tramoRelato.kill();
       if (window.lenis) window.lenis.off('scroll', sujetar);
