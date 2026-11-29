@@ -333,3 +333,15 @@ muestra la **utilidad** (lo que pasa con el cliente). Sin teléfono en el hero.
 - Textos, precios y proyectos reales.
 - Revisión móvil (al final).
 - La versión oscura tiene cambios sin commit; solo se toca si el usuario lo pide.
+
+
+## Diseño oscuro con la marca AIZEN (29-11-2026, rama diseno-oscuro, sin commit)
+- Carpeta `C:\dev\Personales\Agencia_web-oscuro`, servidor `node servidor.mjs 5184`.
+- Paleta en `sitio/css/oscuro.css` (fondo #0d110f, superficies #161c18/#1c231e, texto #eef1e9, acento lima #93c02f). Las pantallas de los equipos conservan su paleta clara.
+- Logo recortado de la imagen de muestra: `logo-aizen.webp` (cabecera), `logo-aizen-lema.webp` (pie), `aizen-32.png` / `aizen-180.png` (favicon). Pendiente: archivo original en alta resolución.
+- Hero: `hero-notebook-oscuro.webp` (notebook recortado de hero-notebook-14 sobre fondo oscuro, mismo encuadre).
+- relato.js: colores del índice y de las partículas ajustados al oscuro.
+- Pendiente: fotos de Proyectos (fondo crema) y revisión en móvil.
+
+- Hero cambiado a `hero-escritorio.webp` (escritorio nocturno con repisa, luz cálida y acento lima tenue); VIDRIO recalibrado en js/hero.js.
+

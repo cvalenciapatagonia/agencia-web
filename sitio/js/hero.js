@@ -7,7 +7,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = $('.hs-esc'), pc = $('.hs-pc');
   // Vidrio del notebook en fracciones de la foto (la misma máscara del hero actual): sup-izq, sup-der, inf-izq, inf-der.
-  var VIDRIO = [[.612, .370], [.924, .3515], [.587, .718], [.909, .735]];   // tapa 12 % más baja (hero-notebook-14.webp)
+  var VIDRIO = [[.6511, .3914], [.9275, .3696], [.617, .7002], [.9028, .7214]];   // escritorio nocturno (hero-escritorio.webp)
 
   function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
   function mm(a, b) { var c = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) { var s = 0; for (var k = 0; k < 3; k++) s += a[3*i+k] * b[3*k+j]; c[3*i+j] = s; } return c; }
@@ -18,6 +18,7 @@
     var t = mm(base(VIDRIO.map(function (p) { return [p[0] * w, p[1] * h]; })), adj(base([[0, 0], [1512, 0], [0, 982], [1512, 982]])));
     for (var i = 0; i < 9; i++) t[i] /= t[8];
     pc.style.transform = 'matrix3d(' + [t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, t[8]].join(',') + ')';
+    pc.classList.add('proyectada');
   }
   proyectar();
   window.addEventListener('resize', proyectar);

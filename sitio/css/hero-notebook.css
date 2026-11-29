@@ -13,6 +13,9 @@
 .hs-pc{position:absolute;left:0;top:0;width:1512px;height:982px;transform-origin:0 0;overflow:hidden;pointer-events:none;
   background:#fff;font-family:-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#202124}
 .hs-pc *{box-sizing:border-box}
+/* Oculta hasta que js/hero.js la proyecta sobre el vidrio (si no, se ve un instante a tamaño completo al cargar) */
+.js .hs-pc{visibility:hidden}
+.js .hs-pc.proyectada{visibility:visible}
 .hs-pc::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%)}
 .hs-menu{display:flex;align-items:center;gap:22px;height:30px;padding:0 18px;background:#ececec;font-size:13px;color:#1d1d1f}
 .hs-menu b{font-weight:600}.hs-menu .der{margin-left:auto}

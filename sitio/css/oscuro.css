@@ -1,0 +1,191 @@
+/* =========================================================
+   AIZEN · diseño oscuro (rama diseno-oscuro)
+   Paleta tomada del logo: fondo verde casi negro, texto marfil y un solo acento lima (#93c02f).
+   Se carga al final: redefine las variables del sitio y corrige los colores fijos de las otras hojas.
+   Las pantallas de los equipos (notebook, iPhone, iPad, mini sitio) conservan sus colores claros reales.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  /* Superficies (de más profunda a más alta), todas con el mismo matiz verde del logo */
+  --fondo:#0d110f;
+  --fondo-2:#111613;
+  --superficie:#161c18;
+  --superficie-2:#1c231e;
+  --hilo:rgba(232,240,226,.09);      /* bordes finos */
+  --hilo-2:rgba(232,240,226,.16);
+  /* Texto */
+  --texto:#eef1e9;
+  --texto-2:#b4bcb2;                  /* secundario: 9,6:1 sobre el fondo */
+  --texto-3:#8d978d;                  /* notas: 6:1 */
+  /* Marca */
+  --lima:#93c02f;                     /* 8,9:1 sobre el fondo; texto oscuro encima 8,9:1 */
+  --lima-2:#a6d23f;                   /* hover */
+  --lima-suave:rgba(147,192,47,.14);
+
+  /* Variables antiguas del sitio, ahora en oscuro */
+  --crema:var(--fondo);
+  --crema-2:var(--fondo-2);
+  --papel:var(--superficie);
+  --tinta:var(--texto);
+  --tinta-calida:var(--texto-2);
+  --gris:var(--texto-2);
+  --linea:#263029;
+  --acero:var(--lima);
+}
+/* Dentro de las pantallas, la paleta clara original (son interfaces reales: Google, WhatsApp, Analytics…) */
+.hs-pc,.relato-telefono-pantalla,.relato-ipad-pantalla,.ib-sitio,.relato-respuesta{
+  color-scheme:light;
+  --crema:#f4ebe2;--crema-2:#ece1d5;--papel:#faf5ef;--tinta:#16120f;--tinta-calida:#3a302a;--gris:#5c544c;--linea:#d6c9bb;--acero:#3e5870}
+
+::selection{background:var(--lima);color:var(--fondo)}
+:focus-visible{outline-color:var(--lima)}
+
+/* ---------- Cabecera ---------- */
+.cabecera-in,
+.con-scroll .cabecera-in{background:rgba(13,17,15,.62);border-color:var(--hilo);
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.con-scroll .cabecera-in{background:rgba(13,17,15,.86)}
+.marca{background:none;padding:0 0 0 14px;box-shadow:none}
+.marca-logo{height:40px;width:auto}
+@media (max-width:899px){.marca{padding:0 0 0 10px}.marca-logo{height:32px}}
+.menu-lista a{color:var(--texto-2)}
+.menu-lista a:hover{background:rgba(232,240,226,.06);color:var(--texto)}
+.menu-lista a[aria-current="true"]{background:rgba(232,240,226,.1);color:var(--texto);box-shadow:none}
+@media (max-width:899px){
+  .cabecera-in{border-bottom-color:var(--hilo);background:rgba(13,17,15,.82)}
+  .con-scroll .cabecera-in{background:rgba(13,17,15,.92)}
+}
+
+/* ---------- Botón principal: lima con texto oscuro (el ícono de WhatsApp en su círculo oscuro) ---------- */
+.btn-wa{background:var(--lima);color:var(--fondo);font-weight:600;
+  box-shadow:0 14px 30px -18px rgba(147,192,47,.55),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-wa:hover{background:var(--lima-2)}
+.btn-wa-ico{background:var(--fondo);color:var(--lima)}
+.btn-wa-nav{box-shadow:none}
+.enlace:hover{color:var(--lima)}
+
+/* ---------- Hero ---------- */
+.hero-sub{color:var(--texto-2)}
+.chips-canales a{background:rgba(22,28,24,.86);color:var(--texto);border-color:var(--hilo);
+  box-shadow:0 10px 24px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.chips-canales a:hover{background:var(--superficie-2)}
+.chips-canales svg{background:var(--superficie-2);box-shadow:inset 0 0 0 1px var(--hilo)}
+.chips-canales small{color:var(--texto-3)}
+/* Los 4 servicios se encienden con el mismo lima de la marca */
+.chips-desarrollo{--anillo:rgba(147,192,47,.5)}
+.chips-desarrollo li:nth-child(n) a{--c:var(--lima)}
+/* Fondo del escenario (la foto se funde hacia él abajo) y barra de avance bajo el notebook */
+.hs-hero .hero-media{background:var(--fondo)}
+.hs-ro-barra i{background:rgba(232,240,226,.14)}
+.hs-ro-barra i:nth-child(n) b{background:var(--lima)}
+@media (min-width:900px){.cabecera-in{border-bottom-color:var(--hilo)}}
+.chips-desarrollo .chip-dev{color:var(--lima)}
+.chips-desarrollo:not(.coleccion) a,.chips-desarrollo.coleccion a.ganado{background:var(--superficie);
+  box-shadow:inset 0 0 0 1px rgba(147,192,47,.28),0 10px 24px -16px rgba(0,0,0,.8)}
+.chips-desarrollo:not(.coleccion) .chip-dev,.chips-desarrollo.coleccion a.ganado .chip-dev{color:var(--fondo)}
+/* Rótulos que vuelan desde la pantalla hacia los chips */
+.hs-rotulo b,.hs-vuelo b{background:var(--texto);color:var(--fondo)}
+.hs-rotulo span{color:var(--texto-2)}
+.hs-vuelo-estela path{stroke:var(--lima)}
+.hs-ro-tit span{color:var(--texto)}
+.hs-ro-txt{color:var(--texto-2)}
+.hs-estela-halo{stroke:rgba(147,192,47,.14)}
+.hs-estela-luz{stroke:var(--lima)}
+.hs-trazo{background:rgba(147,192,47,.24)}
+
+/* ---------- «¿Basta con tenerlo?» ---------- */
+.ib-pregunta,.intro-recorrido .relato-h{color:var(--texto)}
+.ib-pregunta em,.intro-recorrido .relato-h em{color:var(--lima)}
+.ib-eti{color:var(--lima)}
+.ib-no{color:var(--texto)}
+.ib-frase1,.ib-frase2,.intro-recorrido .relato-p{color:var(--texto-2)}
+/* Mini sitio: tarjeta clara con foto en verdes (de la marca) */
+.ib-sitio{background:#f3f5ef}
+.ib-sitio-barra{background:#e4e9df}
+.ib-sitio-barra b{background:#c6cfc0}
+.ib-sitio-foto{background:linear-gradient(135deg,#c9d9a8,#7fa04a)}
+.ib-sitio-l1{background:#dfe5d8}
+.ib-sitio-l2{background:#e8ece3}
+.ib-lineas line{stroke:var(--lima);opacity:.45}
+.ib-sitio{box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px var(--hilo)}
+.ib-sitio-btn{background:var(--lima)}
+.ib-canal{background:var(--superficie-2);box-shadow:0 12px 26px -14px rgba(0,0,0,.8),0 0 0 1px var(--hilo)}
+.ib-canal[data-c="4"]{color:var(--lima)}
+
+/* ---------- Relato (escritorio) ---------- */
+.relato-activo .relato-marco,
+.relato-activo .relato-marco:has(.relato-guion){background:var(--fondo)}
+.relato-activo .relato-guion{color:var(--texto)}
+.relato-activo .relato-zona{box-shadow:inset 1px 0 0 var(--hilo)}
+.relato-zona p{background:var(--texto);color:var(--fondo)}
+.relato-zona--negocio p{background:var(--fondo);color:var(--texto)}
+.relato-activo .relato-historia .relato-h{color:var(--texto);text-shadow:none}
+.relato-velo{background:rgba(13,17,15,.58)}
+.rg-eti,.rg-quien,.rg-como-eti{color:var(--lima)}
+.rg-titulo,.rg-txt,.rg-quien--ambos,.rg-como-txt{color:var(--texto)}
+.rg-quien--negocio{color:#7fd19c}
+.rg-n{background:var(--texto);color:var(--fondo)}
+.rg-como{background:var(--superficie);box-shadow:inset 0 0 0 1px var(--hilo),0 12px 26px -18px rgba(0,0,0,.8)}
+.rg-ico{background:var(--superficie-2);box-shadow:0 14px 28px -14px rgba(0,0,0,.85),inset 0 0 0 1px var(--hilo)}
+.rg-cap[data-guion="4"] .rg-ico svg,.relato-indice [data-indice="4"] svg{color:var(--lima)}
+/* Índice de capítulos y controles */
+.relato-indice li,.relato-indice button{background:rgba(232,240,226,.06);box-shadow:inset 0 0 0 1px var(--hilo);color:var(--texto-2)}
+.relato-indice svg,.relato-indice button svg{background:var(--superficie-2)}
+.ri-pista,.relato-activo .relato-indice .ri-pista{color:var(--lima)}
+.relato-control{border-left-color:var(--hilo-2)}
+.relato-control button{background:var(--superficie-2);color:var(--texto);box-shadow:inset 0 0 0 1px var(--hilo)}
+.rc-pausa{background:var(--texto)!important;color:var(--fondo)!important}
+.relato-leer-btn{background:var(--superficie-2);color:var(--texto);box-shadow:inset 0 0 0 1px var(--hilo-2)}
+@media (hover:hover){.relato-leer-btn:hover{background:var(--texto);color:var(--fondo)}}
+.relato-indice button:focus-visible,.relato-control button:focus-visible,.relato-leer-btn:focus-visible,
+.rr-cerrar:focus-visible,.rr-tab:focus-visible,.rr-ant:focus-visible,.rr-sig:focus-visible{outline-color:var(--lima)}
+@keyframes ri-latido{0%,100%{box-shadow:inset 0 0 0 1px var(--hilo)}45%{box-shadow:0 0 0 5px rgba(147,192,47,.22)}}
+@keyframes ri-llega{0%{box-shadow:0 0 0 0 rgba(147,192,47,.55)}100%{box-shadow:0 0 0 16px rgba(147,192,47,0)}}
+@keyframes ri-invita-simple{0%{opacity:1;background:var(--texto);color:var(--fondo)}100%{opacity:1;background:transparent;color:var(--lima)}}
+/* Cierre del relato */
+.relato-activo .relato-final{background:var(--fondo)}
+.relato-activo .relato-final .relato-h{color:var(--texto)}
+.relato-activo .relato-final .relato-h em,.relato-cierre-antes{color:var(--lima)}
+.relato-activo .relato-final .relato-p{color:var(--texto-2)}
+.relato-cierre-linea{background:var(--lima)}
+.relato-puente{color:var(--texto-2)}
+.relato-puente strong{color:var(--texto)}
+.relato-puente a{color:var(--lima)}
+/* Resumen en texto (diálogo) */
+.relato-resumen{background:var(--superficie);color:var(--texto);box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--hilo)}
+.relato-resumen::backdrop{background:rgba(5,7,6,.7)}
+.rr-eti,.rr-quien,.rr-como-eti{color:var(--lima)}
+.rr-cap{border-top-color:var(--hilo)}
+.rr-cap-eti{color:var(--texto-3)}
+.rr-q--negocio{color:#7fd19c}.rr-q--ambos{color:var(--texto)}
+.rr-como{background:var(--superficie-2);box-shadow:inset 0 0 0 1px var(--hilo)}
+.rr-cerrar,.rr-n,.rr-tab[aria-selected="true"]{background:var(--texto);color:var(--fondo)}
+.rr-tab{background:var(--superficie-2);color:var(--texto-2);box-shadow:inset 0 0 0 1px var(--hilo)}
+.rr-tab svg{background:var(--fondo)}
+.rr-tab:nth-child(5) svg{color:var(--lima)}
+.rr-ant,.rr-sig{background:var(--superficie-2);color:var(--texto);box-shadow:inset 0 0 0 1px var(--hilo-2)}
+
+/* ---------- Secciones ---------- */
+.servicio ul li::before{background:var(--lima)}
+.paso{border-top-color:var(--hilo-2)}
+.faq{border-top-color:var(--hilo-2)}
+.factores{box-shadow:inset 0 0 0 1px var(--hilo)}
+
+/* Contacto: panel elevado con borde fino y un toque de lima arriba */
+.contacto-panel{background:var(--superficie);color:var(--texto);
+  box-shadow:inset 0 0 0 1px var(--hilo),inset 0 1px 0 rgba(147,192,47,.35)}
+.contacto-panel .etiqueta,.contacto-panel h2 em{color:var(--lima)}
+.contacto-panel h2+p{color:var(--texto-2)}
+.contacto-panel :focus-visible{outline-color:var(--lima)}
+
+/* Pie con el logo completo (con la línea de servicios) */
+.pie{border-top:1px solid var(--hilo)}
+.pie .marca-pie{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;box-shadow:none}
+.pie .marca-pie img{height:64px;width:auto}
+.pie-nota{color:var(--texto-3)}
+
+/* Móvil: el escenario del relato y sus tarjetas también en oscuro */
+.relato-movil .relato-marco,.relato-movil .relato-final{background:var(--fondo)}
+.relato-movil .relato-final .relato-h{color:var(--texto)}
+.relato-movil .relato-final .relato-h em{color:var(--lima)}
+.relato-movil .relato-final .relato-p{color:var(--texto-2)}

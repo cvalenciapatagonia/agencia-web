@@ -281,7 +281,7 @@
         for (var n = 0; n < 420; n++) {
           var x = azar() * W, y = H * 0.18 + azar() * H * 0.8, d = Math.hypot(x - cx, y - cy);
           if (d < Math.min(W, H) * 0.16) continue;               // el sitio queda visible en su hueco
-          ctx.fillStyle = 'rgba(110,96,82,' + (0.18 + azar() * 0.32).toFixed(2) + ')';
+          ctx.fillStyle = 'rgba(196,212,184,' + (0.08 + azar() * 0.2).toFixed(2) + ')';
           ctx.beginPath(); ctx.arc(x, y, 1.6 + azar() * 2.4, 0, Math.PI * 2); ctx.fill();
         }
       }
@@ -651,8 +651,8 @@
     //    ocurre en los equipos y el anterior queda atenuado, para leer la secuencia completa.
     var guionCaps = porIndice('data-guion', 6);
     var indice = Array.prototype.slice.call(document.querySelectorAll('.relato-indice [data-indice]'));
-    var ESTADO_HECHO = { opacity: 1, backgroundColor: '#ffffff', color: '#16120f', scale: 1,
-      boxShadow: 'inset 0 0 0 1px rgba(62,88,112,.16)', duration: 0.24, ease: 'power2.out' };
+    var ESTADO_HECHO = { opacity: 1, backgroundColor: '#1c231e', color: '#eef1e9', scale: 1,
+      boxShadow: 'inset 0 0 0 1px rgba(232,240,226,.12)', duration: 0.24, ease: 'power2.out' };
     PASOS.forEach(function (momentos, c) {
       var cap = guionCaps[c];
       if (!cap) return;
@@ -662,8 +662,8 @@
       tl.fromTo(cap, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out' }, entra);
       if (indice[c]) {   // índice: el capítulo en curso se destaca; el anterior queda en color (ya pasó)
         tocados.push(indice[c], indice[c].querySelector('svg'));
-        tl.to(indice[c], { opacity: 1, backgroundColor: '#16120f', color: '#faf5ef', scale: 1.06,
-          boxShadow: '0 12px 26px -12px rgba(22,18,15,.65)', duration: 0.24, ease: 'power3.out' }, entra)
+        tl.to(indice[c], { opacity: 1, backgroundColor: '#93c02f', color: '#0d110f', scale: 1.06,
+          boxShadow: '0 12px 26px -12px rgba(0,0,0,.7)', duration: 0.24, ease: 'power3.out' }, entra)
           .to(indice[c].querySelector('svg'), { filter: 'grayscale(0)', duration: 0.24 }, entra);
         if (c > 0 && indice[c - 1]) tl.to(indice[c - 1], ESTADO_HECHO, entra);
       }
