@@ -7,7 +7,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = $('.hs-esc'), pc = $('.hs-pc');
   // Vidrio del notebook en fracciones de la foto (la misma máscara del hero actual): sup-izq, sup-der, inf-izq, inf-der.
-  var VIDRIO = [[.612, .319], [.924, .298], [.587, .718], [.909, .735]];
+  var VIDRIO = [[.612, .370], [.924, .3515], [.587, .718], [.909, .735]];   // tapa 12 % más baja (hero-notebook-14.webp)
 
   function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
   function mm(a, b) { var c = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) { var s = 0; for (var k = 0; k < 3; k++) s += a[3*i+k] * b[3*k+j]; c[3*i+j] = s; } return c; }
@@ -196,10 +196,11 @@
   // o al pasar el mouse sobre el notebook. Con "reducir movimiento": estado final y subrayado por fundido.
   // ---- Chips «qué desarrollamos»: empiezan apagados y se encienden cuando el notebook demuestra cada cosa.
   //      Al terminar cada demostración, el rótulo de esa pestaña vuela en curva hasta su chip (con una estela
-  //      fina) y lo enciende. Sitio web se enciende con la primera página; Plataformas a medida, al final.
+  //      fina) y lo enciende: cotizador → Automatización, tienda → Sitios web, agenda → Apps; SEO, al final.
   var listaChips = document.querySelector('.chips-desarrollo');
   var chips = listaChips ? Array.prototype.slice.call(listaChips.querySelectorAll('a')) : [];
-  var GANA = [[0, 0.6, null], [1, 6.7, 0], [2, 12.7, 1], [3, 18.7, 2], [4, 20.35, null], [5, 20.85, null]];   // [chip, momento, rótulo que vuela]
+  // Chips: 0 Sitios web · 1 Apps · 2 SEO · 3 Automatización. Rótulos: 0 cotizador · 1 tienda · 2 agenda.
+  var GANA = [[3, 6.7, 0], [0, 12.7, 1], [1, 18.7, 2], [2, 20.35, null]];   // [chip, momento, rótulo que vuela]
   function encender(i) {
     var c = chips[i];
     if (!c || c.classList.contains('ganado')) return;

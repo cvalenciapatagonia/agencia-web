@@ -219,9 +219,6 @@
 /* Máscara de cada línea (SplitText mask:"lines"): margen para que no se corten acentos ni descendentes */
 .relato [class*="linea-mask"]{padding-bottom:.08em;margin-bottom:-.08em}
 
-@media (max-width:899px){
-  .relato-voz{margin:0 20px}
-}
 
 /* Roles y respuesta recibida durante el recorrido */
 .relato-rol{display:none}

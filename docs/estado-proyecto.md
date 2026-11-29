@@ -320,6 +320,11 @@ muestra la **utilidad** (lo que pasa con el cliente). Sin teléfono en el hero.
 - Doble suavizado (Lenis + inercia propia).
 - Agregar decisiones creativas no pedidas: cambiar solo lo pedido y preguntar antes.
 
+## Relato en móvil (18-11-2026, sin commit)
+- `<900 px` con movimiento: misma línea de tiempo y reproductor que escritorio (`gsap.matchMedia` con condiciones `escritorio`/`movil` en `js/relato.js`, clase `relato-movil`). Arriba capítulo + solo el paso en curso («Cómo lo logramos» al final del capítulo); al centro un solo equipo (iPhone en la mano, o acercamiento a la pantalla del iPad), que entra y sale como carrusel (cliente por la izquierda, negocio por la derecha); abajo índice y ‹ ⏸ › de 44 px. Deslizar a los lados cambia de capítulo. Escenario `sticky` (100dvh + 40svh), scroll nativo sin bloqueo. El botón flotante de WhatsApp se aparta mientras el relato está en pantalla.
+- Estilos en `css/relato-movil.css`. Se eliminó el respaldo con fotos del video: sin JS o con "reducir movimiento" se ven los 6 capítulos apilados (con fundido corto).
+- Medido: 60 fps (mediana 16,6 ms) en 390×760 y 375×667; escritorio sin cambios.
+
 ## Otros pendientes
 
 - Peso de cuadros del relato para producción.

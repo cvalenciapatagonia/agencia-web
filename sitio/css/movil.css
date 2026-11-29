@@ -86,9 +86,6 @@
      Bajo el hero ya hay 76 px reservados para el botón flotante, así que la transición casi no lleva aire arriba;
      y los dos títulos seguidos se acercan para leerse como una sola secuencia. */
   .intro-recorrido{min-height:0;padding:8px var(--lado) 28px}
-  .relato-intro{padding-block:36px 28px}
-  /* Las tarjetas de texto ocupan el ancho de la foto (antes quedaban 20 px más angostas y dejaban ver el fondo oscuro de respaldo) */
-  .relato-voz{margin:0}
 
   /* ---------- Servicios ---------- */
   #servicios{padding-block:64px 56px}

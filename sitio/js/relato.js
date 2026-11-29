@@ -121,10 +121,61 @@
 
   /* ---------- Coreografía (solo ≥900px y sin "reducir movimiento") ---------- */
   var mm = gsap.matchMedia();
-  mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
+  // Escritorio (≥900 px) y móvil (<900 px) comparten la misma línea de tiempo, las mismas apps y el mismo
+  // reproductor por capítulos. En móvil cambia la puesta en escena: un solo equipo a la vez (el que habla),
+  // cabecera con el paso en curso y controles abajo, al alcance del pulgar (ver css/relato-movil.css).
+  mm.add({
+    escritorio: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
+    movil: '(max-width: 899px) and (prefers-reduced-motion: no-preference)'
+  }, function (ctxMM) {
+    var movil = !!ctxMM.conditions.movil;
+    if (!movil && !ctxMM.conditions.escritorio) return;
     var tocados = [];
 
-    seccion.classList.add('relato-activo');
+    seccion.classList.add(movil ? 'relato-movil' : 'relato-activo');
+
+    /* Móvil: cada equipo vive en su propio "lado" (foto + equipo + pastilla), que entra y sale de la pantalla.
+       El cliente entra y sale por la izquierda; el negocio, por la derecha. Se devuelven a su lugar al salir. */
+    var rm = null;
+    if (movil) {
+      rm = { equipo: document.createElement('div'), cliente: document.createElement('div'), negocio: document.createElement('div'), marcas: [] };
+      rm.equipo.className = 'rm-equipo';
+      rm.cliente.className = 'rm-lado rm-lado--cliente';
+      rm.negocio.className = 'rm-lado rm-lado--negocio';
+      [[$('.relato-zona--cliente'), rm.cliente], [$('.relato-historia'), rm.cliente], [$('.relato-zona--negocio'), rm.negocio], [$('.relato-escena'), rm.negocio]]
+        .forEach(function (par) {
+          var el = par[0];
+          if (!el) return;
+          var marca = document.createComment('lugar original');
+          el.parentNode.insertBefore(marca, el);
+          rm.marcas.push([el, marca]);
+          par[1].appendChild(el);
+        });
+      rm.equipo.appendChild(rm.cliente);
+      rm.equipo.appendChild(rm.negocio);
+      marco.appendChild(rm.equipo);
+    }
+    // Móvil: el iPhone en la mano (misma foto que en escritorio) se acerca hasta que su pantalla ocupa casi todo
+    // el alto disponible; la pantalla del equipo se coloca sobre el blanco de la foto.
+    function colocarMovil() {
+      var z = rm && rm.cliente.querySelector('.relato-zona--cliente');
+      if (!z) return;
+      var W = rm.cliente.clientWidth, H = rm.cliente.clientHeight;
+      if (!W || !H) return;
+      var F = { w: 1024, h: 1536, x: 319, y: 333, sw: 394, sh: 840, r: 48 };
+      var e = Math.min((H - 28) / F.sh, (W * 0.62) / F.sw);
+      var sw = F.sw * e, sh = F.sh * e, x = (W - sw) / 2, y = (H - sh) / 2;
+      z.style.backgroundSize = (F.w * e).toFixed(1) + 'px ' + (F.h * e).toFixed(1) + 'px';
+      z.style.backgroundPosition = (x - F.x * e).toFixed(1) + 'px ' + (y - F.y * e).toFixed(1) + 'px';
+      var s = rm.cliente.style;
+      s.setProperty('--rm-x', x.toFixed(1) + 'px'); s.setProperty('--rm-y', y.toFixed(1) + 'px');
+      s.setProperty('--rm-w', sw.toFixed(1) + 'px'); s.setProperty('--rm-h', sh.toFixed(1) + 'px');
+      s.setProperty('--rm-r', (F.r * e).toFixed(1) + 'px');
+    }
+    if (movil) {
+      colocarMovil();
+      window.addEventListener('resize', colocarMovil);
+    }
 
     /* Fotos reales (columna del cliente y del negocio): la foto cubre su columna (background-size:cover,
        centrada) y la pantalla de cada equipo se coloca sobre el rectángulo blanco de la foto, medido en
@@ -150,16 +201,19 @@
       });
       marco.classList.add('con-fotos');
     }
-    colocarFotos();
-    window.addEventListener('resize', colocarFotos);
-    ST.addEventListener('refresh', colocarFotos);
+    if (!movil) {
+      colocarFotos();
+      window.addEventListener('resize', colocarFotos);
+      ST.addEventListener('refresh', colocarFotos);
+    }
     var rotulos = $('.relato-rotulos');
     var contenedorRotulos = rotulos && rotulos.parentNode;
     // Con el panel, los títulos de cada escena quedan sobre el iPhone (no dentro del iPad).
-    if (rotulos) marco.appendChild(rotulos);   // subtítulo centrado bajo los dos dispositivos
+    if (rotulos && !movil) marco.appendChild(rotulos);   // subtítulo centrado bajo los dos dispositivos
 
     var hero = document.getElementById('inicio');
-    var introRecorrido = document.querySelector('.intro-recorrido');
+    // En móvil la introducción («¿Basta con tenerlo?») queda en su flujo normal, sin fijar el hero.
+    var introRecorrido = movil ? null : document.querySelector('.intro-recorrido');
     var introLugar = document.createComment('posición de la introducción');
     if (introRecorrido) {
       introRecorrido.parentNode.insertBefore(introLugar, introRecorrido);
@@ -167,7 +221,7 @@
     }
     var entrada = gsap.timeline({ paused: true });
     var introVista = false, CUADRO_FINAL_INTRO = 4.45;   // canales unidos al sitio + "Te mostramos…"
-    entrada.scrollTrigger = ST.create({
+    if (!movil) entrada.scrollTrigger = ST.create({
       trigger: hero, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * (introRecorrido && introRecorrido.querySelector('.ib') ? 3 : 1.7)); },
       pin: true, invalidateOnRefresh: true,
       onUpdate: function (self) {
@@ -551,28 +605,47 @@
       tocados.push(v);
       return v;
     }
-    var veloCliente = velo(telefono), veloNegocio = velo($('.relato-escena'));
-    var ladoCliente = [veloCliente].filter(Boolean);
-    var ladoNegocio = [veloNegocio].filter(Boolean);
-    var rolNegocio = $('.relato-zona--negocio') || $('.relato-rol-negocio'), rolCliente = $('.relato-zona--cliente') || $('.relato-rol-cliente');
-    function foco(veloHabla, veloCalla, rolHabla, rolCalla, t) {
-      tl.to(veloCalla, { opacity: 1, duration: 0.2, ease: 'power2.inOut' }, t)
-        .to(veloHabla, { opacity: 0, duration: 0.2, ease: 'power2.inOut' }, t);
-      if (rolCalla) tl.to(rolCalla, { opacity: 0.45, duration: 0.2, ease: 'power2.inOut' }, t);
-      if (rolHabla) tl.to(rolHabla, { opacity: 1, duration: 0.2, ease: 'power2.inOut' }, t);
-    }
     var turnos = FOCO_EXTRA.slice();
     orden.forEach(function (o, i) {
       turnos.push(['cliente', Math.max(0.56, ENTRADA_APP[i] - 0.12)]);   // empieza el cliente (al tocar la app)
       turnos.push(['negocio', ENTRADA_APP[i] + AVISO[i] - 0.06]);        // le llega al negocio
     });
-    turnos.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (q) {
-      if (q[0] === 'cliente') foco(ladoCliente, ladoNegocio, rolCliente, rolNegocio, q[1]);
-      else foco(ladoNegocio, ladoCliente, rolNegocio, rolCliente, q[1]);
-    });
-    var finFoco = ENTRADA_APP[ENTRADA_APP.length - 1] + AVISO[AVISO.length - 1] + 1.2;
-    tl.to(ladoCliente.concat(ladoNegocio), { opacity: 0, duration: 0.2, ease: 'power2.inOut' }, finFoco)
-      .to([rolCliente, rolNegocio].filter(Boolean), { opacity: 1, duration: 0.2, ease: 'power2.inOut' }, finFoco);
+    turnos.sort(function (a, b) { return a[1] - b[1]; });
+    if (!movil) {
+      var veloCliente = velo(telefono), veloNegocio = velo($('.relato-escena'));
+      var ladoCliente = [veloCliente].filter(Boolean);
+      var ladoNegocio = [veloNegocio].filter(Boolean);
+      var rolNegocio = $('.relato-zona--negocio') || $('.relato-rol-negocio'), rolCliente = $('.relato-zona--cliente') || $('.relato-rol-cliente');
+      var foco = function (veloHabla, veloCalla, rolHabla, rolCalla, t) {
+        tl.to(veloCalla, { opacity: 1, duration: 0.2, ease: 'power2.inOut' }, t)
+          .to(veloHabla, { opacity: 0, duration: 0.2, ease: 'power2.inOut' }, t);
+        if (rolCalla) tl.to(rolCalla, { opacity: 0.45, duration: 0.2, ease: 'power2.inOut' }, t);
+        if (rolHabla) tl.to(rolHabla, { opacity: 1, duration: 0.2, ease: 'power2.inOut' }, t);
+      };
+      turnos.forEach(function (q) {
+        if (q[0] === 'cliente') foco(ladoCliente, ladoNegocio, rolCliente, rolNegocio, q[1]);
+        else foco(ladoNegocio, ladoCliente, rolNegocio, rolCliente, q[1]);
+      });
+      var finFoco = ENTRADA_APP[ENTRADA_APP.length - 1] + AVISO[AVISO.length - 1] + 1.2;
+      tl.to(ladoCliente.concat(ladoNegocio), { opacity: 0, duration: 0.2, ease: 'power2.inOut' }, finFoco)
+        .to([rolCliente, rolNegocio].filter(Boolean), { opacity: 1, duration: 0.2, ease: 'power2.inOut' }, finFoco);
+    } else {
+      // Móvil: en pantalla solo el equipo que habla. Al cambiar de turno, los dos lados se desplazan juntos
+      // (como un carrusel): el cliente sale por la izquierda y el negocio entra por la derecha, y al revés.
+      // Solo transform y opacidad; el cambio termina justo antes de que el equipo actúe.
+      var LADO = { cliente: { el: rm.cliente, fuera: -100 }, negocio: { el: rm.negocio, fuera: 100 } };
+      tocados.push(rm.cliente, rm.negocio);
+      tl.set(rm.cliente, { xPercent: -100, autoAlpha: 0 }, 0).set(rm.negocio, { xPercent: 100, autoAlpha: 0 }, 0);
+      var habla = null, DUR_CAMBIO = 0.3;
+      turnos.forEach(function (q) {
+        if (q[0] === habla) return;
+        var t = Math.max(0.3, q[1] - DUR_CAMBIO), entra = LADO[q[0]], sale = habla && LADO[habla];
+        if (sale) tl.fromTo(sale.el, { xPercent: 0, autoAlpha: 1 }, { xPercent: sale.fuera, autoAlpha: 1, duration: DUR_CAMBIO, ease: 'power3.out', immediateRender: false }, t)
+          .set(sale.el, { autoAlpha: 0 }, t + DUR_CAMBIO);
+        tl.fromTo(entra.el, { xPercent: entra.fuera, autoAlpha: 1 }, { xPercent: 0, autoAlpha: 1, duration: DUR_CAMBIO, ease: 'power3.out', immediateRender: false }, t);
+        habla = q[0];
+      });
+    }
 
     // 7) Explicación paso a paso (columna izquierda): un capítulo a la vez; cada paso aparece cuando
     //    ocurre en los equipos y el anterior queda atenuado, para leer la secuencia completa.
@@ -599,12 +672,20 @@
       var pasos = cap.querySelectorAll('.rg-paso');
       // "Cómo lo logramos": aparece poco después del último paso y queda hasta el capítulo siguiente
       var como = cap.querySelector('.rg-como');
-      if (como) { tocados.push(como); tl.fromTo(como, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out' }, momentos[2] + 0.4); }
+      // En móvil se ve solo el paso en curso (todos ocupan el mismo lugar): el anterior sale hacia arriba y el nuevo
+      // entra desde abajo. «Cómo lo logramos» toma ese lugar al final del capítulo y queda durante la pausa.
+      var finC = c < PASOS.length - 1 ? PASOS[c + 1][0] - 0.3 : PASOS[c][2] + 1.85;
+      var tComo = movil ? finC - 0.3 : momentos[2] + 0.4;
+      if (como) { tocados.push(como); tl.fromTo(como, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out' }, tComo); }
+      if (movil && como && pasos[2]) tl.to(pasos[2], { autoAlpha: 0, y: -10, duration: 0.14, ease: 'power1.out' }, tComo - 0.16);
       momentos.forEach(function (m, k) {
         if (!pasos[k]) return;
         tocados.push(pasos[k]);
         tl.fromTo(pasos[k], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power3.out' }, m);
-        if (k > 0) tl.to(pasos[k - 1], { opacity: 0.4, duration: 0.2, ease: 'power2.out' }, m);
+        if (k > 0) {
+          if (movil) tl.to(pasos[k - 1], { autoAlpha: 0, y: -10, duration: 0.14, ease: 'power1.out' }, m - 0.16);   // sale antes de que entre el siguiente: nunca se superponen
+          else tl.to(pasos[k - 1], { opacity: 0.4, duration: 0.2, ease: 'power2.out' }, m);
+        }
       });
     });
     // Altura estándar: todos los capítulos parten a la misma altura, la que le corresponde al más alto (el 1) centrado en su
@@ -622,10 +703,12 @@
       });
       guionCont.style.setProperty('--cap-desfase', Math.max(0, Math.round((zona - alto) / 2)) + 'px');
     }
-    fijarAlturaCapitulos();
-    window.addEventListener('resize', fijarAlturaCapitulos);
-    ST.addEventListener('refresh', fijarAlturaCapitulos);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fijarAlturaCapitulos);
+    if (!movil) {
+      fijarAlturaCapitulos();
+      window.addEventListener('resize', fijarAlturaCapitulos);
+      ST.addEventListener('refresh', fijarAlturaCapitulos);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fijarAlturaCapitulos);
+    }
     // Cada ícono del índice reproduce su capítulo desde el inicio.
     var repetir = Array.prototype.slice.call(seccion.querySelectorAll('[data-repetir]'));
     function irACapitulo(ev) { reproducirCap(+ev.currentTarget.getAttribute('data-repetir')); }
@@ -640,7 +723,7 @@
     var reproduccion = null, esperaSiguiente = null, capEnCurso = 0, enPausa = false, empezado = false, aLaVista = false;
     var control = seccion.querySelector('.relato-control');
     var btnPausa = control && control.querySelector('.rc-pausa'), btnAntCap = control && control.querySelector('.rc-ant'), btnSigCap = control && control.querySelector('.rc-sig');
-    function inicioCap(c) { return Math.max(0.3, PASOS[c][0] - 0.2); }
+    function inicioCap(c) { return movil && c === 0 ? 0.3 : Math.max(0.3, PASOS[c][0] - 0.2); }   // móvil: el iPhone entra al partir
     function finCap(c) { return c < PASOS.length - 1 ? PASOS[c + 1][0] - 0.3 : PASOS[c][2] + 1.85; }
     // Traspaso del ícono del capítulo: al terminar, el ícono grande junto a «Capítulo N» se encoge y se desvanece en su
     // lugar (sin viajar: así no cruza la caja de descripción) y, un instante después, su botón del índice lo recibe con
@@ -683,6 +766,7 @@
       empezado = true;
       if (saltado) enPausa = true;   // tras saltar: cada capítulo se muestra completo, listo para leer
       capEnCurso = Math.max(0, Math.min(PASOS.length, c));
+      if (movil) seccion.setAttribute('data-rm-cap', capEnCurso);   // qué parte del iPad se acerca (css)
       seccion.classList.toggle('relato-en-cierre', capEnCurso === PASOS.length);
       if (capEnCurso === PASOS.length) {   // el cierre
         reproduccion = tl.tweenFromTo(finCap(PASOS.length - 1), FIN_RELATO, { duration: 2.4, ease: 'none' });
@@ -750,7 +834,7 @@
     if (btnSigCap) btnSigCap.addEventListener('click', capSiguiente);
     // La sección se fija un tramo corto (2 pantallas) para que no se pase de largo con el scroll: el escenario
     // se queda quieto mientras los capítulos se reproducen; si la persona sigue bajando, pasa a Servicios.
-    var fijacion = ST.create({
+    var fijacion = movil ? null : ST.create({
       trigger: seccion, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 2); },
       pin: true, invalidateOnRefresh: true
     });
@@ -771,10 +855,12 @@
         avisarBloqueo();
       }
     }
-    if (window.lenis) window.lenis.on('scroll', sujetar);
-    window.addEventListener('scroll', sujetar, { passive: true });
     function alClicMenu(ev) { var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') !== '#inicio') liberar(); }
-    document.addEventListener('click', alClicMenu, true);
+    if (!movil) {   // en móvil el scroll nunca se bloquea
+      if (window.lenis) window.lenis.on('scroll', sujetar);
+      window.addEventListener('scroll', sujetar, { passive: true });
+      document.addEventListener('click', alClicMenu, true);
+    }
     // Parte cuando la sección llega arriba (justo cuando terminan de volar los íconos de la introducción). Si se
     // vuelve a subir, la línea de tiempo vuelve a 0 (escenario oculto) para que la introducción se vea igual.
     function volverCargada() {
@@ -783,7 +869,7 @@
       reproducirCap(Math.min(capEnCurso, PASOS.length - 1));
       mostrarPista();
     }
-    var tramoRelato = ST.create({
+    var tramoRelato = movil ? null : ST.create({
       trigger: seccion, start: 'top 2px',
       onEnter: function () {
         aLaVista = true; seccion.classList.add('relato-en-curso');
@@ -800,13 +886,47 @@
       }
     });
     // Si la sección sale de la pantalla hacia abajo (o vuelve), pausa y retoma
-    var vigia = new IntersectionObserver(function (e) {
-      var visible = e[0].isIntersecting;
-      if (!empezado) return;
-      aLaVista = visible;
-      if (visible && !enPausa) reanudar(); else pausar();
-    }, { threshold: 0.35 });
-    vigia.observe(seccion);
+    var vigia;
+    if (!movil) {
+      vigia = new IntersectionObserver(function (e) {
+        var visible = e[0].isIntersecting;
+        if (!empezado) return;
+        aLaVista = visible;
+        if (visible && !enPausa) reanudar(); else pausar();
+      }, { threshold: 0.35 });
+      vigia.observe(seccion);
+    } else {
+      // Móvil: el escenario queda pegado arriba (position: sticky) un tramo corto, con scroll nativo y libre.
+      // Parte cuando se ve casi entero; se pausa si sale de la pantalla y se retoma al volver.
+      seccion.setAttribute('data-rm-cap', 0);
+      tl.time(inicioCap(0));   // escenario listo (sin equipos aún) mientras la persona llega
+      vigia = new IntersectionObserver(function (e) {
+        var r = e[0].intersectionRatio;
+        if (r >= 0.6 && !aLaVista) {
+          aLaVista = true; seccion.classList.add('relato-en-curso'); document.documentElement.classList.add('relato-en-pantalla');
+          if (!empezado) reproducirCap(0); else if (saltado) volverCargada(); else if (!enPausa) reanudar();
+        } else if (r < 0.35 && aLaVista) {
+          aLaVista = false; seccion.classList.remove('relato-en-curso'); document.documentElement.classList.remove('relato-en-pantalla');
+          pausar();
+        }
+      }, { threshold: [0, 0.35, 0.6, 0.9] });
+      vigia.observe(pin);
+    }
+    // Móvil: deslizar a los lados cambia de capítulo (sin bloquear el scroll vertical)
+    var toque = null;
+    function alTocar(ev) { var p = ev.touches[0]; toque = { x: p.clientX, y: p.clientY, t: Date.now() }; }
+    function alSoltar(ev) {
+      if (!toque) return;
+      var p = ev.changedTouches[0], dx = p.clientX - toque.x, dy = p.clientY - toque.y, dt = Date.now() - toque.t;
+      toque = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5 || dt > 700) return;
+      if (dx < 0 && capEnCurso < PASOS.length) capSiguiente();
+      else if (dx > 0 && capEnCurso > 0) capAnterior();
+    }
+    if (movil) {
+      rm.equipo.addEventListener('touchstart', alTocar, { passive: true });
+      rm.equipo.addEventListener('touchend', alSoltar, { passive: true });
+    }
     actualizarControl();
     function abrirResumen() {
       if (!resumen) return;
@@ -903,12 +1023,12 @@
       ST.removeEventListener('refresh', fijarAlturaCapitulos);
       if (guionCont) guionCont.style.removeProperty('--cap-desfase');
       detener();
-      tramoRelato.kill();
+      if (tramoRelato) tramoRelato.kill();
       if (window.lenis) window.lenis.off('scroll', sujetar);
       window.removeEventListener('scroll', sujetar);
       document.removeEventListener('click', alClicMenu, true);
       seccion.classList.remove('relato-libre');
-      fijacion.kill(true);
+      if (fijacion) fijacion.kill(true);
       vigia.disconnect();
       if (btnPausa) btnPausa.removeEventListener('click', alternarPausa);
       if (btnSaltarAnim) btnSaltarAnim.removeEventListener('click', saltarOContinuar);
@@ -921,8 +1041,35 @@
       window.removeEventListener('resize', colocarFotos);
       ST.removeEventListener('refresh', colocarFotos);
       marco.classList.remove('con-fotos');
-      seccion.classList.remove('relato-activo');
+      seccion.classList.remove('relato-activo', 'relato-movil');
+      seccion.removeAttribute('data-rm-cap');
+      document.documentElement.classList.remove('relato-en-pantalla');
+      if (rm) {
+        rm.equipo.removeEventListener('touchstart', alTocar);
+        rm.equipo.removeEventListener('touchend', alSoltar);
+        window.removeEventListener('resize', colocarMovil);
+        rm.marcas.forEach(function (par) { par[1].parentNode.insertBefore(par[0], par[1]); par[1].remove(); });
+        rm.equipo.remove();
+        var zc = $('.relato-zona--cliente');
+        if (zc) { zc.style.backgroundSize = ''; zc.style.backgroundPosition = ''; }
+      }
       gsap.set([marco, telefono].concat(caps, ideas, pantallas, apps, notifs, tocados, [respuesta, cierre, cierreLinea], Array.from(cierreTexto || [])).filter(Boolean), { clearProps: 'all' });
+    };
+  });
+
+  // Con "reducir movimiento": los 6 capítulos quedan apilados y quietos; cada uno aparece con un fundido corto.
+  mm.add('(prefers-reduced-motion: reduce)', function () {
+    if (!('IntersectionObserver' in window)) return;
+    var capsQuietos = Array.prototype.slice.call(seccion.querySelectorAll('.rg-cap'));
+    seccion.classList.add('relato-quieto');
+    var ojo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    capsQuietos.forEach(function (c) { ojo.observe(c); });
+    return function () {
+      ojo.disconnect();
+      seccion.classList.remove('relato-quieto');
+      capsQuietos.forEach(function (c) { c.classList.remove('visto'); });
     };
   });
 
