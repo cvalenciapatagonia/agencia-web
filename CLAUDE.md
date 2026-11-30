@@ -1,6 +1,6 @@
-# Agencia KAI · sitio web
+# AIZEN · sitio web
 
-Sitio estático (HTML, CSS y JS sin framework) de una agencia de desarrollo web para pymes en Chile.
+Sitio estático (HTML, CSS y JS sin framework) de AIZEN, agencia de desarrollo web para pymes, profesionales y empresas en Chile.
 Estado detallado y pendientes: `docs/estado-proyecto.md`.
 
 ## Reglas obligatorias de trabajo
@@ -23,9 +23,11 @@ Estado detallado y pendientes: `docs/estado-proyecto.md`.
    si existe una estándar. No apilar dos suavizados (Lenis ya suaviza: no agregar inercia propia encima).
 3. **Revisión antes de mostrar.** Toda animación o transición se revisa con `03-animacion-ui/review-animations`
    y se mide (fps) antes de presentarla. No mostrar versiones a medias.
-4. **Alcance.** Trabajar solo en la versión clara (rama `main`, esta carpeta). La versión oscura
-   (`video-fondo-negro`, carpeta `C:\dev\Personales\Agencia_web-video`) solo se toca si el usuario lo pide explícitamente.
-   Cambiar solo lo pedido; antes de cambios de diseño grandes, explicar en corto y preguntar.
+4. **Alcance.** Desde el 2026-11-30 la versión vigente y definitiva es **AIZEN (tema oscuro)** en la rama `main`
+   (carpeta `C:\dev\Personales\Agencia_web`). Las pruebas se hacen en ramas aparte (por ejemplo `prueba-hero-anti-generico`,
+   carpeta `C:\dev\Personales\Agencia_web-oscuro`) y pasan a `main` solo cuando el usuario lo pide. La antigua versión clara
+   quedó reemplazada. La rama `video-fondo-negro` (carpeta `C:\dev\Personales\Agencia_web-video`) solo se toca si el usuario
+   lo pide explícitamente. Cambiar solo lo pedido; antes de cambios de diseño grandes, explicar en corto y preguntar.
 5. **Revisión de diseño solo en escritorio**; móvil va al final, en etapa aparte.
 6. **Mostrar resultados**: NO abrir ningún navegador (ni Chrome ni el navegador interno). Al terminar, enviar una
    notificación y dejar el enlace clicable para que el usuario lo abra en Chrome, por ejemplo
@@ -33,6 +35,7 @@ Estado detallado y pendientes: `docs/estado-proyecto.md`.
 
 ## Servidores locales
 
-- Versión clara: `node servidor.mjs 5181` en esta carpeta → http://localhost:5181/
-- Versión oscura: `node servidor.mjs 5183` en `C:\dev\Personales\Agencia_web-video` → http://localhost:5183/
+- Sitio vigente (`main`): `node servidor.mjs 5181` en `C:\dev\Personales\Agencia_web` → http://localhost:5181/
+- Rama de pruebas: `node servidor.mjs 5184` en `C:\dev\Personales\Agencia_web-oscuro` → http://localhost:5184/
+- Versión con video (`video-fondo-negro`): `node servidor.mjs 5183` en `C:\dev\Personales\Agencia_web-video` → http://localhost:5183/
 
