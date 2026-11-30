@@ -6,5 +6,10 @@ window.SITIO = {
   whatsappNumero: "56952255580",
 
   // Mensaje que aparece escrito al abrir el chat.
-  whatsappMensaje: "Hola, quiero cotizar un proyecto web para mi negocio."
+  whatsappMensaje: "Hola, quiero cotizar un proyecto web para mi negocio.",
+
+  // Datos opcionales: se muestran en Contacto solo si tienen valor (no se inventan).
+  correo: "",
+  ciudad: "",
+  horario: ""
 };

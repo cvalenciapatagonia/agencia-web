@@ -19,6 +19,44 @@
     if (aviso) aviso.hidden = false;
   }
 
+  /* ---------- Datos de contacto opcionales (config.js): solo se muestran los que tengan valor ---------- */
+  var datos = document.querySelector('[data-contacto-datos]');
+  if (datos) {
+    var hay = false;
+    [['correo', config.correo], ['ciudad', config.ciudad], ['horario', config.horario]].forEach(function (par) {
+      var fila = datos.querySelector('[data-dato="' + par[0] + '"]');
+      if (!fila || !par[1]) return;
+      var destino = fila.querySelector('[data-' + par[0] + ']');
+      destino.textContent = par[1];
+      if (par[0] === 'correo') destino.href = 'mailto:' + par[1];
+      fila.hidden = false; hay = true;
+    });
+    datos.hidden = !hay;
+  }
+
+  /* ---------- Formulario de contacto: abre WhatsApp con el mensaje armado (sin servidor) ---------- */
+  var form = document.querySelector('[data-form-contacto]');
+  if (form) {
+    var estado = form.querySelector('[data-form-estado]');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var primero = null;
+      ['nombre', 'contacto', 'mensaje'].forEach(function (n) {
+        var campo = form.elements[n], caja = campo.closest('.campo'), err = caja.querySelector('.campo-err');
+        var vacio = !campo.value.trim();
+        err.hidden = !vacio;
+        if (vacio) { caja.setAttribute('data-error', ''); campo.setAttribute('aria-invalid', 'true'); if (!primero) primero = campo; }
+        else { caja.removeAttribute('data-error'); campo.removeAttribute('aria-invalid'); }
+      });
+      if (primero) { primero.focus(); return; }
+      if (!numero) { estado.textContent = 'Falta configurar el número de WhatsApp.'; return; }
+      var texto = 'Hola, soy ' + form.elements.nombre.value.trim() + '. ' + form.elements.mensaje.value.trim() +
+        ' Contacto: ' + form.elements.contacto.value.trim();
+      window.open('https://wa.me/' + numero + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+      estado.textContent = 'Listo. Se abrió WhatsApp con tu mensaje.';
+    });
+  }
+
   /* ---------- Menú móvil ---------- */
   var menu = document.querySelector('.menu');
   var menuBtn = document.querySelector('.menu-btn');
@@ -53,6 +91,9 @@
     if (window.lenis) window.lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0);
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
   });
+
+  /* Respaldo: si relato.js no llegó a marcar el hero como listo (error o sin GSAP), el texto igual aparece al cargar */
+  window.addEventListener('load', function () { setTimeout(function () { raiz.classList.add('hero-listo'); }, 120); });
 
   var marcarScroll = function () { raiz.classList.toggle('con-scroll', window.scrollY > 24); };
   marcarScroll();

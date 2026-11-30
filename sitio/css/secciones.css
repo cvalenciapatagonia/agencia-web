@@ -1,0 +1,139 @@
+/* Secciones agregadas para completar la página (tema oscuro único, un solo acento lima).
+   Sistema de radios: botones pastilla, tarjetas 16px, campos 10px. Bordes de 1px con --hilo. */
+
+/* ---------- Servicios: 4 tarjetas. Texto a la izquierda (40 %), separador con luz y demostración a sangre hasta el borde derecho (60 %).
+   La demostración ocupa todo el alto de la tarjeta. Mientras corre, la luz baja por el separador y la lista «Lo que ganas» se va completando. ---------- */
+.srv-lista{display:grid;gap:clamp(18px,2.2vw,30px);margin-top:clamp(32px,4vw,56px)}
+.srv{--srv-h:clamp(480px,calc(100svh - var(--nav-h) - 88px),640px);position:relative;scroll-margin-top:calc(var(--nav-h) + 16px);display:grid;grid-template-columns:minmax(0,4fr) 1px minmax(0,6fr);
+  height:var(--srv-h);overflow:hidden;box-sizing:border-box;background:#050505;border:1px solid rgba(232,240,226,.12);border-radius:20px}   /* negro, para separarse del fondo verde oscuro de la página */
+.srv:focus{outline:none}
+.srv:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
+.srv-txt{align-self:center;padding:clamp(26px,3vw,48px)}
+.srv-ico{width:30px;height:30px;color:var(--lima);margin-bottom:clamp(14px,1.6vw,20px)}
+.srv h3{text-wrap:balance;font-size:clamp(26px,2.7vw,40px);letter-spacing:-.045em;line-height:1.04;margin-bottom:clamp(10px,1.2vw,14px)}
+.srv-txt>p:not(.srv-gana-t){color:var(--texto-2);max-width:38ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
+/* Lo que gana el cliente: cada punto aparece cuando ocurre en la demostración */
+.srv-gana-t{margin-top:clamp(20px,2.4vw,30px);font-size:14px;color:var(--texto-3)}
+.srv-gana{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.srv-gana li{display:flex;align-items:flex-start;gap:10px;font-size:clamp(15px,1.1vw,17px);line-height:1.4;color:var(--texto)}
+.srv-gana i{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:rgba(147,192,47,.16);color:var(--lima);font:700 12px/1 var(--sans);font-style:normal}
+/* Separador: línea fina; la luz lima baja con el avance de la demo (solo transform) */
+.srv-sep{position:relative;background:var(--hilo-2)}
+.srv-sep-luz{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(147,192,47,.15),var(--lima));transform-origin:50% 0}
+.srv-sep-punto{position:absolute;left:-3px;top:0;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--lima);box-shadow:0 0 12px 2px rgba(147,192,47,.7);opacity:0}
+@media (max-width:899px){.srv{grid-template-columns:1fr;height:auto}.srv-sep{height:1px}.srv-demo{height:480px}}
+/* Apilado (escritorio): cada tarjeta queda fija arriba y la siguiente la cubre; la cubierta se reduce y se oscurece (js/servicios.js) */
+.srv::after{content:"";position:absolute;inset:0;z-index:20;background:#000;opacity:var(--vela,0);pointer-events:none;border-radius:inherit}
+@media (min-width:900px){
+  .srv-lista{gap:0}
+  .carta{position:sticky;top:calc(var(--nav-h) + 20px + var(--i) * 16px);padding-bottom:clamp(36px,6vh,64px)}
+  .srv{transform-origin:50% 0;box-shadow:0 -24px 48px -28px rgba(0,0,0,.8)}
+}
+/* Cierre en fila tipo acordeón: la tarjeta abierta usa el ancho visible (--fila-wo); las demás muestran una tira con ícono y título vertical */
+.carta-relleno{display:none;height:70vh}
+.cartas--fila-lista-previa .carta-relleno{display:block}
+.cartas--fila{overflow-x:clip}
+.cartas--fila .carta{pointer-events:none}
+.cartas--fila .srv{pointer-events:auto;grid-template-columns:calc(var(--fila-wo) * .4) 1px calc(var(--fila-wo) * .6 - 1px) minmax(0,1fr)}
+.carta-tira,.carta-abrir{display:none}
+.cartas--fila .carta-tira{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:5;box-sizing:border-box;width:var(--fila-s);flex-direction:column;align-items:center;
+  justify-content:space-between;padding:clamp(24px,2.6vw,36px) 0;background:#050505;border-right:1px solid var(--hilo-2);pointer-events:none}
+.carta-tira .srv-ico{width:28px;height:28px;margin:0}
+.carta-tira-t{margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-weight:600;font-size:clamp(15px,1.2vw,18px);letter-spacing:-.01em;color:var(--texto-2);white-space:nowrap}
+.cartas--fila .carta-abrir{display:block;position:absolute;top:0;bottom:0;left:0;z-index:8;width:var(--fila-s);margin:0;padding:0;border:0;background:none;cursor:pointer}
+.cartas--fila:not(.fila-lista) .carta-abrir{pointer-events:none;visibility:hidden}
+.cartas--fila .carta-abrir[aria-expanded="true"]{pointer-events:none}
+.carta-abrir:focus-visible{outline:2px solid var(--lima);outline-offset:-4px}
+.fila-lista .srv-demo{cursor:pointer}   /* clic en la demo abierta: se repite */
+.cartas--final{display:grid}
+.cartas--final .carta{grid-area:1/1;position:relative;top:auto;padding-bottom:0}
+.cartas--final .carta-relleno{display:none}
+
+/* Demostraciones a sangre (js/servicios.js): el Chrome del hero ocupa toda el área; el iPhone del relato, centrado a todo el alto */
+.srv-demo{position:relative;z-index:0;min-width:0;overflow:hidden}   /* contexto propio: el velo de la tarjeta (::after) queda siempre encima */
+/* Pantalla de notebook (solo la tapa, sin base) como contenedor de los Chrome: ocupa toda el área, a sangre hasta el borde superior,
+   inferior y derecho de la tarjeta; el marco negro fino y la cámara simulan el bisel */
+.srv-demo--web,.srv-demo--apps{background:#000}
+.nb{position:absolute;inset:0}
+.nb-tapa{position:relative;box-sizing:border-box;height:100%;padding:clamp(12px,1.3vw,18px);background:#0b0b0c;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.nb-cam{position:absolute;top:calc(clamp(12px,1.3vw,18px) / 2 - 2.5px);left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1f2124;box-shadow:inset 0 0 0 1px #2c2f33}
+.demo-chrome{position:relative;height:100%;overflow:hidden;background:#000;border-radius:4px}
+.nb-base{display:none}
+.demo-chrome .hs-pc{border-radius:0}
+.demo-chrome .hs-vista{top:42px}
+.srv-demo--apps .hs-pag{opacity:1}
+.srv-demo--seo,.srv-demo--auto{display:grid;place-items:center;background:#000}
+.demo-movil{--telf-w:calc((var(--srv-h) - 48px) * .471);width:var(--telf-w);aspect-ratio:9/19.1;
+  border-radius:calc(var(--telf-w) * .118);overflow:hidden;border:1px solid var(--hilo-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.85)}
+.demo-movil .relato-pantalla{visibility:visible;opacity:1}
+.demo-movil .rp-resultados>*{flex-shrink:0}   /* en una pantalla más baja que la del relato, la ficha no se comprime: la lista sigue bajo el borde, como en un celular */
+
+/* ---------- Franjas de llamada a la acción: una ancha y otra en línea ---------- */
+.franja{border-block:1px solid var(--hilo);background:var(--fondo-2)}
+.franja--ancha{padding-block:clamp(64px,8vw,120px)}
+.franja-grande{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.6vw,88px);letter-spacing:-.05em;line-height:1;text-wrap:balance;max-width:16ch;color:var(--texto)}
+.franja-sub{margin-top:18px;font-size:clamp(18px,1.5vw,22px);color:var(--texto-2);max-width:46ch}
+.franja--ancha .btn{margin-top:34px}
+.franja--linea{padding-block:clamp(26px,3vw,38px)}
+.franja-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.franja-txt{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.9vw,28px);letter-spacing:-.025em;line-height:1.2;color:var(--texto);max-width:36ch}
+
+/* ---------- Cómo trabajamos: lista editorial (título | texto), sin tarjetas ---------- */
+.principios{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:clamp(8px,1vw,16px) 0 0;border-top:1px solid var(--hilo)}
+.principios li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(28px,5vw,80px);align-items:baseline;padding-block:clamp(22px,2.6vw,38px)}
+.principios h3{font-size:clamp(24px,2.5vw,34px);letter-spacing:-.04em;line-height:1.05}
+.principios p{color:var(--texto-2);max-width:56ch}
+.casos-espera{margin-top:clamp(36px,5vw,72px);padding:clamp(22px,2.4vw,32px) clamp(22px,2.8vw,40px);border:1px dashed var(--hilo-2);border-radius:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
+.casos-espera h3{font-size:clamp(20px,1.8vw,24px)}
+.casos-espera p{color:var(--texto-2)}
+
+/* ---------- Después de publicar: tres columnas de ancho distinto ---------- */
+.despues-lista{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:clamp(24px,3.4vw,56px)}
+.despues-lista li{border-top:1px solid var(--lima);padding-top:22px}
+.despues-lista h3{margin-bottom:10px}
+.despues-lista p{color:var(--texto-2)}
+
+/* ---------- Contacto en dos paneles: canal directo + formulario ---------- */
+.contacto-dos{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center;text-align:left;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px)}
+.contacto-dos .contacto-info{display:flex;flex-direction:column;align-items:flex-start}
+.contacto-dos h2{font-size:clamp(36px,4.6vw,68px)}
+.contacto-dos h2+p{max-width:36ch}
+.contacto-datos{margin:34px 0 0;display:grid;gap:14px}
+.contacto-datos[hidden],.contacto-datos [hidden]{display:none}
+.contacto-datos dt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3)}
+.contacto-datos dd{margin:2px 0 0;color:var(--texto)}
+.contacto-datos a{color:var(--texto)}
+.contacto-form{display:grid;gap:20px;background:var(--fondo-2);border:1px solid var(--hilo);border-radius:16px;padding:clamp(22px,2.6vw,36px)}
+.form-titulo{font-family:var(--serif);font-weight:600;font-size:clamp(20px,1.8vw,24px);letter-spacing:-.03em;color:var(--texto)}
+.campo{display:grid;gap:8px}
+.campo label{font-size:15px;color:var(--texto-2)}
+.campo input,.campo textarea{width:100%;box-sizing:border-box;padding:12px 14px;background:var(--fondo);color:var(--texto);border:1px solid var(--hilo-2);border-radius:10px;font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+.campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--lima);outline-offset:2px;border-color:transparent}
+.campo[data-error] input,.campo[data-error] textarea{border-color:#f2a79a}
+.campo-ayuda{font-size:14px;color:var(--texto-3)}
+.campo-err{font-size:14px;color:#f2a79a}
+.campo-err[hidden]{display:none}
+.contacto-form .btn{justify-self:start}
+.form-nota{font-size:14px;color:var(--texto-3)}
+
+/* ---------- Pie ---------- */
+.pie-in nav ul{flex-wrap:wrap;gap:8px 26px}
+.pie-copy{display:block;margin-top:6px;color:var(--texto-3)}
+
+
+/* ---------- Títulos de sección centrados y secciones bien delimitadas ---------- */
+.seccion-cab{max-width:760px;margin-inline:auto;text-align:center}
+.seccion-cab .seccion-intro{margin-inline:auto}
+.seccion-cab .etiqueta{justify-content:center}
+main>section.seccion,main>section.contacto{border-top:1px solid var(--hilo-2)}
+main>.franja{border-color:var(--hilo-2)}
+
+/* ---------- Proyectos reales: captura enlazada + nombre + enlace al sitio ---------- */
+.proyecto-img{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--hilo-2);background:#000}
+.proyecto-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:0;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover) and (pointer:fine){.proyecto-img:hover img{transform:scale(1.03)}}
+.proyecto-img:focus-visible,.proyecto-link:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
+.proyecto-link{display:inline-flex;gap:6px;margin-top:12px;color:var(--lima);font-weight:600;text-decoration:none}
+@media (hover:hover) and (pointer:fine){.proyecto-link:hover{text-decoration:underline;text-underline-offset:3px}}
+.sr-solo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

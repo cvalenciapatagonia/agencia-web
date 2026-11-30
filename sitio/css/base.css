@@ -14,7 +14,7 @@
   --gris:#5c544c;         /* texto secundario (AA sobre crema y crema-2) */
   --linea:#d6c9bb;
   --acero:#3e5870;
-  --serif:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;  /* titulares (mismo nombre de variable por compatibilidad) */
+  --serif:"Space Grotesk","Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;  /* titulares (mismo nombre de variable por compatibilidad) */
   --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wa:#0f7a3e;          /* verde WhatsApp profundo: texto blanco 5,4:1 */
   --wa-claro:#25d366;    /* verde de marca WhatsApp */

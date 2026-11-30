@@ -1,0 +1,113 @@
+/* =========================================================
+   Relato · detalles de sistema real (escritorio)
+   - Teclado del iPhone: barra de sugerencias (QuickType), mayúsculas / borrar, tecla de acción y globo de la tecla pulsada.
+   - Texto que se escribe: cursor que acompaña a la última letra (solo mientras se teclea: no hay parpadeos en bucle).
+   - Barras de búsqueda con autocompletar (Google, Maps), micrófono / borrar, envío en el campo de ChatGPT.
+   - Capítulo 4: asistente de WhatsApp en el iPhone y agenda en el iPad.
+   Las pantallas de los equipos mantienen su paleta clara (no dependen de oscuro.css).
+   ========================================================= */
+
+/* ---------- Teclado ---------- */
+.rp-teclado{padding:0 .32em 1.15em;background:#d1d5db}
+.rp-qt{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;height:2.7em;margin:0 -.32em .55em;
+  border-bottom:1px solid rgba(0,0,0,.08);font-size:.9em;color:#1c1c1e}
+.rp-qt span{padding:0 .5em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid rgba(0,0,0,.12)}
+.rp-qt span:first-child{border-left:0}
+.rp-qt span:nth-child(2){font-weight:500}
+.rp-tecla{--p:0;position:relative}
+.rp-tecla::before{content:attr(data-letra);position:absolute;left:50%;bottom:calc(100% - .15em);width:150%;height:2.1em;translate:-50% 0;
+  display:grid;place-items:center;border-radius:.5em;background:#fff;color:#1c1c1e;font-size:1.5em;text-transform:uppercase;
+  box-shadow:0 3px 8px rgba(0,0,0,.28);opacity:var(--p);pointer-events:none}
+.rp-tecla-esp{flex:1.45!important;background:#aeb4bd!important;font-size:.95em}
+.rp-teclado-inferior .rp-espacio{flex:5!important;background:#fff!important}
+.rp-teclado-inferior .rp-ret{flex:2.3!important;background:#aeb4bd!important;font-size:.82em;font-weight:500}
+.rp-teclado-inferior .rp-tecla-esp{flex:1.4!important}
+
+/* ---------- Cursor al escribir ---------- */
+.rp-c{--c:0;position:relative}
+.rp-c::after{content:"";position:absolute;right:-.1em;top:.1em;bottom:.1em;width:.1em;border-radius:1px;background:#1a73e8;opacity:var(--c);pointer-events:none}
+
+/* ---------- Barras de búsqueda ---------- */
+.rp-barra--buscar .rp-escribe{flex:1}
+.rp-bar-acc{position:relative;display:grid;flex:none;width:1.35em;height:1.35em;color:#5f6368}
+.rp-bar-acc svg{grid-area:1/1;width:100%;height:100%}
+.rp-bar-x{opacity:0;visibility:hidden}
+.rp-sug{position:absolute;z-index:3;left:.9em;right:.9em;top:6.6em;padding:.3em 0;border-radius:1em;background:#fff;
+  box-shadow:0 10px 26px -10px rgba(0,0,0,.32),0 0 0 .5px rgba(0,0,0,.06);visibility:hidden;opacity:0}
+.rp-sug--maps{top:19%;left:5%;right:5%}
+.rp-sug-fila{display:flex;align-items:center;gap:.8em;margin:0;padding:.62em 1em;border-radius:.7em;font-size:.95em;color:#202124}
+.rp-sug-fila b{font-weight:700}
+.rp-sug-lupa{flex:none;width:1.1em;height:1.1em;color:#80868b}
+.rp-ia-compositor{padding-right:3.4em}
+.rp-ia-enviar{position:absolute;right:.6em;bottom:.6em;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#d6d6d6;
+  font-style:normal}
+.rp-ia-enviar::before{content:"↑";color:#fff;font-weight:700;line-height:1}
+
+/* ---------- Capítulo 4 · iPhone: asistente de WhatsApp ---------- */
+.rp-wa-sub{display:grid}
+.rp-wa-sub>span{grid-area:1/1}
+.rp-wa-sub-b{color:#1fa855;opacity:0;visibility:hidden}
+.rp-wa-chat{overflow:hidden}
+.rp-bot-1,.rp-bot-2{visibility:hidden;opacity:0}
+.rp-bot-opciones{display:flex;flex-direction:column;gap:.3em;align-self:flex-start;width:min(70%,17em);margin-top:-.25em}
+.rp-bot-opciones span{padding:.5em;border-radius:.8em;background:#fff;color:#007aff;font-size:.95em;font-weight:600;text-align:center;
+  box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.rp-bot-cita{display:flex;align-items:center;gap:.6em;margin-top:.6em;padding:.55em .7em;border-radius:.7em;background:#f0f2f5;color:#111b21;
+  font-size:.92em;line-height:1.25}
+.rp-bot-cita svg{flex:none;width:1.7em;height:1.7em;color:#1fa855}
+.rp-bot-cita b{display:block;font-weight:650}
+.rp-bot-1,.rp-bot-2,.rp-bot-opciones,.rp-enviado-2{visibility:hidden;opacity:0}
+
+/* ---------- Capítulo 4 · iPad: agenda ---------- */
+.rpa-ag-logo{width:1.7em;height:1.7em;flex:none;color:#1a73e8}
+.rpa-ag-cuerpo{flex:1;display:grid;grid-template-columns:1.5fr 1fr;gap:1em;min-height:0;padding:1em 1.4em}
+.rpa-ag-dia{display:flex;flex-direction:column;min-height:0}
+.rpa-ag-fila{display:grid;grid-template-columns:3.4em 1fr;align-items:center;gap:.8em;padding:.5em 0;border-top:1px solid #eef0f2;font-size:.9em}
+.rpa-ag-fila>span{color:#5f6368}
+.rpa-ag-evento{padding:.5em .8em;border-radius:.5em;background:#e8f0fe;color:#174ea6;border-left:.25em solid #1a73e8;font-weight:500}
+.rpa-ag-evento small{display:block;margin-top:.1em;color:#5f6368;font-size:.8em;font-weight:400}
+.rpa-ag-celda{display:grid}
+.rpa-ag-celda>*{grid-area:1/1}
+.rpa-ag-libre{padding:.5em .8em;border-radius:.5em;border:1px dashed #c5c9ce;color:#80868b}
+.rpa-ag-evento--nuevo{background:#e6f4ea;color:#137333;border-left-color:#1e8e3e}
+.rpa-ag-lat{display:flex;flex-direction:column;gap:1em}
+.rpa-ag-estado{display:flex;align-items:center;gap:.5em;margin:.35em 0 .3em!important;font-weight:600;color:#202124}
+.rpa-ag-punto{width:.6em;height:.6em;border-radius:50%;background:#1e8e3e}
+.rpa-ag-nota{color:#5f6368;font-size:.85em;line-height:1.35}
+.rpa-ag-rec{margin-top:.3em!important;font-weight:600;color:#202124}
+.rpa-ag-recordatorio{visibility:hidden;opacity:0}
+
+/* Inicio del iPhone sin el hueco que dejó Instagram */
+.rp-app[data-app="6"]{--x:39%}
+.rp-app[data-app="7"]{--x:61%}
+/* Autocompletar: una línea por sugerencia (no se corta contra el teclado) */
+.rp-sug-fila{font-size:.88em;padding:.55em .9em}
+.rp-sug-fila span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Conversación de WhatsApp: contenedor de referencia para el desplazamiento y encabezado que no se desborda */
+.rp-chat{position:relative}
+.rp-wa-cabecera{gap:.5em}
+.rp-wa-datos{flex:1;min-width:0}
+.rp-wa-datos b{overflow:hidden;text-overflow:ellipsis;font-size:.94em}
+.rp-wa-acciones{flex:none;white-space:nowrap;font-size:.85em}
+.rp-wa-datos b{font-size:.88em}
+.rp-wa-sub{white-space:nowrap;font-size:.8em}
+
+/* Reseña: hoja «Escribir reseña» que sube desde abajo (el campo queda sobre el teclado) */
+.rp-hoja{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding-top:8.2%;background:#fff;color:#202124;visibility:hidden;opacity:0}
+.rp-hoja-cab{display:flex;align-items:center;gap:.8em;padding:.7em 1em;border-bottom:1px solid #ececec}
+.rp-hoja-x{font-size:1.1em;color:#5f6368}
+.rp-hoja-cab b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.95em}
+.rp-hoja-cab .rp-boton{margin:0;padding:.45em 1em;font-size:.85em}
+.rp-hoja-usuario{display:flex;align-items:center;gap:.7em;padding:1em 1em .4em}
+.rp-hoja-usuario p{display:flex;flex-direction:column}
+.rp-hoja-usuario small{color:#5f6368;font-size:.8em}
+.rp-hoja-av{display:grid;place-items:center;flex:none;width:2.5em;height:2.5em;border-radius:50%;background:#5b7fa6;color:#fff;font-style:normal;font-weight:600}
+.rp-hoja-estrellas{margin:0;padding:.2em 1em .4em;color:#f9ab00;font-size:2em;letter-spacing:.12em;line-height:1.1}
+.rp-hoja-campo{margin:.5em 1em;min-height:7.5em;line-height:1.4}
+
+/* Perfil de la reseña: la fila de estrellas «Califica tu visita» queda a la vista */
+.rp-perfil-foto{height:12%;min-height:4em}
+
+/* Columna de explicación: se reduce un poco en pantallas bajas para dejar libre el hueco del aviso sobre los botones (js: fijarAlturaCapitulos) */
+.relato-activo .relato-guion{transform-origin:0 0;scale:var(--ajuste,1)}

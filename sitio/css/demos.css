@@ -21,11 +21,9 @@
 
 /* Entrada del hero */
 @media (prefers-reduced-motion:no-preference){
-  .hero-texto>*{animation:subir .9s var(--suave) both}
-  .hero-texto>:nth-child(2){animation-delay:.08s}
-  .hero-texto>:nth-child(3){animation-delay:.18s}
-  .hero-texto>:nth-child(4){animation-delay:.26s}
-  .hero-texto>:nth-child(5){animation-delay:.34s}
+  /* Con JS, el texto del hero queda oculto hasta que relato.js lo anima con GSAP (una sola vez). Una animación CSS se reiniciaba cada vez que
+     ScrollTrigger movía el hero dentro de su pin-spacer (al fijarlo y en cada refresh), y eso se veía como parpadeos. */
+  .js:not(.hero-listo) .hero-texto>*{opacity:0}
   .cabecera-in{animation:bajar .8s var(--suave) both}
 }
 @keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}

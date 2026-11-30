@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Visual Rediseño Hero · Agencia KAI</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(18, 22, 34, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #a3e635; /* Lima característico de KAI */
+      --accent-glow: rgba(163, 230, 53, 0.25);
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo ambiental con haz de luz */
+    .mesh-glow {
+      position: absolute;
+      top: -100px;
+      right: 10%;
+      width: 700px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(163, 230, 53, 0.12) 0%, rgba(56, 189, 248, 0.08) 40%, transparent 75%);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: center;
+    }
+
+    /* Header comparativo */
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(163, 230, 53, 0.08);
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      width: fit-content;
+    }
+    .top-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    /* Layout en 2 columnas estilo 2026 */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* Columna izquierda: Tipografía y llamados a la acción */
+    .hero-info h1 {
+      font-size: clamp(40px, 4.8vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+    .hero-info h1 span.gradient {
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-info p.lead {
+      font-size: 19px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 520px;
+      margin-bottom: 35px;
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #090a0f;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(163, 230, 53, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(163, 230, 53, 0.5);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Métricas / Trust */
+    .trust-row {
+      display: flex;
+      gap: 30px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 25px;
+    }
+    .trust-item h4 { font-size: 22px; font-weight: 800; color: #fff; }
+    .trust-item p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Columna derecha: Mockup flotante en perspectiva 3D */
+    .hero-visual {
+      position: relative;
+      perspective: 1200px;
+    }
+    .glass-canvas {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      transform: rotateY(-8deg) rotateX(6deg);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-canvas:hover {
+      transform: rotateY(-2deg) rotateX(2deg);
+    }
+
+    /* Barra superior de app */
+    .canvas-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #eab308; }
+    .dots span:nth-child(3) { background: #22c55e; }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(163, 230, 53, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Módulos de demostración interna */
+    .widget-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .widget {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .widget.full { grid-column: span 2; }
+    .widget h5 { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+    .widget .val { font-size: 26px; font-weight: 800; color: #fff; }
+    .widget .sub { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+
+    /* Flujo animado de automatización */
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .flow-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(163, 230, 53, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mesh-glow"></div>
+
+  <div class="container">
+    <div class="top-badge">
+      <span class="dot"></span> AGENCIA DIGITAL · CHILE
+    </div>
+
+    <div class="hero-grid">
+      <!-- Columna Izquierda -->
+      <div class="hero-info">
+        <h1>
+          Tu negocio no necesita otra plantilla.<br>
+          Necesita un <span class="gradient">activo digital</span>.
+        </h1>
+        <p class="lead">
+          Desarrollamos sitios web ultrarrápidos, aplicaciones a medida y automatizaciones con IA que cotizan, venden y atienden clientes por ti 24/7.
+        </p>
+
+        <div class="cta-group">
+          <button class="btn-primary">
+            Cotizar Proyecto <span>→</span>
+          </button>
+          <button class="btn-secondary">
+            Ver Proyectos Reales
+          </button>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <h4>&lt; 0.8s</h4>
+            <p>Velocidad de carga real</p>
+          </div>
+          <div class="trust-item">
+            <h4>100%</h4>
+            <p>Código a medida sin plantillas</p>
+          </div>
+          <div class="trust-item">
+            <h4>24/7</h4>
+            <p>Automatización de consultas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Mockup Flotante Glassmorphism -->
+      <div class="hero-visual">
+        <div class="glass-canvas">
+          <div class="canvas-nav">
+            <div class="dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="status-pill">SISTEMA KAI · EN VIVO</div>
+          </div>
+
+          <div class="widget-grid">
+            <div class="widget">
+              <h5>Velocidad Core Web Vitals</h5>
+              <div class="val">99<small style="font-size:16px;color:var(--accent);">/100</small></div>
+              <div class="sub">Ultra optimizado</div>
+            </div>
+
+            <div class="widget">
+              <h5>Consultas Atendidas</h5>
+              <div class="val">+140</div>
+              <div class="sub">Vía WhatsApp / Web</div>
+            </div>
+
+            <div class="widget full">
+              <h5>Flujo Automatizado Activo</h5>
+              <div class="flow-step">
+                <div class="flow-icon">1</div>
+                <div><strong>Cliente llega desde Google / Redes</strong></div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon" style="background: rgba(56,189,248,0.15); color: var(--cyan);">2</div>
+                <div><strong>Cotizador calcula presupuesto en 10 seg</strong></div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon" style="background: rgba(163,230,53,0.15); color: var(--accent);">3</div>
+                <div><strong>Notificación instantánea a WhatsApp del dueño</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

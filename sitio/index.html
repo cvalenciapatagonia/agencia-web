@@ -10,19 +10,23 @@
 <link rel="apple-touch-icon" href="assets/img/aizen-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-escritorio.webp" type="image/webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-santiago-editorial.jpg" fetchpriority="high">
 <link rel="stylesheet" href="css/lenis.css">
 <link rel="stylesheet" href="css/base.css?v=ritmo-28">
 <link rel="stylesheet" href="css/demos.css?v=ritmo-28">
-<link rel="stylesheet" href="css/relato.css?v=ritmo-28">
-<link rel="stylesheet" href="css/hero-notebook.css?v=ritmo-29">
-<link rel="stylesheet" href="css/relato-apps.css?v=ritmo-28">
+<link rel="stylesheet" href="css/hero-notebook.css?v=ritmo-30">
 <link rel="stylesheet" href="css/refinamientos.css?v=chips-4">
 <link rel="stylesheet" href="css/movil.css?v=21">
-<link rel="stylesheet" href="css/relato-movil.css?v=1">
-<link rel="stylesheet" href="css/oscuro.css?v=1">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/oscuro.css?v=15">
+<link rel="stylesheet" href="css/secciones.css?v=21">
+<link rel="stylesheet" href="css/servicios-demos.css?v=1">
+<link rel="stylesheet" href="css/hero-v2.css?v=2">
+<script>document.documentElement.classList.add('js');
+/* Cada carga o recarga empieza en el hero: sin restaurar la posición del navegador ni anclas */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+window.scrollTo(0,0)</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -69,12 +73,11 @@
   <symbol id="ico-capas" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.3L12 12 3.5 7.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 12.2L12 16.4l8.5-4.2M3.5 16.4L12 20.6l8.5-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ico-auto" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3M4.5 12a7.5 7.5 0 0 1 12.8-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.6 3.2v3.6h-3.6M6.4 20.8v-3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ico-dispositivos" viewBox="0 0 24 24"><rect x="2.5" y="4" width="12.5" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="15.5" y="8" width="6.5" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.4 17.2h2.8M17.9 17.6h1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="logo-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.8" r="1.25" fill="currentColor"/></symbol>
 </svg>
 
 <header class="cabecera">
   <div class="cabecera-in">
-    <a class="marca" href="#inicio" aria-label="AIZEN, ir al inicio"><img class="marca-logo" src="assets/img/logo-aizen.webp" width="457" height="153" alt=""></a>
+    <a class="marca" href="#inicio" aria-label="AIZEN, ir al inicio"><img class="marca-logo" src="assets/img/logo-aizen-v5-lima.webp" width="508" height="153" alt=""></a>
     <nav class="menu" aria-label="Principal">
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-lista">
         <span>Menú</span>
@@ -87,49 +90,64 @@
         <li><a href="#cotizacion">Cotización</a></li>
       </ul>
     </nav>
-    <a class="btn btn-wa btn-wa-nav" href="#contacto" data-whatsapp><span class="btn-wa-ico" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></span>Cotizar</a>
+    <a class="nav-cta" href="#contacto" data-whatsapp>Cotizar →</a>
   </div>
 </header>
 
 <main id="contenido">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero hs-hero" id="inicio" aria-labelledby="hero-titulo">
+  <!-- ============ HERO (v2: configuración de demo-paletas-azul.html) ============ -->
+  <section class="hero hs-hero hv" id="inicio" aria-labelledby="hero-titulo">
+    <div class="hv-fondo" aria-hidden="true">
+      <img src="assets/img/hero-santiago-editorial.jpg" width="1024" height="576" alt="" fetchpriority="high">
+      <div class="hv-velo"></div>
+      <div class="hv-grano"></div>
+    </div>
     <div class="hero-texto">
-      <p class="etiqueta">Desarrollo web y apps · Chile</p>
-      <h1 id="hero-titulo">Tu negocio tiene algo que <em>contar</em>.</h1>
-      <p class="hero-sub"><span class="hs-marca">Sitios web y apps a medida para pymes y emprendedores</span>.</p>
-      <div class="hero-acciones">
-        <a class="btn btn-wa" href="#contacto" data-whatsapp>
-          <span class="btn-wa-ico" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></span>Cotizar por WhatsApp
-        </a>
-        <a class="enlace" href="#proyectos">Ver trabajos <span aria-hidden="true">→</span></a>
+      <div class="hv-main">
+        <p class="hv-meta"><span></span>Agencia digital · Chile</p>
+        <h1 id="hero-titulo">Tu negocio tiene algo que <em>contar.</em></h1>
+        <p class="hero-sub"><span class="hs-marca">Sitios web y apps para pymes y emprendedores en Chile</span>.</p>
+        <div class="hv-cta">
+          <a class="hv-prim" href="#contacto" data-whatsapp>Conversemos tu proyecto</a>
+          <a class="hv-sec" href="#proyectos">Ver proyectos</a>
+        </div>
       </div>
-      <ul class="chips-canales chips-desarrollo" aria-label="Qué desarrollamos">
-        <li><a href="#servicios"><svg aria-hidden="true" class="chip-dev"><use href="#ico-web"/></svg><span class="chip-txt"><span class="chip-nom">Sitios web</span><small>Diseño y desarrollo personalizado</small></span></a></li>
-        <li><a href="#servicios"><svg aria-hidden="true" class="chip-dev"><use href="#ico-dispositivos"/></svg><span class="chip-txt"><span class="chip-nom">Apps</span><small>Aplicaciones web y móviles a medida</small></span></a></li>
-        <li><a href="#relato"><svg aria-hidden="true" class="chip-dev"><use href="#ico-lupa"/></svg><span class="chip-txt"><span class="chip-nom">SEO</span><small>Posicionamiento y visibilidad en Google y agentes de IA</small></span></a></li>
-        <li><a href="#servicios"><svg aria-hidden="true" class="chip-dev"><use href="#ico-auto"/></svg><span class="chip-txt"><span class="chip-nom">Automatización</span><small>Automatización de procesos y tareas repetitivas</small></span></a></li>
+      <ul class="hv-dock" aria-label="Qué desarrollamos">
+        <span class="hv-tubo" aria-hidden="true"></span>
+        <li><a href="#srv-web" class="on"><span class="hv-ico" aria-hidden="true"><svg><use href="#ico-web"/></svg></span><span class="hv-txt"><strong>Sitios web</strong><small>A medida · &lt; 1s</small></span><span class="hv-flecha" aria-hidden="true">↗</span></a></li>
+        <li><a href="#srv-apps"><span class="hv-ico" aria-hidden="true"><svg><use href="#ico-dispositivos"/></svg></span><span class="hv-txt"><strong>Apps</strong><small>Web y móviles</small></span><span class="hv-flecha" aria-hidden="true">↗</span></a></li>
+        <li><a href="#srv-seo"><span class="hv-ico" aria-hidden="true"><svg><use href="#ico-lupa"/></svg></span><span class="hv-txt"><strong>SEO</strong><small>Google y agentes IA</small></span><span class="hv-flecha" aria-hidden="true">↗</span></a></li>
+        <li><a href="#srv-auto"><span class="hv-ico" aria-hidden="true"><svg><use href="#ico-auto"/></svg></span><span class="hv-txt"><strong>Automatización</strong><small>Flujos 24/7</small></span><span class="hv-flecha" aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
+  </section>
 
-    <div class="hero-media">
-      <div class="hs-esc">
-        <img src="assets/img/hero-escritorio.webp" width="1672" height="941" fetchpriority="high" alt="Un notebook muestra tres sitios web: una constructora, un almacén y una consulta de kinesiología.">
-        <div class="hs-pc" aria-hidden="true">
-          <div class="hs-menu"><b></b><b>Chrome</b><span>Archivo</span><span>Editar</span><span>Ver</span><span>Historial</span><span>Marcadores</span><span>Pestaña</span><span>Ventana</span><span>Ayuda</span><span class="der">Jue 19 nov  9:41</span></div>
-          <div class="hs-tabs">
-            <span class="hs-luces"><i></i><i></i><i></i></span>
-            <div class="hs-tab on" data-t="0"><span class="fav" style="background:#e8772e">K</span><span>Constructora KAI · Galpones</span><span class="x">×</span></div>
-            <div class="hs-tab" data-t="1"><span class="fav" style="background:#141815;color:#c8a46a">B</span><span>Buen Vecino · Almacén y botillería</span><span class="x">×</span></div>
-            <div class="hs-tab" data-t="2"><span class="fav" style="background:#3f7f8c">K</span><span>Kinesiología Vital · Daniela Rojas</span><span class="x">×</span></div>
-            <span class="hs-mas">+</span>
+  <!-- ============ SERVICIOS ============ -->
+  <section class="seccion seccion-suave" id="servicios" aria-labelledby="servicios-titulo">
+    <div class="ancho">
+      <header class="seccion-cab">
+        <p class="etiqueta">Servicios</p>
+        <h2 id="servicios-titulo">Lo que tu negocio necesita, ni más ni menos.</h2>
+        <p class="seccion-intro">Cuatro servicios que se combinan. Mira lo que hace cada uno por tu negocio y, si dudas cuál elegir, cuéntanos qué quieres lograr.</p>
+      </header>
+      <div class="srv-lista" data-cartas>
+        <div class="carta" style="--i:0"><article class="srv" id="srv-web" data-srv="web" tabindex="-1" aria-labelledby="srv-web-t">
+          <div class="srv-txt">
+            <svg class="srv-ico" aria-hidden="true"><use href="#ico-web"/></svg>
+            <h3 id="srv-web-t">Sitios web a medida</h3>
+            <p>Un sitio pensado para que tus visitas pidan cotización. El cliente completa el formulario y recibe la confirmación al instante.</p>
+            <p class="srv-gana-t">Lo que ganas</p>
+            <ul class="srv-gana"><li><i aria-hidden="true">✓</i>Tus clientes cotizan solos, a cualquier hora.</li><li><i aria-hidden="true">✓</i>La solicitud te llega con todos los datos.</li><li><i aria-hidden="true">✓</i>Vendes y cobras en línea.</li></ul>
           </div>
+          <div class="srv-sep" aria-hidden="true"><i class="srv-sep-luz"></i><b class="srv-sep-punto"></b></div>
+          <div class="srv-demo srv-demo--web" role="img" aria-label="Ejemplo: en el sitio de una constructora se completa el formulario, aparece la estimación y se envía la solicitud; luego, en una tienda, se agregan dos productos y se confirma la compra.">
+        <div class="nb" aria-hidden="true"><div class="nb-tapa"><i class="nb-cam"></i><div class="demo-chrome"><div class="hs-pc">
           <div class="hs-barra"><span>←</span><span>→</span><span>↻</span><div class="hs-omni"><i>🔒</i><span class="hs-url">constructorakai.cl</span></div><span>☆</span><span>⋮</span></div>
           <div class="hs-vista">
             <!-- 0 · Constructora: cotizar -->
             <div class="hs-pag" data-p="0"><div class="hs-lienzo">
-              <img src="assets/img/hero-sitio-constructora.webp" width="1024" height="1536" alt="">
+              <img decoding="async" src="assets/img/hero-sitio-constructora.webp" width="1024" height="1536" alt="">
               <span class="hs-campo hs-campo--sel" style="left:76px;top:1210px">Galpón industrial</span>
               <span class="hs-campo" style="left:82px;top:1282px">1.200</span>
               <span class="hs-campo" style="left:545px;top:1282px">Quilicura</span>
@@ -138,7 +156,7 @@
             </div></div>
             <!-- 1 · Almacén: comprar -->
             <div class="hs-pag" data-p="1"><div class="hs-lienzo">
-              <img src="assets/img/hero-sitio-mercado.webp" width="1024" height="1336" alt="">
+              <img decoding="async" src="assets/img/hero-sitio-mercado.webp" width="1024" height="1336" alt="">
               <span class="hs-agregado hs-agr-1" style="left:69px;top:822px;width:88px;height:25px">Agregado ✓</span>
               <span class="hs-agregado hs-agr-2" style="left:306px;top:822px;width:88px;height:25px">Agregado ✓</span>
             </div>
@@ -149,146 +167,63 @@
                 <span class="pagar">Comprar</span>
               </div>
             </div>
+            <!-- Constructora: estimación referencial (precios de ejemplo) antes de pedir la cotización formal -->
+            <div class="hs-estimacion"><div class="hs-est-caja"><p class="hs-est-cab"><b>Estimación referencial</b><span class="hs-est-chip">Precios actualizados</span></p><p class="hs-est-sub">Galpón industrial · 1.200 m² · Quilicura</p><p class="hs-est-fila"><span>Estructura metálica</span><span>$98.400.000</span></p><p class="hs-est-fila"><span>Cubierta y revestimiento</span><span>$41.300.000</span></p><p class="hs-est-fila"><span>Radier y fundaciones</span><span>$36.800.000</span></p><p class="hs-est-fila"><span>Mano de obra e instalación</span><span>$52.500.000</span></p><p class="hs-est-total"><span>Total estimado</span><span>$229.000.000 <small>aprox.</small></span></p><p class="hs-est-nota">Valores referenciales calculados con precios de proveedores actualizados. Sujeto a visita técnica.</p><span class="hs-est-boton">Solicitar cotización formal</span></div></div>
+            <div class="hs-modal" data-m="0"><div class="hs-caja hs-caja--obra"><div class="ok">✓</div><h3>¡Solicitud enviada!</h3><p>Galpón industrial · 1.200 m² · Quilicura<br>Te contactaremos hoy con tu cotización.</p></div></div>
+            <div class="hs-modal" data-m="1"><div class="hs-caja hs-caja--almacen"><div class="ok">✓</div><h3>¡Compra confirmada!</h3><p>2 productos · $15.980<br>Despacho hoy en Ñuñoa, entre 18:00 y 20:00.</p></div></div>
+          </div>
+          <svg class="hs-cursor" viewBox="0 0 18 26"><path d="M1 1v20l5-5 3.6 8 3-1.4L9 15h7z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span class="hs-clic"></span>
+        </div></div></div><div class="nb-base"></div></div>
+          </div>
+        </article></div>
+
+        <div class="carta" style="--i:1"><article class="srv" id="srv-apps" data-srv="apps" tabindex="-1" aria-labelledby="srv-apps-t">
+          <div class="srv-txt">
+            <svg class="srv-ico" aria-hidden="true"><use href="#ico-dispositivos"/></svg>
+            <h3 id="srv-apps-t">Aplicaciones web y móviles</h3>
+            <p>Tus clientes reservan solos, a cualquier hora, y tú ves la hora registrada sin llamadas ni planillas.</p>
+            <p class="srv-gana-t">Lo que ganas</p>
+            <ul class="srv-gana"><li><i aria-hidden="true">✓</i>Reservan sin llamarte.</li><li><i aria-hidden="true">✓</i>La hora queda registrada en tu agenda.</li></ul>
+          </div>
+          <div class="srv-sep" aria-hidden="true"><i class="srv-sep-luz"></i><b class="srv-sep-punto"></b></div>
+          <div class="srv-demo srv-demo--apps" role="img" aria-label="Ejemplo: en la agenda de una consulta se elige el servicio, el jueves 19 y las 10:30, y queda la hora agendada.">
+        <div class="nb" aria-hidden="true"><div class="nb-tapa"><i class="nb-cam"></i><div class="demo-chrome"><div class="hs-pc">
+          <div class="hs-barra"><span>←</span><span>→</span><span>↻</span><div class="hs-omni"><i>🔒</i><span class="hs-url">kinesiologiavital.cl</span></div><span>☆</span><span>⋮</span></div>
+          <div class="hs-vista">
             <!-- 2 · Consulta: agendar -->
             <div class="hs-pag" data-p="2"><div class="hs-lienzo">
-              <img src="assets/img/hero-sitio-consulta.webp" width="1024" height="1536" alt="">
+              <img decoding="async" src="assets/img/hero-sitio-consulta.webp" width="1024" height="1536" alt="">
               <span class="hs-sel hs-sel--chip" style="left:77px;top:864px;width:235px;height:37px">Evaluación</span>
               <span class="hs-sel hs-sel--dia" style="left:498px;top:936px;width:27px;height:27px">19</span>
               <span class="hs-sel hs-sel--hora" style="left:803px;top:855px;width:69px;height:31px">10:30</span>
             </div></div>
 
-            <!-- Constructora: estimación referencial (precios de ejemplo) antes de pedir la cotización formal -->
-            <div class="hs-estimacion"><div class="hs-est-caja"><p class="hs-est-cab"><b>Estimación referencial</b><span class="hs-est-chip">Precios actualizados</span></p><p class="hs-est-sub">Galpón industrial · 1.200 m² · Quilicura</p><p class="hs-est-fila"><span>Estructura metálica</span><span>$98.400.000</span></p><p class="hs-est-fila"><span>Cubierta y revestimiento</span><span>$41.300.000</span></p><p class="hs-est-fila"><span>Radier y fundaciones</span><span>$36.800.000</span></p><p class="hs-est-fila"><span>Mano de obra e instalación</span><span>$52.500.000</span></p><p class="hs-est-total"><span>Total estimado</span><span>$229.000.000 <small>aprox.</small></span></p><p class="hs-est-nota">Valores referenciales calculados con precios de proveedores actualizados. Sujeto a visita técnica.</p><span class="hs-est-boton">Solicitar cotización formal</span></div></div>
-            <div class="hs-modal" data-m="0"><div class="hs-caja hs-caja--obra"><div class="ok">✓</div><h3>¡Solicitud enviada!</h3><p>Galpón industrial · 1.200 m² · Quilicura<br>Te contactaremos hoy con tu cotización.</p></div></div>
-            <div class="hs-modal" data-m="1"><div class="hs-caja hs-caja--almacen"><div class="ok">✓</div><h3>¡Compra confirmada!</h3><p>2 productos · $15.980<br>Despacho hoy en Ñuñoa, entre 18:00 y 20:00.</p></div></div>
             <div class="hs-modal" data-m="2"><div class="hs-caja hs-caja--kine"><div class="ok">✓</div><h3>¡Hora agendada!</h3><p>Evaluación · Jueves 19 de noviembre, 10:30<br>con Daniela Rojas · Av. Irarrázaval 2350</p></div></div>
           </div>
           <svg class="hs-cursor" viewBox="0 0 18 26"><path d="M1 1v20l5-5 3.6 8 3-1.4L9 15h7z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
           <span class="hs-clic"></span>
-        </div>
-      </div>
-      <!-- Rótulo bajo el notebook: nombra la función que muestra cada pestaña (js/hero.js, pestana()). -->
-      <div class="hs-rotulo" aria-hidden="true">
-        <div class="hs-ro-barra"><i><b></b></i><i><b></b></i><i><b></b></i></div>
-        <div class="hs-ro-textos">
-          <div class="hs-ro-item" data-r="0"><p class="hs-ro-tit"><span>Cotizador en línea</span></p><p class="hs-ro-txt">Tus clientes cotizan solos, a cualquier hora.</p></div>
-          <div class="hs-ro-item" data-r="1"><p class="hs-ro-tit"><span>Carro de compras</span></p><p class="hs-ro-txt">Vendes y cobras en línea.</p></div>
-          <div class="hs-ro-item" data-r="2"><p class="hs-ro-tit"><span>Agenda de horas</span></p><p class="hs-ro-txt">Reservan sin llamarte.</p></div>
-        </div>
-      </div>
-    </div>
-    <svg class="hs-estela" aria-hidden="true"><path class="hs-estela-halo"/><path class="hs-estela-luz"/></svg>
-  </section>
+        </div></div></div><div class="nb-base"></div></div>
+          </div>
+        </article></div>
 
-  <section class="intro-recorrido" aria-labelledby="intro-recorrido-titulo">
-    <div class="relato-caja">
-      <p class="relato-cierre-antes">Ya tienes tu sitio.</p>
-      <h2 class="relato-h" id="intro-recorrido-titulo">¿Basta con <em>tenerlo</em>?</h2>
-      <p class="relato-p">No. Un sitio que nadie encuentra no trae clientes. Te mostramos, paso a paso, cómo hacemos que te encuentren.</p>
-      <div class="relato-cierre-linea" aria-hidden="true"></div>
-    </div>
-    <!-- Motion graphics de la introducción (solo en escritorio con movimiento; el texto de arriba queda para
-         lectores de pantalla). Pregunta → "No." con el sitio perdido entre otros → los 6 canales → vuelan al índice. -->
-    <div class="ib" aria-hidden="true">
-      <canvas class="ib-puntos"></canvas>
-      <svg class="ib-lineas"><line data-l="0" pathLength="1"/><line data-l="1" pathLength="1"/><line data-l="2" pathLength="1"/><line data-l="3" pathLength="1"/><line data-l="4" pathLength="1"/><line data-l="5" pathLength="1"/></svg>
-      <div class="ib-sitio"><i class="ib-sitio-barra"><b></b><b></b><b></b></i><i class="ib-sitio-foto"></i><i class="ib-sitio-l1"></i><i class="ib-sitio-l2"></i><i class="ib-sitio-btn"></i></div>
-      <span class="ib-canal" data-c="0"><svg><use href="#logo-google"/></svg></span><span class="ib-canal" data-c="1"><svg><use href="#logo-maps"/></svg></span><span class="ib-canal" data-c="2"><svg><use href="#logo-gbp"/></svg></span><span class="ib-canal" data-c="3"><svg><use href="#logo-whatsapp"/></svg></span><span class="ib-canal" data-c="4"><svg><use href="#ico-chispa"/></svg></span><span class="ib-canal" data-c="5"><svg><use href="#logo-instagram"/></svg></span>
-      <p class="ib-eti">Ya tienes tu sitio.</p>
-      <p class="ib-pregunta"><span><span>¿Basta</span></span> <span><span>con</span></span> <span><span><em>tenerlo</em>?</span></span></p>
-      <p class="ib-no">No.</p>
-      <p class="ib-frase1">Un sitio que nadie encuentra no trae clientes.</p>
-      <p class="ib-frase2">Te mostramos, paso a paso, cómo hacemos que te encuentren.</p>
-    </div>
-  </section>
-
-  <!-- ============ RELATO (js/relato.js: GSAP + ScrollTrigger, pantalla fijada) ============
-       Debajo de 900px o con "reducir movimiento" no hay coreografía: estas mismas tres fotos (AVIF)
-       con su tarjeta de texto son la página entera, en flujo normal. -->
-  <section class="relato" id="relato" aria-labelledby="relato-titulo">
-    <!-- Entrada: titular sobre el crema; con JS, el escenario se abre detrás hasta llenar la pantalla -->
-    <div class="relato-cap relato-intro">
-      <p class="relato-eti">Una mañana cualquiera</p>
-      <h2 class="relato-h" id="relato-titulo">Tu negocio ya <em>trabaja duro</em>.</h2>
-    </div>
-    <div class="relato-pin">
-      <div class="relato-marco">
-        <!-- Dos columnas (solo en modo activo, ≥900px): la historia a la izquierda, los equipos a la
-             derecha. Las tarjetas se van apilando sin desaparecer; nada cambia de lado según el rubro. -->
-        <div class="relato-split">
-          <div class="relato-historia">
-            <p class="relato-rol relato-rol-cliente"><strong>Tu cliente</strong><span>Busca, compara y pregunta.</span></p>
-            <!-- Título breve por escena: en modo activo se muestra uno a la vez (no se apilan, ver CSS);
-                 bajo 900px o con "reducir movimiento" vuelven a su flujo normal con foto y párrafo. -->
-            <div class="relato-rotulos">
-              <div class="relato-cap" data-cap="0">
-                <img src="assets/img/relato-constructora.avif" alt="Una constructora instala la cubierta de un centro deportivo." loading="lazy">
-                <div class="relato-voz">
-                  <h3 class="relato-h">Un cliente busca una constructora y encuentra tu trabajo.</h3>
-                  <p class="relato-p">Si no encuentran tu trabajo, llaman a otro.</p>
-                </div>
-              </div>
-              <div class="relato-cap relato-idea-cap" data-idea="0">
-                <div class="relato-voz">
-                  <h3 class="relato-h">Quiere visitar el local y encuentra cómo llegar.</h3>
-                  <p class="relato-p">El mismo instante perdido.</p>
-                </div>
-              </div>
-              <div class="relato-cap" data-cap="1">
-                <img src="assets/img/relato-minimarket.avif" alt="Interior iluminado de un minimarket de barrio." loading="lazy">
-                <div class="relato-voz">
-                  <h3 class="relato-h">Después de su visita, comparte su experiencia.</h3>
-                  <p class="relato-p">No saben qué vendes, a qué hora abres ni si despachas. Y lo primero que hacen es buscarte en el teléfono.</p>
-                </div>
-              </div>
-              <div class="relato-cap relato-idea-cap" data-idea="1">
-                <div class="relato-voz">
-                  <h3 class="relato-h">Tiene una pregunta y puede escribirte directamente.</h3>
-                  <p class="relato-p">Tu sitio web.</p>
-                </div>
-              </div>
-              <div class="relato-cap" data-cap="2">
-                <img src="assets/img/relato-kinesiologia.avif" alt="Sala de atención de una clínica de kinesiología." loading="lazy">
-                <div class="relato-voz">
-                  <h3 class="relato-h">Pregunta por un servicio y descubre información de tu negocio.</h3>
-                  <p class="relato-p">Quieren saber quién los atiende, dónde estás y cómo reservar.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- iPhone del CLIENTE (solo ≥900px, sin reducir movimiento): abre una app desde su ícono
-                 por cada uno de los 5 resultados del sitio — los mismos de los chips del hero — y hace
-                 la acción real (buscar, pedir ruta, reseñar, escribir, preguntar a la IA). -->
-            <div class="relato-telefono" aria-hidden="true">
-              <span class="relato-telefono-boton relato-telefono-boton--accion"></span>
-              <span class="relato-telefono-boton relato-telefono-boton--vol1"></span>
-              <span class="relato-telefono-boton relato-telefono-boton--vol2"></span>
-              <span class="relato-telefono-boton relato-telefono-boton--encendido"></span>
-              <div class="relato-telefono-chasis">
-                <div class="relato-telefono-pantalla">
+        <div class="carta" style="--i:2"><article class="srv" id="srv-seo" data-srv="seo" tabindex="-1" aria-labelledby="srv-seo-t">
+          <div class="srv-txt">
+            <svg class="srv-ico" aria-hidden="true"><use href="#ico-lupa"/></svg>
+            <h3 id="srv-seo-t">SEO y posicionamiento en IA</h3>
+            <p>Cuando alguien busca lo que haces cerca de él, tu negocio aparece primero, con reseñas, horario y botón para reservar.</p>
+            <p class="srv-gana-t">Lo que ganas</p>
+            <ul class="srv-gana"><li><i aria-hidden="true">✓</i>Te encuentran cuando buscan lo que haces.</li><li><i aria-hidden="true">✓</i>Llegan directo a tu sitio.</li></ul>
+          </div>
+          <div class="srv-sep" aria-hidden="true"><i class="srv-sep-luz"></i><b class="srv-sep-punto"></b></div>
+          <div class="srv-demo srv-demo--seo" role="img" aria-label="Ejemplo con datos ficticios: en el celular se busca «constructora en Curicó» y aparece Constructora KAI con su ficha y su sitio.">
+        <div class="demo-movil" aria-hidden="true"><div class="relato-telefono-pantalla">
                   <span class="relato-telefono-isla"></span>
                   <div class="rp-estado"><span>9:41</span><i class="rp-bateria"></i></div>
-
-                  <!-- Pantalla de inicio: las apps se abren y se cierran desde su ícono -->
-                  <div class="rp-home">
-                    <span class="rp-app" data-app="0" data-nombre="Google"><svg><use href="#logo-google"/></svg></span>
-                    <span class="rp-app rp-app--maps" data-app="1" data-nombre="Maps"><svg><use href="#logo-maps"/></svg></span>
-                    <span class="rp-app rp-app--perfil" data-app="2" data-nombre="Perfil"><svg><use href="#logo-gbp"/></svg></span>
-                    <span class="rp-app rp-app--wa" data-app="3" data-nombre="WhatsApp"><svg><use href="#logo-whatsapp"/></svg></span>
-                    <span class="rp-app rp-app--ia" data-app="4" data-nombre="IA"><svg><use href="#ico-chispa"/></svg></span>
-                    <span class="rp-app rp-app--ig" data-app="5" data-nombre="Instagram"><svg><use href="#logo-instagram"/></svg></span>
-                    <span class="rp-app rp-app--tienda" data-app="6" data-nombre="Compras"><svg><use href="#ico-bolsa"/></svg></span>
-                    <span class="rp-app rp-app--web" data-app="7" data-nombre="Navegador"><svg><use href="#ico-web"/></svg></span>
-                    <div class="rp-dock">
-                      <span class="rp-app rp-app--tel"><svg><use href="#ico-tel"/></svg></span>
-                      <span class="rp-app rp-app--lupa"><svg><use href="#ico-lupa"/></svg></span>
-                      <span class="rp-app rp-app--pin"><svg><use href="#ico-pin"/></svg></span>
-                    </div>
-                  </div>
-
                   <!-- 0 · Google: escribe la búsqueda y entra al sitio -->
                   <div class="relato-pantalla" data-pantalla="0">
-                    <div class="rp-barra rp-barra--buscar"><svg class="rp-ico"><use href="#logo-google"/></svg><span class="rp-escribe">constructora en curicó</span></div>
+                    <div class="rp-barra rp-barra--buscar"><svg class="rp-ico"><use href="#logo-google"/></svg><span class="rp-escribe">constructora en curicó</span><span class="rp-bar-acc"><svg class="rp-bar-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0M12 17v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="rp-bar-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+                    <div class="rp-sug"><p class="rp-sug-fila"><svg class="rp-sug-lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>constructora en cu<b>ricó</b></span></p><p class="rp-sug-fila"><svg class="rp-sug-lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>constructora en cu<b>ricó obras</b></span></p><p class="rp-sug-fila"><svg class="rp-sug-lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>constructora en cu<b>ricó galpones</b></span></p></div>
                     <div class="rp-resultados">
                       <div class="rp-fila"><p class="rp-url">constructoramaulesur.cl</p><p class="rp-titulo">Constructora Maule Sur</p><p class="rp-snippet">Viviendas y ampliaciones en la Región del Maule.</p></div>
                       <article class="rp-lemsg" aria-label="Perfil de ejemplo de Constructora KAI">
@@ -308,322 +243,41 @@
                       <div class="rp-fila"><p class="rp-url">ingenieriacurico.cl</p><p class="rp-titulo">Ingeniería y Obras Curicó</p></div>
                     </div>
                   </div>
-                  <!-- 1 · Maps: cae el pin, sube la ficha y pide la ruta -->
-                  <div class="relato-pantalla" data-pantalla="1">
-                    <div class="rp-maps-buscar"><span class="rp-maps-lupa">⌕</span><span class="rp-maps-consulta">minimarket cerca de mí</span><span class="rp-maps-perfil">C</span></div>
-                    <div class="rp-mapa">
-                      <svg class="rp-maps-plano" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <rect width="300" height="360" fill="#eeeae2"/>
-                        <path d="M0 55 L300 55 M0 128 L300 128 M0 207 L300 207 M0 290 L300 290 M42 0 L42 360 M120 0 L120 360 M207 0 L207 360 M275 0 L275 360" fill="none" stroke="#fff" stroke-width="10"/>
-                        <path d="M0 234 L300 143 M79 0 L258 360" fill="none" stroke="#fff" stroke-width="9"/>
-                        <path d="M2 57 L300 57 M2 128 L300 128 M2 207 L300 207 M42 0 L42 360 M120 0 L120 360 M207 0 L207 360" fill="none" stroke="#d8d4cc" stroke-width="1"/>
-                        <path d="M10 7h27v41H10z M130 67h66v51h-66z M215 216h47v61h-47z" fill="#d5e8cc"/>
-                        <text x="48" y="118">Av. Irarrázaval</text><text x="125" y="196">Los Alerces</text><text x="207" y="283">Ñuñoa</text>
-                        <path class="rp-ruta-linea" d="M69 301 L69 254 L121 238 L121 204 L206 204 L206 155" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path class="rp-ruta-linea" d="M69 301 L69 254 L121 238 L121 204 L206 204 L206 155" fill="none" stroke="#4285f4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle class="rp-ruta-origen" cx="69" cy="301" r="7" fill="#4285f4" stroke="white" stroke-width="3"/>
-                      </svg>
-                      <span class="rp-maps-localidad">Ñuñoa</span>
-                      <svg class="rp-pin"><use href="#logo-maps"/></svg>
-                      <span class="rp-maps-ubicacion" aria-hidden="true">◎</span>
-                    </div>
-                    <div class="rp-ficha">
-                      <span class="rp-maps-tirador"></span>
-                      <p class="rp-ficha-nombre">Minimarket Buen Vecino</p>
-                      <p class="rp-maps-estrellas">4,8 <span>★★★★★</span> <small>(128) · Minimarket</small></p>
-                      <p class="rp-ficha-meta">Abierto <span>· Cierra a las 22:00</span></p>
-                      <p class="rp-maps-direccion">Av. Irarrázaval 2350, Ñuñoa</p>
-                      <span class="rp-boton">➤ &nbsp;Cómo llegar</span>
-                    </div>
-                    <div class="rp-ruta-panel"><span class="rp-ruta-volver">‹</span><div><small>Tu ubicación</small><strong>Minimarket Buen Vecino</strong></div><div class="rp-ruta-opciones"><b>🚶 &nbsp; 4 min</b><span>🚗 &nbsp; 2 min</span></div><p><b>4 min</b> · 300 m<br><small>Por Av. Irarrázaval</small></p><span class="rp-ruta-iniciar">➤ &nbsp; Iniciar</span></div>
-                  </div>
-                  <!-- 2 · Perfil de empresa: el cliente deja su reseña -->
-                  <div class="relato-pantalla" data-pantalla="2">
-                    <div class="rp-barra rp-barra--perfil"><svg class="rp-ico"><use href="#logo-gbp"/></svg><span>Minimarket Buen Vecino</span></div>
-                    <div class="rp-resenas">
-                      <div class="rp-perfil-foto"><img src="assets/img/relato-minimarket.avif" alt="" loading="lazy" decoding="async"></div>
-                      <p class="rp-perfil-nombre">Minimarket Buen Vecino</p>
-                      <p class="rp-perfil-calificacion">4,8 <span>★★★★★</span> <small>(128) · Minimarket</small></p>
-                      <p class="rp-perfil-estado">Abierto <span>· Cierra a las 22:00</span></p>
-                      <div class="rp-perfil-acciones"><span>➤<small>Cómo llegar</small></span><span>☎<small>Llamar</small></span><span>↗<small>Sitio web</small></span></div>
-                      <div class="rp-perfil-tabs"><b>Opiniones</b><span>Información</span><span>Fotos</span></div>
-                      <div class="rp-perfil-comentario"><b>María P.</b><span>★★★★★</span><small>Muy buena atención y todo ordenado.</small></div>
-                      <p class="rp-resena-tit">Califica tu visita</p>
-                      <p class="rp-estrellas-in"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></p>
-                      <p class="rp-campo"><span class="rp-escribe">Muy buena atención.</span></p>
-                      <span class="rp-boton rp-boton--publicar">Publicar</span>
-                      <div class="rp-respuesta-dueno"><p><b>Minimarket Buen Vecino</b> respondió a tu reseña</p><small>«¡Gracias, María! Qué bueno tenerte en el barrio. Te esperamos.»</small></div>
-                    </div>
-                  </div>
+                </div></div>
+          </div>
+        </article></div>
+
+        <div class="carta" style="--i:3"><article class="srv" id="srv-auto" data-srv="auto" tabindex="-1" aria-labelledby="srv-auto-t">
+          <div class="srv-txt">
+            <svg class="srv-ico" aria-hidden="true"><use href="#ico-auto"/></svg>
+            <h3 id="srv-auto-t">Automatización y flujos con IA</h3>
+            <p>El asistente responde, agenda la hora y programa el recordatorio. Tú recuperas el tiempo y puedes tomar la conversación cuando quieras.</p>
+            <p class="srv-gana-t">Lo que ganas</p>
+            <ul class="srv-gana"><li><i aria-hidden="true">✓</i>Responde al instante, a cualquier hora.</li><li><i aria-hidden="true">✓</i>Agenda y recuerda la hora por ti.</li></ul>
+          </div>
+          <div class="srv-sep" aria-hidden="true"><i class="srv-sep-luz"></i><b class="srv-sep-punto"></b></div>
+          <div class="srv-demo srv-demo--auto" role="img" aria-label="Ejemplo: una clienta pide hora por WhatsApp; el asistente responde con horas libres, ella elige las 17:30 y la hora queda agendada.">
+        <div class="demo-movil" aria-hidden="true"><div class="relato-telefono-pantalla">
+                  <span class="relato-telefono-isla"></span>
+                  <div class="rp-estado"><span>9:41</span><i class="rp-bateria"></i></div>
                   <!-- 3 · WhatsApp: escribe y envía -->
                   <div class="relato-pantalla" data-pantalla="3">
-                    <div class="rp-wa-cabecera"><span class="rp-wa-volver">‹</span><span class="rp-wa-avatar">KV</span><span class="rp-wa-datos"><b>Kinesiología Vital</b><small>Cuenta de empresa</small></span><span class="rp-wa-acciones">⌕ &nbsp; ⋮</span></div>
+                    <div class="rp-wa-cabecera"><span class="rp-wa-volver">‹</span><span class="rp-wa-avatar">KV</span><span class="rp-wa-datos"><b>Kinesiología Vital</b><small class="rp-wa-sub"><span class="rp-wa-sub-a">Cuenta de empresa</span><span class="rp-wa-sub-b">escribiendo…</span></small></span><span class="rp-wa-acciones">⋮</span></div>
                     <div class="rp-chat rp-wa-chat">
-                      <p class="rp-wa-seguridad">Los mensajes y las llamadas están cifrados de extremo a extremo.</p>
                       <p class="rp-wa-fecha">HOY</p>
-                      <p class="rp-burbuja rp-burbuja--yo rp-enviado">Hola, vi su página. ¿Tienen hora para hoy? <small class="rp-wa-hora">9:41</small> <svg class="rp-ticks"><use href="#ico-ticks"/></svg></p>
-                      <p class="rp-burbuja rp-wa-entrante">Hola Camila, sí. Tengo a las 17:30. ¿Te la reservo? <small class="rp-wa-hora">9:42</small></p>
-                      <p class="rp-burbuja rp-burbuja--yo rp-enviado-2">¡Sí, por favor! Muchas gracias. <small class="rp-wa-hora">9:42</small></p>
+                      <p class="rp-burbuja rp-burbuja--yo rp-enviado">Hola, ¿tienen hora para mañana? <small class="rp-wa-hora">9:41</small> <svg class="rp-ticks"><use href="#ico-ticks"/></svg></p>
+                      <div class="rp-burbuja rp-bot-1">¡Hola, Camila! Soy el asistente de Kinesiología Vital. Para mañana tengo estas horas: <small class="rp-wa-hora">9:41</small></div>
+                      <div class="rp-bot-opciones"><span>10:00</span><span>11:30</span><span class="rp-bot-op">17:30</span></div>
+                      <p class="rp-burbuja rp-burbuja--yo rp-enviado-2">17:30 <small class="rp-wa-hora">9:41</small> <svg class="rp-ticks"><use href="#ico-ticks"/></svg></p>
+                      <div class="rp-burbuja rp-bot-2">Listo, tu hora quedó agendada. Te escribiré un recordatorio antes. <small class="rp-wa-hora">9:41</small>
+                        <span class="rp-bot-cita"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-calendario"/></svg><span><b>Evaluación</b>Viernes 20 · 17:30</span></span></div>
                     </div>
-                    <div class="rp-envio"><span class="rp-campo-chat"><span class="rp-escribe">Hola, vi su página. ¿Tienen hora para hoy?</span><span class="rp-escribe rp-escribe--2">¡Sí, por favor! Muchas gracias.</span></span><i class="rp-envio-boton"></i></div>
+                    <div class="rp-envio"><span class="rp-campo-chat"><span class="rp-escribe">Hola, ¿tienen hora para mañana?</span></span><i class="rp-envio-boton"></i></div>
                   </div>
-                  <!-- 4 · Búsqueda con IA: el agente busca, lee el sitio y responde citándolo -->
-                  <div class="relato-pantalla" data-pantalla="4">
-                    <div class="rp-barra rp-barra--ia"><span class="rp-chatgpt-menu">☰</span><strong>ChatGPT</strong><span class="rp-chatgpt-desplegar">⌄</span><span class="rp-chatgpt-nuevo">✎</span></div>
-                    <div class="rp-ia-compositor"><span class="rp-escribe">¿Dónde puedo hacer kinesiología cerca de Ñuñoa?</span></div>
-                    <div class="rp-chat rp-chatgpt">
-                      <p class="rp-burbuja rp-burbuja--yo">¿Dónde puedo hacer kinesiología cerca de Ñuñoa?</p>
-                      <p class="rp-agente"><svg class="rp-agente-ico"><use href="#ico-chispa"/></svg><span class="rp-paso rp-paso--1">Buscando en la web…</span><span class="rp-paso rp-paso--2">Leyendo kinesiologiavital.cl…</span></p>
-                      <div class="rp-burbuja rp-burbuja--ia">
-                        <span class="rp-stream">Kinesiología Vital es una consulta en Ñuñoa que nació para acompañar a personas a recuperar su movilidad y volver a las actividades que disfrutan.</span>
-                        <div class="rp-ia-detalles">
-                          <strong>¿Cómo te puede ayudar?</strong>
-                          <p>Evaluación personalizada, rehabilitación deportiva y recuperación de lesiones.</p>
-                          <div class="rp-ia-fotos"><img src="assets/cuadros/relato-1600/c265.avif" alt="" loading="lazy" decoding="async"><img src="assets/img/relato-kinesiologia.avif" alt="" loading="lazy" decoding="async"></div>
-                          <p><b>Atención:</b> consulta por horarios y reserva.</p>
-                          <span class="rp-fuente"><svg><use href="#ico-web"/></svg>kinesiologiavital.cl</span>
-                          <small class="rp-ia-ejemplo">Respuesta y negocio de ejemplo</small>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- 5 · Instagram: revisa las obras del perfil y toca "Ver sitio web" -->
-                  <div class="relato-pantalla rp-ig" data-pantalla="5">
-                    <div class="rp-ig-cab"><b>constructorakai</b><span>☰</span></div>
-                    <div class="rp-ig-perfil"><span class="rp-ig-avatar"><svg><use href="#logo-constructora-kai"/></svg></span>
-                      <div class="rp-ig-cifras"><p><b>148</b><small>publicaciones</small></p><p><b>2.310</b><small>seguidores</small></p><p><b>214</b><small>seguidos</small></p></div></div>
-                    <p class="rp-ig-bio"><b>Constructora KAI</b>Galpones y recintos deportivos · Curicó<span class="rp-ig-link">constructorakai.cl</span></p>
-                    <div class="rp-ig-botones"><span class="rp-ig-btn rp-ig-btn--sitio">Ver sitio web</span><span class="rp-ig-btn">Mensaje</span></div>
-                    <div class="rp-ig-marco"><div class="rp-ig-grilla"><img src="assets/cuadros/relato-960/c008.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c022.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c036.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c050.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c064.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c078.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c092.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c104.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c112.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c015.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c057.avif" alt="" loading="lazy"><img src="assets/cuadros/relato-960/c099.avif" alt="" loading="lazy"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                </div></div>
           </div>
-
-          <!-- iPad del DUEÑO: su panel; en el mismo instante en que el cliente actúa en su iPhone,
-               aparece en la lista lo que pasó. -->
-          <p class="relato-rol relato-rol-negocio"><strong>Tu negocio</strong><span>Trabaja mientras lo descubren.</span></p>
-          <div class="relato-escena">
-            <span class="relato-ipad-camara" aria-hidden="true"></span>
-            <div class="relato-ipad-pantalla">
-              <div class="relato-ipad-estado" aria-hidden="true"><span class="rpa-hora"><b>9:41</b> jue 19 nov</span><span class="rpa-estado-der"><svg class="rpa-wifi" viewBox="0 0 16 12"><path d="M8 11.2l2.2-2.6a3.3 3.3 0 0 0-4.4 0zM3.2 6.4l1.4 1.6a5.1 5.1 0 0 1 6.8 0l1.4-1.6a7.2 7.2 0 0 0-9.6 0zM.4 3.3l1.4 1.6a9 9 0 0 1 12.4 0l1.4-1.6a11.1 11.1 0 0 0-15.2 0z" fill="currentColor"/></svg><b>100 %</b><i class="rp-bateria"></i></span></div>
-              <!-- iPad del DUEÑO: cada acción del cliente llega a la app real donde la vería el dueño.
-                   data-vista = app en pantalla; data-aparece / data-escena = lo que cambia en cada escena. -->
-              <div class="relato-panel" aria-hidden="true">
-                <div class="rpa-aviso" data-banner="2"><svg class="rpa-aviso-ico rpa-aviso-ico--gbp"><use href="#logo-gbp"/></svg><div><p class="rpa-aviso-cab"><b>Perfil de Empresa</b><span>ahora</span></p><p class="rpa-aviso-tit">Nueva reseña ★★★★★</p><p class="rpa-aviso-txt">María P.: «Lo encontré apenas me mudé al barrio. Muy buena atención.»</p></div></div>
-                <div class="rpa-aviso" data-banner="3"><span class="rpa-aviso-ico rpa-aviso-ico--wa"><svg><use href="#logo-whatsapp"/></svg></span><div><p class="rpa-aviso-cab"><b>WhatsApp Business</b><span>ahora</span></p><p class="rpa-aviso-tit">Camila</p><p class="rpa-aviso-txt">Hola, vi su página. ¿Tienen hora para hoy?</p></div></div>
-                <i class="rpa-inicio"></i>
-                <div class="rpa-vista rpa-ga" data-vista="0">
-                  <header class="rpa-barra"><svg class="rpa-ga-logo" viewBox="0 0 24 24"><rect x="15" y="2" width="6" height="20" rx="3" fill="#f9ab00"/><rect x="8" y="9" width="6" height="13" rx="3" fill="#e37400"/><circle cx="4.5" cy="18.5" r="3" fill="#e37400"/></svg><p><b>Analytics</b><span>constructorakai.cl</span></p><i class="rpa-avatar">DR</i></header>
-                  <div class="rpa-ga-cuerpo">
-                    <p class="rpa-h">Tiempo real <span>Últimos 30 minutos</span></p>
-                    <div class="rpa-ga-grilla">
-                      <section class="rpa-card">
-                        <p class="rpa-eti">Usuarios activos en los últimos 30 minutos</p>
-                        <p class="rpa-numero"><span class="rpa-cifra" data-escena="0" data-escena2="5"><b>3</b><b>4</b><b>5</b></span></p>
-                        <p class="rpa-eti">Usuarios activos por minuto</p>
-                        <div class="rpa-barras"><i style="height:50%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:0%"></i><i style="height:50%"></i><i style="height:0%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:25%"></i><i class="rpa-barra-nueva" data-crece="0"></i></div>
-                      </section>
-                      <section class="rpa-card">
-                        <p class="rpa-eti rpa-tabla-cab"><span>Fuente de la sesión</span><span>Usuarios</span></p>
-                        <p class="rpa-fila"><span>google</span><span class="rpa-cifra" data-escena="0"><b>2</b><b>3</b></span></p><p class="rpa-fila"><span>(direct)</span><span>1</span></p><p class="rpa-fila rpa-resalta" data-resalta="5"><span>instagram.com</span><span class="rpa-cifra" data-escena="5"><b>1</b><b>2</b></span></p>
-                      </section>
-                      <section class="rpa-card">
-                        <p class="rpa-eti rpa-tabla-cab"><span>Título de página</span><span>Vistas</span></p>
-                        <p class="rpa-fila"><span>Proyectos · Constructora KAI</span><span class="rpa-cifra" data-escena="0"><b>2</b><b>3</b></span></p><p class="rpa-fila"><span>Inicio</span><span>3</span></p><p class="rpa-fila"><span>Cotiza tu proyecto</span><span>1</span></p>
-                      </section>
-                    </div>
-                  </div>
-                </div>
-                <div class="rpa-vista" data-vista="1">
-                  <div class="rpa-safari"><span class="rpa-safari-nav">▢ &nbsp;‹ &nbsp;›</span><span class="rpa-safari-url">🔒 business.google.com</span><span class="rpa-safari-nav">⇧ &nbsp;＋ &nbsp;⧉</span></div>
-                  <header class="rpa-barra"><svg class="rpa-gbp-logo"><use href="#logo-gbp"/></svg><p><b>Minimarket Buen Vecino</b><span>Tu Perfil de Empresa en Google</span></p><i class="rpa-avatar">DR</i></header>
-                  <nav class="rpa-chips"><span class="on">Rendimiento</span><span>Reseñas</span><span>Mensajes</span><span>Fotos</span><span>Editar perfil</span></nav>
-                  <div class="rpa-gbp-grilla">
-                    <section class="rpa-card">
-                      <p class="rpa-eti">Interacciones con tu perfil · noviembre</p>
-                      <p class="rpa-numero"><span class="rpa-cifra" data-escena="1"><b>128</b><b>129</b></span></p>
-                      <div class="rpa-filas-grandes">
-                        <p class="rpa-fila rpa-fila--ico"><span><i class="rpa-ico" style="background:#1a73e8"></i>Solicitudes de indicaciones</span><span class="rpa-cifra" data-escena="1"><b>41</b><b>42</b></span></p>
-                        <p class="rpa-fila rpa-fila--ico"><span><i class="rpa-ico" style="background:#34a853"></i>Llamadas</span><span>18</span></p>
-                        <p class="rpa-fila rpa-fila--ico"><span><i class="rpa-ico" style="background:#fbbc04"></i>Clics al sitio web</span><span>63</span></p>
-                        <p class="rpa-fila rpa-fila--ico"><span><i class="rpa-ico" style="background:#ea4335"></i>Mensajes</span><span>6</span></p>
-                      </div>
-                    </section>
-                    <section class="rpa-card">
-                      <p class="rpa-eti">Reseñas</p>
-                      <p class="rpa-nota"><b>4,8</b><span class="rpa-estrellas">★★★★★</span><span>(<span class="rpa-cifra" data-escena="2"><b>128</b><b>129</b></span>)</span></p>
-                      <div class="rpa-resena rpa-resalta" data-aparece="2"><p class="rpa-resena-cab"><i class="rpa-avatar rpa-avatar--b">M</i><b>María P.</b><span class="rpa-estrellas">★★★★★</span><span class="rpa-tenue">hace un momento</span></p><p>Lo encontré apenas me mudé al barrio. Muy buena atención.</p><p class="rpa-boton rpa-boton--responder">Responder</p><div class="rpa-respuesta"><p class="rpa-respuesta-eti">Respuesta del propietario</p><p class="rpa-respuesta-txt"><span class="rpa-teclea">¡Gracias, María! Qué bueno tenerte en el barrio. Te esperamos.</span></p><p class="rpa-boton rpa-boton--publicar">Publicar</p></div></div>
-                      <div class="rpa-resena"><p class="rpa-resena-cab"><i class="rpa-avatar rpa-avatar--c">P</i><b>Pedro A.</b><span class="rpa-estrellas">★★★★★</span><span class="rpa-tenue">hace 2 días</span></p><p>Siempre tienen de todo y despachan rápido.</p><p class="rpa-respondida">Respondiste: «¡Gracias, Pedro!»</p></div>
-                    </section>
-                  </div>
-                </div>
-                <div class="rpa-vista rpa-wa" data-vista="2">
-                  <nav class="rpa-wa-riel"><i class="on"></i><i></i><i></i><i></i></nav>
-                  <aside class="rpa-wa-lista">
-                    <p class="rpa-wa-titulo">Chats</p>
-                    <p class="rpa-wa-buscar">Buscar</p>
-                    <p class="rpa-chips rpa-chips--wa"><span class="on">Todos</span><span>No leídos</span><span>Etiquetas</span></p>
-                    <div class="rpa-wa-hueco"><div class="rpa-wa-chat rpa-wa-chat--nuevo" data-aparece="3"><i class="rpa-avatar rpa-avatar--d">C</i><p><b>Camila</b><span>Hola, vi su página. ¿Tienen hora para hoy?</span></p><p class="rpa-wa-meta"><span>10:12</span><i>1</i></p></div></div>
-                    <div class="rpa-wa-chat"><i class="rpa-avatar rpa-avatar--b">P</i><p><b>Pedro Soto</b><span>Perfecto, nos vemos el martes.</span></p><p class="rpa-wa-meta"><span>09:41</span></p></div>
-                    <div class="rpa-wa-chat"><i class="rpa-avatar rpa-avatar--c">A</i><p><b>Ana Muñoz</b><span>¡Gracias! Me sirvió mucho la sesión.</span></p><p class="rpa-wa-meta"><span>Ayer</span></p></div>
-                    <div class="rpa-wa-chat"><i class="rpa-avatar">L</i><p><b>Luis Herrera</b><span>¿Atienden con Fonasa?</span></p><p class="rpa-wa-meta"><span>Ayer</span></p></div>
-                  </aside>
-                  <div class="rpa-wa-conversa">
-                    <div class="rpa-wa-vacio"><p>WhatsApp Business</p><span>Kinesiología Vital</span></div>
-                    <div class="rpa-wa-abierto" data-aparece="3">
-                      <header><i class="rpa-avatar rpa-avatar--d">C</i><p><b>Camila</b><span>en línea</span></p></header>
-                      <div class="rpa-wa-fondo">
-                        <p class="rpa-wa-aviso">Escribió desde el botón de WhatsApp de tu sitio web</p>
-                        <p class="rpa-wa-burbuja">Hola, vi su página. ¿Tienen hora para hoy?<span>10:12</span></p>
-                        <p class="rpa-wa-burbuja rpa-wa-burbuja--yo" data-ipad-envia="3">Hola Camila, sí. Tengo a las 17:30. ¿Te la reservo?<span>10:13 ✓✓</span></p>
-                        <p class="rpa-wa-burbuja" data-ipad-recibe="3">¡Sí, por favor! Muchas gracias.<span>10:13</span></p>
-                      </div>
-                      <p class="rpa-wa-escribir"><span class="rpa-wa-placeholder">Escribe un mensaje</span><span class="rpa-teclea">Hola Camila, sí. Tengo a las 17:30. ¿Te la reservo?</span><i class="rpa-wa-enviar"></i></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="rpa-vista rpa-ga" data-vista="3">
-                  <header class="rpa-barra"><svg class="rpa-ga-logo" viewBox="0 0 24 24"><rect x="15" y="2" width="6" height="20" rx="3" fill="#f9ab00"/><rect x="8" y="9" width="6" height="13" rx="3" fill="#e37400"/><circle cx="4.5" cy="18.5" r="3" fill="#e37400"/></svg><p><b>Analytics</b><span>kinesiologiavital.cl</span></p><i class="rpa-avatar">DR</i></header>
-                  <div class="rpa-ga-cuerpo">
-                    <p class="rpa-h">Tiempo real <span>Últimos 30 minutos</span></p>
-                    <div class="rpa-ga-grilla">
-                      <section class="rpa-card">
-                        <p class="rpa-eti">Usuarios activos en los últimos 30 minutos</p>
-                        <p class="rpa-numero"><span class="rpa-cifra" data-escena="4"><b>3</b><b>4</b></span></p>
-                        <p class="rpa-eti">Usuarios activos por minuto</p>
-                        <div class="rpa-barras"><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:0%"></i><i style="height:50%"></i><i style="height:0%"></i><i style="height:50%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:50%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:25%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:25%"></i><i style="height:25%"></i><i style="height:25%"></i><i style="height:0%"></i><i style="height:0%"></i><i class="rpa-barra-nueva" data-crece="4"></i></div>
-                      </section>
-                      <section class="rpa-card">
-                        <p class="rpa-eti rpa-tabla-cab"><span>Fuente de la sesión</span><span>Usuarios</span></p>
-                        <p class="rpa-fila"><span>google</span><span>2</span></p><p class="rpa-fila"><span>(direct)</span><span>1</span></p><p class="rpa-fila rpa-resalta" data-aparece="4"><span>chatgpt.com</span><span>1</span></p>
-                      </section>
-                      <section class="rpa-card">
-                        <p class="rpa-eti rpa-tabla-cab"><span>Título de página</span><span>Vistas</span></p>
-                        <p class="rpa-fila"><span>Reservar hora · Kinesiología Vital</span><span class="rpa-cifra" data-escena="4"><b>1</b><b>2</b></span></p><p class="rpa-fila"><span>Inicio</span><span>2</span></p><p class="rpa-fila"><span>Servicios</span><span>1</span></p>
-                      </section>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="relato-zona relato-zona--cliente" aria-hidden="true"><p>Tu cliente</p></div>
-        <div class="relato-zona relato-zona--negocio" aria-hidden="true"><p>Tu negocio</p></div>
-        <!-- Índice de capítulos: gris = viene, oscuro = en curso, en color = ya pasó. Al terminar sirve
-             para volver a ver cualquier capítulo. -->
-        <nav class="relato-indice" aria-label="Capítulos del recorrido"><button type="button" data-indice="0" data-repetir="0" aria-label="Ver de nuevo: Google" title="Google"><svg aria-hidden="true"><use href="#logo-google"/></svg><span>Google</span></button><button type="button" data-indice="1" data-repetir="1" aria-label="Ver de nuevo: Mapa" title="Mapa"><svg aria-hidden="true"><use href="#logo-maps"/></svg><span>Mapa</span></button><button type="button" data-indice="2" data-repetir="2" aria-label="Ver de nuevo: Reseñas" title="Reseñas"><svg aria-hidden="true"><use href="#logo-gbp"/></svg><span>Reseñas</span></button><button type="button" data-indice="3" data-repetir="3" aria-label="Ver de nuevo: WhatsApp" title="WhatsApp"><svg aria-hidden="true"><use href="#logo-whatsapp"/></svg><span>WhatsApp</span></button><button type="button" data-indice="4" data-repetir="4" aria-label="Ver de nuevo: IA" title="IA"><svg aria-hidden="true"><use href="#ico-chispa"/></svg><span>IA</span></button><button type="button" data-indice="5" data-repetir="5" aria-label="Ver de nuevo: Instagram" title="Instagram"><svg aria-hidden="true"><use href="#logo-instagram"/></svg><span>Instagram</span></button><span class="relato-control" role="group" aria-label="Reproducción de los capítulos"><button type="button" class="rc-ant" aria-label="Capítulo anterior" title="Capítulo anterior">‹</button><button type="button" class="rc-pausa" aria-label="Pausar" title="Pausar"><i></i></button><button type="button" class="rc-sig" aria-label="Capítulo siguiente" title="Capítulo siguiente">›</button></span><p class="ri-pista">Recorre la solución paso a paso con estos botones</p></nav>
-        <button type="button" class="relato-saltar-anim">Saltar animación <span aria-hidden="true">↓</span></button>
-        <!-- Explicación paso a paso (solo en modo activo): un capítulo por canal, tres pasos cada uno. -->
-        <div class="relato-guion" aria-live="polite">
-            <div class="rg-cap" data-guion="0">
-              <div class="rg-cab"><span class="rg-ico" aria-hidden="true"><svg><use href="#logo-google"/></svg></span><p class="rg-eti">Capítulo 1 de 6 · Google</p></div>
-              <h3 class="rg-titulo">Te encuentran en Google</h3>
-              <ol class="rg-pasos"><li class="rg-paso" data-paso="0-0"><span class="rg-n">1</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Alguien busca «constructora en Curicó».</p></div></li><li class="rg-paso" data-paso="0-1"><span class="rg-n">2</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Aparecen varias constructoras. La tuya destaca con fotos de tus obras y una descripción clara, y entra a verla.</p></div></li><li class="rg-paso" data-paso="0-2"><span class="rg-n">3</span><div><p class="rg-quien rg-quien--negocio">Tu negocio</p><p class="rg-txt">Lo ves en ese momento en Google Analytics: una visita nueva que llegó desde Google.</p></div></li></ol>
-              <div class="rg-como"><p class="rg-como-eti">Cómo lo logramos</p><p class="rg-como-txt">Indexamos tu sitio en Google (Search Console y mapa del sitio), con textos y velocidad pensados para búsquedas de tu zona.</p></div>
-            </div>
-            <div class="rg-cap" data-guion="1">
-              <div class="rg-cab"><span class="rg-ico" aria-hidden="true"><svg><use href="#logo-maps"/></svg></span><p class="rg-eti">Capítulo 2 de 6 · Mapa</p></div>
-              <h3 class="rg-titulo">Llegan a tu local</h3>
-              <ol class="rg-pasos"><li class="rg-paso" data-paso="1-0"><span class="rg-n">1</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Busca un minimarket cerca.</p></div></li><li class="rg-paso" data-paso="1-1"><span class="rg-n">2</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Tu ficha aparece en el mapa con horario y dirección.</p></div></li><li class="rg-paso" data-paso="1-2"><span class="rg-n">3</span><div><p class="rg-quien rg-quien--negocio">Tu negocio</p><p class="rg-txt">Pide cómo llegar, y en tu Perfil de Empresa sube «Solicitudes de indicaciones».</p></div></li></ol>
-              <div class="rg-como"><p class="rg-como-eti">Cómo lo logramos</p><p class="rg-como-txt">Creamos y verificamos tu Perfil de Empresa en Google, con dirección, horarios y fotos, enlazado a tu sitio.</p></div>
-            </div>
-            <div class="rg-cap" data-guion="2">
-              <div class="rg-cab"><span class="rg-ico" aria-hidden="true"><svg><use href="#logo-gbp"/></svg></span><p class="rg-eti">Capítulo 3 de 6 · Reseñas</p></div>
-              <h3 class="rg-titulo">Te recomiendan</h3>
-              <ol class="rg-pasos"><li class="rg-paso" data-paso="2-0"><span class="rg-n">1</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Después de comprar, deja 5 estrellas.</p></div></li><li class="rg-paso" data-paso="2-1"><span class="rg-n">2</span><div><p class="rg-quien rg-quien--negocio">Tu negocio</p><p class="rg-txt">Te llega el aviso al momento y respondes desde el iPad.</p></div></li><li class="rg-paso" data-paso="2-2"><span class="rg-n">3</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Su reseña ahora muestra tu respuesta: los próximos clientes ven que atiendes.</p></div></li></ol>
-              <div class="rg-como"><p class="rg-como-eti">Cómo lo logramos</p><p class="rg-como-txt">Te dejamos un enlace directo para pedir reseñas, y te avisan para que las respondas.</p></div>
-            </div>
-            <div class="rg-cap" data-guion="3">
-              <div class="rg-cab"><span class="rg-ico" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></span><p class="rg-eti">Capítulo 4 de 6 · WhatsApp</p></div>
-              <h3 class="rg-titulo">Te escriben directo</h3>
-              <ol class="rg-pasos"><li class="rg-paso" data-paso="3-0"><span class="rg-n">1</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Desde el botón de tu sitio, Camila escribe por WhatsApp.</p></div></li><li class="rg-paso" data-paso="3-1"><span class="rg-n">2</span><div><p class="rg-quien rg-quien--negocio">Tu negocio</p><p class="rg-txt">Te llega el mensaje y le ofreces un horario.</p></div></li><li class="rg-paso" data-paso="3-2"><span class="rg-n">3</span><div><p class="rg-quien rg-quien--ambos">Los dos</p><p class="rg-txt">Confirma la hora: un paciente nuevo, sin llamadas perdidas.</p></div></li></ol>
-              <div class="rg-como"><p class="rg-como-eti">Cómo lo logramos</p><p class="rg-como-txt">Botón de WhatsApp en cada página con el mensaje ya escrito, y WhatsApp Business configurado.</p></div>
-            </div>
-            <div class="rg-cap" data-guion="4">
-              <div class="rg-cab"><span class="rg-ico" aria-hidden="true"><svg><use href="#ico-chispa"/></svg></span><p class="rg-eti">Capítulo 5 de 6 · IA</p></div>
-              <h3 class="rg-titulo">La IA te recomienda</h3>
-              <ol class="rg-pasos"><li class="rg-paso" data-paso="4-0"><span class="rg-n">1</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Pregunta a ChatGPT por kinesiología en su comuna.</p></div></li><li class="rg-paso" data-paso="4-1"><span class="rg-n">2</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">ChatGPT lee tu sitio y te recomienda con tus datos.</p></div></li><li class="rg-paso" data-paso="4-2"><span class="rg-n">3</span><div><p class="rg-quien rg-quien--negocio">Tu negocio</p><p class="rg-txt">En Analytics ves la visita que llegó desde chatgpt.com.</p></div></li></ol>
-              <div class="rg-como"><p class="rg-como-eti">Cómo lo logramos</p><p class="rg-como-txt">Datos estructurados y preguntas frecuentes en tu sitio, para que la IA entienda tu negocio y lo recomiende.</p></div>
-            </div>
-            <div class="rg-cap" data-guion="5">
-              <div class="rg-cab"><span class="rg-ico" aria-hidden="true"><svg><use href="#logo-instagram"/></svg></span><p class="rg-eti">Capítulo 6 de 6 · Instagram</p></div>
-              <h3 class="rg-titulo">Te descubren en redes</h3>
-              <ol class="rg-pasos"><li class="rg-paso" data-paso="5-0"><span class="rg-n">1</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Ve las obras de Constructora KAI en Instagram y recorre su perfil.</p></div></li><li class="rg-paso" data-paso="5-1"><span class="rg-n">2</span><div><p class="rg-quien">Tu cliente</p><p class="rg-txt">Toca «Ver sitio web» y llega directo a tus proyectos.</p></div></li><li class="rg-paso" data-paso="5-2"><span class="rg-n">3</span><div><p class="rg-quien rg-quien--negocio">Tu negocio</p><p class="rg-txt">En Analytics aparece la visita que llegó desde instagram.com.</p></div></li></ol>
-              <div class="rg-como"><p class="rg-como-eti">Cómo lo logramos</p><p class="rg-como-txt">Enlazamos tus redes con tu sitio: botones visibles, tu sitio en la biografía de Instagram y enlaces marcados para medir cuántos clientes llegan desde ahí.</p></div>
-            </div>
-        </div>
-        <div class="relato-cap relato-final" data-cap="3">
-          <div class="relato-caja">
-            <p class="relato-cierre-antes">Cada interacción puede acercar un cliente a tu negocio.</p>
-            <h2 class="relato-h">Que encuentren<br>lo que hace <em>único</em><br>a tu negocio.</h2>
-            <p class="relato-p">Tu web conecta lo que ofreces con las personas que lo están buscando.</p>
-            <p class="relato-puente">Y cuando llegan, tu sitio puede <strong>cotizar, vender o agendar</strong> por ti. <a href="#servicios">Ver qué desarrollamos <span aria-hidden="true">→</span></a></p>
-            <p class="relato-leer"><button type="button" class="relato-leer-btn">Leer los 6 capítulos en resumen</button></p>
-            <div class="relato-cierre-linea" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="relato-sombra" aria-hidden="true"></div>
-        <div class="relato-progreso" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        </article></div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICIOS ============ -->
-  <dialog class="relato-resumen" aria-labelledby="resumen-titulo" data-lenis-prevent>
-    <div class="rr-cuerpo">
-      <p class="rr-eti">El recorrido en resumen</p>
-      <h2 id="resumen-titulo" class="rr-titulo">Cómo hacemos que te encuentren</h2>
-      <div class="rr-pestanas" role="tablist" aria-label="Capítulos"></div>
-      <div class="rr-capitulos"></div>
-      <div class="rr-acciones"><button type="button" class="rr-ant">← Anterior</button><button type="button" class="rr-sig">Siguiente →</button><button type="button" class="rr-cerrar">Cerrar</button></div>
-    </div>
-  </dialog>
-
-  <section class="seccion seccion-suave" id="servicios" aria-labelledby="servicios-titulo">
-    <div class="ancho">
-      <header class="seccion-cab">
-        <p class="etiqueta">Servicios</p>
-        <h2 id="servicios-titulo">Lo que tu negocio necesita, ni más ni menos.</h2>
-        <p class="seccion-intro">Tres formas de trabajar juntos. Si no sabes cuál te sirve, cuéntanos qué quieres lograr y te recomendamos una.</p>
-      </header>
-      <ol class="servicios">
-        <li class="servicio">
-          <span class="servicio-num" aria-hidden="true">01</span>
-          <h3>Landing pages</h3>
-          <p>Una sola página con un objetivo claro: que te escriban, te llamen o te pidan una cotización.</p>
-          <p class="servicio-para">Sirve si vas a lanzar un servicio, hacer publicidad o recién partes.</p>
-          <ul>
-            <li>Diseño hecho para tu negocio</li>
-            <li>Botón directo a WhatsApp</li>
-            <li>Lista para verse bien en el celular</li>
-          </ul>
-        </li>
-        <li class="servicio">
-          <span class="servicio-num" aria-hidden="true">02</span>
-          <h3>Sitios web</h3>
-          <p>Varias páginas para presentar tu negocio completo: qué haces, tus trabajos, tu equipo y cómo contactarte.</p>
-          <p class="servicio-para">Sirve si tus clientes necesitan conocerte antes de decidir.</p>
-          <ul>
-            <li>Páginas de servicios y de trabajos</li>
-            <li>Textos ordenados y fáciles de leer</li>
-            <li>Formulario y contacto por WhatsApp</li>
-          </ul>
-        </li>
-        <li class="servicio">
-          <span class="servicio-num" aria-hidden="true">03</span>
-          <h3>Apps y sistemas a medida</h3>
-          <p>Herramientas que ordenan el trabajo diario: cotizadores, reservas, catálogos o paneles para tu equipo.</p>
-          <p class="servicio-para">Sirve si hoy lo resuelves con planillas, papel o muchos mensajes.</p>
-          <ul>
-            <li>Pensado según cómo trabajas hoy</li>
-            <li>Uso desde el computador y el celular</li>
-            <li>Crece por etapas, según lo que necesites</li>
-          </ul>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -631,32 +285,43 @@
   <section class="seccion" id="proyectos" aria-labelledby="proyectos-titulo">
     <div class="ancho">
       <header class="seccion-cab">
-        <p class="etiqueta">Proyectos de ejemplo</p>
-        <h2 id="proyectos-titulo">Así se puede ver tu rubro.</h2>
-        <p class="seccion-intro">Estos son conceptos de demostración creados para mostrar el estilo de trabajo. No corresponden a clientes reales.</p>
+        <p class="etiqueta">Proyectos</p>
+        <h2 id="proyectos-titulo">Sitios que ya están en línea.</h2>
+        <p class="seccion-intro">Algunos de los sitios que hemos diseñado y desarrollado. Ábrelos y recórrelos.</p>
       </header>
       <ul class="proyectos">
         <li class="proyecto">
-          <img src="assets/img/ejemplo-constructora.webp" width="880" height="660" loading="lazy" alt="Notebook con el concepto de sitio para una constructora: foto de obra y galería de proyectos.">
-          <p class="proyecto-tipo">Concepto · Construcción</p>
-          <h3>Sitio para una constructora</h3>
-          <p>Las obras al frente, con galería de proyectos y un botón para pedir cotización.</p>
+          <a class="proyecto-img" href="https://al2construcciones.cl" target="_blank" rel="noopener"><img src="assets/img/proyecto-al2.webp" width="1200" height="750" loading="lazy" alt="Portada del sitio de AL2 Construcciones con su logo sobre una foto de maquinaria en la montaña."></a>
+          <p class="proyecto-tipo">Construcción · Curicó</p>
+          <h3>AL2 Construcciones</h3>
+          <p>Sitio para una constructora del Maule con más de 15 años de experiencia: servicios, proceso, obras realizadas y cotización.</p>
+          <a class="proyecto-link" href="https://al2construcciones.cl" target="_blank" rel="noopener">al2construcciones.cl <span aria-hidden="true">↗</span><span class="sr-solo"> (se abre en otra pestaña)</span></a>
         </li>
         <li class="proyecto">
-          <img src="assets/img/ejemplo-botilleria.webp" width="880" height="660" loading="lazy" alt="Notebook con el concepto de sitio para una botillería: interior del local y catálogo de productos.">
-          <p class="proyecto-tipo">Concepto · Comercio</p>
-          <h3>Catálogo para una botillería</h3>
-          <p>Productos ordenados por categoría, fáciles de revisar desde el celular y con pedido por WhatsApp.</p>
+          <a class="proyecto-img" href="https://dominseg.cl" target="_blank" rel="noopener"><img src="assets/img/proyecto-dmi.webp" width="1200" height="750" loading="lazy" alt="Portada del sitio de DMI Seguridad con el titular «Seguridad Privada en Curicó y Región del Maule» y una central de monitoreo."></a>
+          <p class="proyecto-tipo">Seguridad privada · Región del Maule</p>
+          <h3>DMI Seguridad</h3>
+          <p>Sitio para una empresa de seguridad privada: guardias OS10, CCTV y monitoreo 24/7, con páginas para Curicó, Rancagua y Valparaíso.</p>
+          <a class="proyecto-link" href="https://dominseg.cl" target="_blank" rel="noopener">dominseg.cl <span aria-hidden="true">↗</span><span class="sr-solo"> (se abre en otra pestaña)</span></a>
         </li>
         <li class="proyecto">
-          <img src="assets/img/ejemplo-clinica.webp" width="880" height="660" loading="lazy" alt="Notebook con el concepto de sitio para una clínica: recepción luminosa y botón para agendar.">
-          <p class="proyecto-tipo">Concepto · Clínicas</p>
-          <h3>Sitio para una clínica</h3>
-          <p>Especialidades claras, información para pacientes y un camino corto para pedir hora.</p>
+          <a class="proyecto-img" href="https://cristianvalencia.cl" target="_blank" rel="noopener"><img src="assets/img/proyecto-cristianvalencia.webp" width="1200" height="750" loading="lazy" alt="Portada del sitio de Cristian Valencia, psicólogo clínico online, con su foto y el botón para reservar la primera consulta."></a>
+          <p class="proyecto-tipo">Salud · Psicología online</p>
+          <h3>Cristian Valencia, psicólogo clínico</h3>
+          <p>Sitio para un psicólogo que atiende adultos por videollamada en todo Chile, con honorarios claros y reserva de primera consulta.</p>
+          <a class="proyecto-link" href="https://cristianvalencia.cl" target="_blank" rel="noopener">cristianvalencia.cl <span aria-hidden="true">↗</span><span class="sr-solo"> (se abre en otra pestaña)</span></a>
         </li>
       </ul>
     </div>
   </section>
+
+  <aside class="franja franja--ancha" aria-label="Siguiente paso">
+    <div class="ancho">
+      <p class="franja-grande">¿Conversamos el tuyo?</p>
+      <p class="franja-sub">Cuéntanos de tu negocio y lo conversamos.</p>
+      <a class="btn btn-wa" href="#contacto" data-whatsapp><span class="btn-wa-ico" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></span>Cotizar por WhatsApp</a>
+    </div>
+  </aside>
 
   <!-- ============ PROCESO ============ -->
   <section class="seccion seccion-suave" id="proceso" aria-labelledby="proceso-titulo">
@@ -664,7 +329,7 @@
       <header class="seccion-cab">
         <p class="etiqueta">Proceso</p>
         <h2 id="proceso-titulo">Cuatro pasos, sin enredos.</h2>
-        <p class="seccion-intro">Trabajas directo con nuestro equipo, de principio a fin. Siempre sabes en qué etapa vamos.</p>
+        <p class="seccion-intro">Trabajas directo con nosotros y siempre sabes en qué etapa va tu proyecto.</p>
       </header>
       <ol class="pasos">
         <li class="paso">
@@ -690,6 +355,55 @@
       </ol>
     </div>
   </section>
+
+  <!-- Cómo trabajamos: versión genérica; «Quiénes somos» con nombres y fotos va después -->
+  <section class="seccion" id="nosotros" aria-labelledby="nosotros-titulo">
+    <div class="ancho">
+      <header class="seccion-cab">
+        <h2 id="nosotros-titulo">Una persona a cargo, el equipo que necesites.</h2>
+        <p class="seccion-intro">Una persona coordina todo y suma especialistas cuando hace falta. Siempre hablas con la misma.</p>
+      </header>
+      <ul class="principios">
+        <li>
+          <h3>Una sola conversación</h3>
+          <p>Hablas con quien coordina tu proyecto, por WhatsApp y sin intermediarios. Las dudas se resuelven en el mismo hilo.</p>
+        </li>
+        <li>
+          <h3>Especialistas según el proyecto</h3>
+          <p>Diseño, desarrollo o posicionamiento: sumamos a quien corresponde, sin que tengas que coordinar a nadie.</p>
+        </li>
+        <li>
+          <h3>Alcance claro, por escrito</h3>
+          <p>Qué incluye, cuánto cuesta y cuánto demora, antes de empezar. Sin letra chica.</p>
+        </li>
+      </ul>
+      <div class="casos-espera">
+        <h3>Casos de clientes</h3>
+        <p>Próximamente. Estamos sumando los primeros proyectos reales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-suave" id="despues" aria-labelledby="despues-titulo">
+    <div class="ancho">
+      <header class="seccion-cab">
+        <h2 id="despues-titulo">El trabajo no termina al publicar.</h2>
+        <p class="seccion-intro">Lo que se incluye después de la entrega queda detallado en la propuesta, antes de empezar.</p>
+      </header>
+      <ol class="despues-lista">
+        <li><h3>Soporte</h3><p>Resolvemos dudas y fallas después de la entrega, por el mismo canal de siempre.</p></li>
+        <li><h3>Cambios</h3><p>Ajustes de textos, fotos, precios o secciones cuando tu negocio los necesite.</p></li>
+        <li><h3>Crecimiento por etapas</h3><p>Sumas funciones cuando lo pida tu negocio, sin rehacer lo que ya funciona.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <aside class="franja franja--linea" aria-label="Siguiente paso">
+    <div class="ancho franja-in">
+      <p class="franja-txt">¿Partimos? Te respondemos con una propuesta por escrito.</p>
+      <a class="btn btn-wa" href="#contacto" data-whatsapp><span class="btn-wa-ico" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></span>Cotizar por WhatsApp</a>
+    </div>
+  </aside>
 
   <!-- ============ COTIZACIÓN ============ -->
   <section class="seccion" id="cotizacion" aria-labelledby="cotizacion-titulo">
@@ -747,12 +461,39 @@
   <!-- ============ CONTACTO ============ -->
   <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
     <div class="ancho">
-      <div class="contacto-panel">
-        <p class="etiqueta">Contacto</p>
-        <h2 id="contacto-titulo">Cuéntanos de <em>tu negocio</em>.</h2>
-        <p>Escríbenos por WhatsApp y conversamos qué necesitas. Sin compromiso.</p>
-        <a class="btn btn-wa btn-wa-grande" href="#contacto" data-whatsapp><span class="btn-wa-ico" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></span>Cotizar por WhatsApp</a>
-        <p class="aviso-config" hidden>Prototipo: falta configurar el número de WhatsApp en <code>js/config.js</code>.</p>
+      <div class="contacto-panel contacto-dos">
+        <div class="contacto-info">
+          <h2 id="contacto-titulo">Cuéntanos de <em>tu negocio</em>.</h2>
+          <p>Escríbenos y conversamos qué necesitas. Sin compromiso.</p>
+          <a class="btn btn-wa btn-wa-grande" href="#contacto" data-whatsapp><span class="btn-wa-ico" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></span>Cotizar por WhatsApp</a>
+          <dl class="contacto-datos" data-contacto-datos hidden>
+            <div data-dato="correo" hidden><dt>Correo</dt><dd><a href="#" data-correo></a></dd></div>
+            <div data-dato="ciudad" hidden><dt>Desde</dt><dd data-ciudad></dd></div>
+            <div data-dato="horario" hidden><dt>Horario</dt><dd data-horario></dd></div>
+          </dl>
+          <p class="aviso-config" hidden>Prototipo: falta configurar el número de WhatsApp en <code>js/config.js</code>.</p>
+        </div>
+        <form class="contacto-form" data-form-contacto novalidate>
+          <p class="form-titulo">O déjanos tus datos</p>
+          <div class="campo">
+            <label for="f-nombre">Nombre</label>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" required aria-describedby="f-nombre-err">
+            <p class="campo-err" id="f-nombre-err" hidden>Escribe tu nombre.</p>
+          </div>
+          <div class="campo">
+            <label for="f-contacto">WhatsApp o correo</label>
+            <input id="f-contacto" type="text" name="contacto" autocomplete="off" required aria-describedby="f-contacto-ayuda f-contacto-err">
+            <p class="campo-ayuda" id="f-contacto-ayuda">Para responderte con la propuesta.</p>
+            <p class="campo-err" id="f-contacto-err" hidden>Indica cómo contactarte.</p>
+          </div>
+          <div class="campo">
+            <label for="f-mensaje">¿Qué necesitas?</label>
+            <textarea id="f-mensaje" name="mensaje" rows="4" required aria-describedby="f-mensaje-err"></textarea>
+            <p class="campo-err" id="f-mensaje-err" hidden>Cuéntanos en pocas palabras qué necesitas.</p>
+          </div>
+          <button class="btn btn-wa" type="submit">Enviar por WhatsApp</button>
+          <p class="form-nota" role="status" aria-live="polite" data-form-estado>Se abre WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -766,11 +507,13 @@
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#nosotros">Cómo trabajamos</a></li>
         <li><a href="#cotizacion">Cotización</a></li>
         <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
-    <p class="pie-nota">Desarrollo web y apps para pymes · Chile</p>
+    <p class="pie-nota">Desarrollo web, apps, SEO y automatización para pymes · Chile<span class="pie-copy">© 2026 AIZEN</span></p>
   </div>
 </footer>
 
@@ -784,7 +527,9 @@
 <script src="js/suave.js"></script>
 <script src="js/config.js"></script>
 <script src="js/main.js?v=notebook-25"></script>
-<script src="js/hero.js?v=escritorio-2"></script>
-<script src="js/relato.js?v=movil-1"></script>
+<script src="js/hero.js?v=v2-2"></script>
+<script src="js/servicios.js?v=16"></script>
+<script src="js/hero-dock.js?v=1"></script>
+<script src="js/encabezados.js?v=1"></script>
 </body>
 </html>

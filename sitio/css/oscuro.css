@@ -66,6 +66,21 @@
 
 /* ---------- Hero ---------- */
 .hero-sub{color:var(--texto-2)}
+/* Hero de escritorio: el titular (tamaño original) va arriba en dos líneas («Tu negocio tiene algo» / «que contar.»), sobre el notebook; todo el bloque (titular, subtítulo y servicios) queda centrado en altura */
+@media (min-width:900px){
+  .hero-texto{align-self:stretch;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;align-content:center;
+    padding:calc(var(--nav-h) + clamp(16px,2.4vw,40px)) var(--lado) clamp(48px,7vh,76px);pointer-events:none}
+  .hero-texto a{pointer-events:auto}
+  .hero h1{font-weight:600;letter-spacing:-.045em;line-height:.92;white-space:nowrap;width:max-content;margin-top:clamp(12px,1.4vw,22px)}
+  .hero h1 em{letter-spacing:-.045em;font-weight:500}
+  .hero h1 .h1-l1,.hero h1 .h1-l2{display:block;width:max-content}
+  .h1-wrap{position:relative;width:max-content}   /* primera línea: «Tu negocio tiene algo»; segunda: «que contar.» */
+  /* Degradado de opacidad vertical: sólido arriba y fundiéndose hacia abajo (máscara, así conserva los colores; el relleno extra evita cortar ascendentes y descendentes) */
+  .hero h1{padding:.1em .12em .16em 0;margin-block:calc(clamp(12px,1.4vw,22px) - .1em) -.16em;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 38%,rgba(0,0,0,.28) 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 38%,rgba(0,0,0,.28) 100%)}
+  .hero-sub{font-size:clamp(18px,1.7vw,27px);font-weight:400;line-height:1.35;max-width:none;margin:clamp(22px,2.6vw,38px) 0 0}
+  .chips-canales{margin-top:clamp(30px,3.4vw,54px);max-width:min(640px,45vw)}
+}
 .chips-canales a{background:rgba(22,28,24,.86);color:var(--texto);border-color:var(--hilo);
   box-shadow:0 10px 24px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
 .chips-canales a:hover{background:var(--superficie-2)}
@@ -189,3 +204,90 @@
 .relato-movil .relato-final .relato-h{color:var(--texto)}
 .relato-movil .relato-final .relato-h em{color:var(--lima)}
 .relato-movil .relato-final .relato-p{color:var(--texto-2)}
+
+/* ---------- Relato · unión entre «Tu cliente» y «Tu negocio» (escritorio) ----------
+   Las dos fotos se oscurecen por igual y el corte entre ellas pasa a ser un canal oscuro de ~220 px con bordes suaves.
+   Sobre el canal vive el puente (js/relato.js, 6b): una línea fina y una tarjeta que viaja del iPhone al iPad. */
+.relato-activo .relato-zona::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(13,17,15,.3)}
+.relato-activo .relato-zona p{z-index:2}
+.relato-activo .relato-zona--negocio p{left:calc(110px + 1vw)}
+.relato-activo .relato-escena{z-index:2}
+.relato-union{position:absolute;z-index:1;top:0;bottom:0;left:calc(var(--col3-izq) - 110px);width:220px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(13,17,15,0),rgba(13,17,15,.94) 38%,rgba(13,17,15,.94) 62%,rgba(13,17,15,0))}
+.relato-vinculo{position:absolute;z-index:3;pointer-events:none;height:0;
+  left:calc(var(--f-cliente-x) + var(--f-cliente-w) + 12px);width:calc(var(--f-negocio-x) - var(--f-cliente-x) - var(--f-cliente-w) - 20px);
+  top:calc((var(--f-cliente-y) + var(--f-cliente-h) / 2 + var(--f-negocio-y) + var(--f-negocio-h) / 2) / 2)}
+.rpu-hilo,.rpu-luz{position:absolute;left:0;right:0;top:0;height:1px}
+.rpu-hilo{background:linear-gradient(90deg,transparent,rgba(232,240,226,.22) 25%,rgba(232,240,226,.22) 75%,transparent)}
+.rpu-luz{background:linear-gradient(90deg,transparent,rgba(147,192,47,.95) 25%,rgba(147,192,47,.95) 75%,transparent)}
+.rpu-pista{position:absolute;inset:0;clip-path:inset(-40px 0 -40px 0)}
+.rpu-viaje{position:absolute;left:0;top:0;width:100%;height:0}
+.rpu-tarjeta{position:absolute;right:0;top:0;translate:0 -50%;transform-origin:0 50%;display:flex;align-items:center;gap:8px;
+  padding:6px 11px 6px 9px;border-radius:999px;background:var(--superficie-2);color:var(--texto);white-space:nowrap;
+  font:600 11.5px/1 var(--sans);
+  box-shadow:inset 0 0 0 1px rgba(147,192,47,.4),0 12px 26px -12px rgba(0,0,0,.85)}
+.rpu-tarjeta i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--lima)}
+.rpu-tarjeta::before{content:"";position:absolute;right:100%;top:50%;width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(147,192,47,.9))}
+
+/* ---------- Relato · índice y controles con aire (escritorio) ----------
+   Fila 1: los 5 capítulos, con botones más grandes y más separados. Fila 2: anterior · pausa · siguiente, aparte y centrados. */
+.relato-activo .relato-indice{gap:.8em;row-gap:1.15em}
+.relato-activo .relato-indice button{width:2.9em;height:2.9em}
+.relato-activo .relato-indice .relato-control{flex-basis:100%;justify-content:center;gap:1.2em;margin:0;padding:0;border-left:0}
+.relato-activo .relato-indice .relato-control button{width:2.6em;height:2.6em}
+.relato-activo .relato-indice .relato-control .rc-pausa{width:3.1em;height:3.1em}
+.relato-activo .relato-indice .relato-control button:not(:disabled){opacity:1}
+
+/* El texto dentro de las pantallas hereda color: en la paleta clara del equipo (no el marfil del sitio) */
+.relato-telefono-pantalla,.relato-ipad-pantalla{color:#16120f}
+/* ---------- Botón flotante de WhatsApp (escritorio): abajo a la derecha, entra con un salto suave y emite 3 ondas al aparecer ---------- */
+@media (min-width:900px){
+  .wa-flotante{position:fixed;right:clamp(20px,2.4vw,40px);bottom:clamp(20px,2.4vw,40px);z-index:40;display:grid;place-items:center;
+    width:64px;height:64px;border-radius:50%;background:var(--lima);color:var(--fondo);text-decoration:none;
+    box-shadow:0 14px 30px -12px rgba(147,192,47,.55),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .25s var(--suave),background-color .25s}
+  .wa-flotante svg{width:32px;height:32px}
+  .wa-flotante::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--lima);opacity:0;pointer-events:none}
+  .wa-flotante:hover{background:var(--lima-2);transform:scale(1.08)}
+  .wa-flotante:active{transform:scale(.95)}
+  .wa-flotante:focus-visible{outline:3px solid var(--texto);outline-offset:4px}
+}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  .wa-flotante{animation:wa-entra .55s var(--suave) 1.2s both}
+  .wa-flotante::after{animation:wa-onda 1.8s ease-out 2s 3}
+}
+@keyframes wa-onda{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+
+/* ---------- Sistema de formas del hero (regla documentada): recto en lo que es información (recuadro rotatorio, filas de servicios, líneas);
+   cuadrado redondeado de 10px solo en los íconos; el resto del sitio mantiene sus pastillas y tarjetas de 16px. ---------- */
+h1 em,h2 em{font-style:normal}   /* Space Grotesk no tiene cursiva real: el énfasis va solo en color */
+
+/* ============ Hero (notebook): titular, línea «Sitios web y apps», subtítulo, botón principal y enlaces secundarios ============ */
+.hero-serv{margin:clamp(10px,1.5vh,18px) 0 0;font-family:var(--serif);font-weight:750;font-size:clamp(22px,2.3vw,38px);letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:var(--lima-2)}
+.hero-accion{margin-top:clamp(18px,3vh,28px)}
+.btn-hero{min-height:56px;padding-inline:30px 26px;font-size:17px;font-weight:650}
+.hero-enlaces{list-style:none;display:flex;flex-wrap:wrap;gap:6px clamp(18px,2vw,30px);margin:clamp(16px,2.6vh,24px) 0 0;padding:14px 0 0;border-top:1px solid var(--hilo-2);width:max-content;max-width:100%}
+.hero-enlaces a{display:inline-flex;align-items:center;gap:8px;padding:6px 0;color:var(--texto-2);font-size:14.5px;font-weight:500;text-decoration:none;transition:color .2s var(--suave)}
+.hero-enlaces svg{flex:none;width:18px;height:18px;color:var(--lima)}
+.hero-enlaces a:focus-visible{outline:2px solid var(--lima);outline-offset:4px;border-radius:4px;color:var(--texto)}
+@media (hover:hover) and (pointer:fine){.hero-enlaces a:hover{color:var(--texto)}}
+@media (min-width:900px){
+  .hero .hero-texto h1{font-family:var(--serif);font-size:clamp(46px,5.2vw,82px);font-weight:750;line-height:.98;letter-spacing:-.045em;text-wrap:balance;color:var(--texto);text-shadow:0 14px 40px rgba(0,0,0,.65)}
+  .hero .hero-texto h1 em{color:var(--lima);font-style:normal;letter-spacing:-.045em;font-weight:750}
+  .hero .hero-texto .hero-sub{font-family:var(--sans);font-size:clamp(16px,1.3vw,19.5px);color:var(--texto-2);max-width:58ch;line-height:1.5;margin-top:clamp(8px,1.3vh,14px)}
+  .hero .hero-texto .hero-sub .hs-marca{color:var(--texto);font-weight:500}
+}
+
+/* Escritorio: se quita el rótulo bajo el notebook (nombre de la pestaña y barra de avance); la demo se entiende sola */
+@media (min-width:900px){.hs-rotulo{display:none}}
+
+/* Transición hero → Servicios (js/hero.js): velo que oscurece el hero fijo y Servicios que se funde encima con un borde degradado */
+.hero-velo{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;will-change:opacity}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  #servicios{position:relative;z-index:5}
+  /* Borde de entrada difuso: la sección no tiene canto; su fondo nace de un degradado sobre el hero */
+  #servicios::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:45vh;pointer-events:none;opacity:var(--borde,0);   /* solo aparece al subir (js/hero.js): en reposo no tapa el hero */
+   
+    background:linear-gradient(to bottom,rgba(17,22,19,0),rgba(17,22,19,.55) 45%,var(--fondo-2))}
+  .hs-hero .hero-texto,.hs-hero .hero-media,.hs-hero .hv-fondo{transform-origin:50% 40%;will-change:transform}   /* capas propias: medido, la transición bajaba cuadros sin ellas */
+}

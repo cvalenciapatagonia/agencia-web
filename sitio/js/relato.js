@@ -30,6 +30,9 @@
   if (!marco || !pin || !gsap || !ST) return;
   gsap.registerPlugin(ST);
   if (Split) gsap.registerPlugin(Split);
+  // Sin los refrescos automáticos de DOMContentLoaded y load: cada uno recalculaba todos los pines (~100-250 ms de bloqueo) justo cuando entra el hero.
+  // Se refresca solo al cambiar el tamaño de la ventana o la visibilidad, y una vez más al final si el alto de la página cambió.
+  ST.config({ autoRefreshEvents: 'visibilitychange,resize' });
 
   var $ = function (s) { return seccion.querySelector(s); };
   var porIndice = function (atributo, n) {
@@ -40,36 +43,31 @@
   var caps = porIndice('data-cap', 3);
   var ideas = porIndice('data-idea', 2);
   var telefono = $('.relato-telefono');
-  var pantallas = porIndice('data-pantalla', 6);
-  var apps = porIndice('data-app', 6);
+  var pantallas = porIndice('data-pantalla', 5);
+  var apps = porIndice('data-app', 5);
   var notifs = porIndice('data-notif', 5);
   var vistas = porIndice('data-vista', 4);   // apps del dueño: Analytics, Perfil de Empresa, WhatsApp Business, Analytics
-  function animarMapa(linea, pantalla, t) {
-    var texto = pantalla.querySelector('.rp-maps-consulta');
-    var pin = pantalla.querySelector('.rp-pin');
-    var ficha = pantalla.querySelector('.rp-ficha');
-    var boton = pantalla.querySelector('.rp-boton');
-    var panel = pantalla.querySelector('.rp-ruta-panel');
-    var trazos = pantalla.querySelectorAll('.rp-ruta-linea');
-    var origen = pantalla.querySelector('.rp-ruta-origen');
-    animarTeclado(linea, pantalla, texto, t, 0.35);
-    linea.fromTo(texto, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.35, ease: 'none' }, t);
-    linea.fromTo(pin, { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'back.out(1.4)' }, t + 0.55);
-    linea.fromTo(ficha, { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.24, ease: 'power2.out' }, t + 0.8);
-    linea.to(boton, { scale: 0.95, duration: 0.07, yoyo: true, repeat: 1 }, t + 1.5);
-    linea.to(ficha, { autoAlpha: 0, yPercent: 80, duration: 0.16 }, t + 1.62);
-    linea.fromTo(panel, { autoAlpha: 0, yPercent: 35 }, { autoAlpha: 1, yPercent: 0, duration: 0.24, ease: 'power2.out' }, t + 1.66);
-    linea.fromTo(trazos, { autoAlpha: 1, strokeDasharray: 300, strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.46, ease: 'power2.inOut' }, t + 1.65);
-    linea.fromTo(origen, { autoAlpha: 0, scale: 0.5, transformOrigin: 'center' }, { autoAlpha: 1, scale: 1, duration: 0.18 }, t + 1.66);
-  }
-
-  function crearTeclado(pantalla) {
+  // Teclado del iPhone como el de iOS: sugerencias arriba (QuickType), ⇧ y ⌫, y la tecla de acción según la app.
+  var TECLADOS = [
+    { ret: 'buscar', sug: ['“cu”', 'Curicó', 'cuando'] },
+    { ret: 'buscar', sug: ['“ce”', 'cerca', 'centro'] },
+    { ret: 'listo', sug: ['“atención”', 'atención', 'atenciones'] },
+    { ret: 'enviar', sug: ['“hora”', 'hora', 'horas'] },
+    { ret: 'enviar', sug: ['“kinesiología”', 'kinesiólogo', 'kinesiología,'] }
+  ];
+  function crearTeclado(pantalla, cfg) {
     var teclado = document.createElement('div');
     teclado.className = 'rp-teclado';
     teclado.setAttribute('aria-hidden', 'true');
-    ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].forEach(function (fila) {
+    var qt = document.createElement('div');
+    qt.className = 'rp-qt';
+    cfg.sug.forEach(function (txt) { var c = document.createElement('span'); c.textContent = txt; qt.appendChild(c); });
+    teclado.appendChild(qt);
+    function especial(clase, txt) { var e = document.createElement('span'); e.className = clase; e.textContent = txt; return e; }
+    ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'].forEach(function (fila, k) {
       var grupo = document.createElement('div');
       grupo.className = 'rp-teclado-fila';
+      if (k === 2) grupo.appendChild(especial('rp-tecla-esp', '⇧'));
       Array.from(fila).forEach(function (letra) {
         var tecla = document.createElement('span');
         tecla.className = 'rp-tecla';
@@ -77,33 +75,16 @@
         tecla.textContent = letra.toUpperCase();
         grupo.appendChild(tecla);
       });
+      if (k === 2) grupo.appendChild(especial('rp-tecla-esp rp-borrar', '⌫'));
       teclado.appendChild(grupo);
     });
     var inferior = document.createElement('div');
     inferior.className = 'rp-teclado-fila rp-teclado-inferior';
-    inferior.innerHTML = '<span>123</span><span>☺</span><span class="rp-espacio">espacio</span><span>↵</span>';
+    inferior.innerHTML = '<span class="rp-tecla-esp">123</span><span class="rp-tecla-esp">☺</span><span class="rp-espacio" data-letra=" ">espacio</span><span class="rp-ret">' + cfg.ret + '</span>';
     teclado.appendChild(inferior);
     pantalla.appendChild(teclado);
   }
-  [0, 1, 2, 3, 4].forEach(function (i) { if (pantallas[i]) crearTeclado(pantallas[i]); });
-
-  function animarTeclado(linea, pantalla, texto, inicio, duracion) {
-    var teclado = pantalla.querySelector('.rp-teclado');
-    if (!teclado || !texto) return;
-    linea.fromTo(teclado, { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.16, ease: 'power2.out' }, inicio);
-    Array.from(texto.textContent.toLowerCase()).forEach(function (letra, i, letras) {
-      var tecla = teclado.querySelector('[data-letra="' + letra + '"]');
-      if (!tecla) return;
-      var momento = inicio + 0.14 + i * duracion / Math.max(1, letras.length);
-      linea.to(tecla, { backgroundColor: '#a7b4c5', duration: 0.025, yoyo: true, repeat: 1 }, momento);
-    });
-    linea.to(teclado, { autoAlpha: 0, yPercent: 100, duration: 0.16, ease: 'power2.in' }, inicio + duracion + 0.2);
-    var campo = pantalla.querySelector('.rp-envio');
-    if (campo) {
-      linea.fromTo(campo, { y: 0 }, { y: function () { return -teclado.offsetHeight; }, duration: 0.16 }, inicio);
-      linea.to(campo, { y: 0, duration: 0.16 }, inicio + duracion + 0.2);
-    }
-  }
+  [0, 1, 2, 3, 4].forEach(function (i) { if (pantallas[i]) crearTeclado(pantallas[i], TECLADOS[i]); });
 
   var TOTAL = 29.8;                               // pantallas de scroll mientras la sección está fijada
 
@@ -114,10 +95,25 @@
   
   // Cuándo le llega al iPad la notificación de cada escena, contado desde que se abre la app: justo
   // después de la acción del cliente (tocar el resultado, pedir la ruta, publicar, enviar, citar).
-  var AVISO = [1.96, 2.16, 1.56, 1.06, 2.26, 1.6];
-  var ENTRADA_APP = [0.75, 4.3, 8.0, 13.6, 19.5, 23.6];   // rama relato-panel: tres pasos por capítulo
+  var AVISO_BASE = [1.96, 2.16, 1.56, 1.06, 2.26];
+  var ENTRADA_BASE = [0.75, 4.3, 8.0, 13.6, 19.5];   // rama relato-panel: tres pasos por capítulo
   // Momento de cada paso de la explicación (columna izquierda), por capítulo.
-  var PASOS = [[0.62, 1.8, 2.65], [4.17, 5.4, 6.4], [7.87, 9.5, 11.95], [13.47, 14.6, 17.81], [19.37, 20.52, 21.7], [23.47, 24.35, 25.15]];
+  var PASOS_BASE = [[0.62, 1.8, 2.65], [4.17, 5.4, 6.4], [7.87, 9.5, 11.95], [13.47, 14.6, 17.81], [19.37, 20.52, 21.7]];
+  // Escribir como en un celular real lleva más tiempo que antes (cadencia humana, sugerencias del buscador): cada capítulo se
+  // alarga EXTRA unidades y todo lo que viene después se corre. El capítulo 4 (asistente de WhatsApp) es nuevo y define sus propios tiempos.
+  var EXTRA = [0.82, 0.75, 1.9, 2.9, 1.3];
+  var ENTRADA_APP = [], AVISO = [], PASOS = [];
+  (function () {
+    var cum = 0;
+    ENTRADA_BASE.forEach(function (e, c) {
+      var E = e + cum, b = PASOS_BASE[c];
+      ENTRADA_APP.push(E);
+      AVISO.push(c === 3 ? 5.96 : AVISO_BASE[c] + EXTRA[c]);
+      PASOS.push(c === 3 ? [E - 0.13, E + 3.4, E + 6.3] : [b[0] + cum, b[1] + cum + EXTRA[c], b[2] + cum + EXTRA[c]]);
+      cum += EXTRA[c];
+    });
+  })();
+  var FIN_ULTIMO = PASOS[PASOS.length - 1][2] + 1.85;   // fin del último capítulo (después viene el cierre)
 
   /* ---------- Coreografía (solo ≥900px y sin "reducir movimiento") ---------- */
   var mm = gsap.matchMedia();
@@ -257,7 +253,7 @@
     /* Motion graphics de la introducción (todo ligado al scroll del hero fijado):
          1) la pregunta: "Ya tienes tu sitio." + una ventana de navegador sola + "¿Basta con tenerlo?" palabra a palabra
          2) la respuesta: la pregunta se achica y sube, entra "No." y el sitio se pierde entre cientos de puntos
-         3) el puente: se encienden los 6 canales unidos al sitio y luego vuelan a su lugar en el índice del relato */
+         3) el puente: se encienden los 5 canales unidos al sitio y luego vuelan a su lugar en el índice del relato */
     function coreografiaIntro(ib) {
       var q = function (s) { return ib.querySelector(s); }, qa = function (s) { return Array.prototype.slice.call(ib.querySelectorAll(s)); };
       var lienzo = q('.ib-puntos'), sitio = q('.ib-sitio'), lineas = qa('.ib-lineas line'), canales = qa('.ib-canal');
@@ -269,7 +265,7 @@
         var W = ib.clientWidth, H = ib.clientHeight, cx = W / 2, cy = H * 0.63, R = Math.min(W * 0.18, H * 0.24);
         geo = { W: W, H: H, cx: cx, cy: cy };
         canales.forEach(function (c, i) {
-          var a = -Math.PI / 2 + i * Math.PI / 3;
+          var a = -Math.PI / 2 + i * 2 * Math.PI / canales.length;
           c.style.left = (cx + R * Math.cos(a)) + 'px'; c.style.top = (cy + R * Math.sin(a)) + 'px';
           var l = lineas[i];
           if (l) { l.setAttribute('x1', cx); l.setAttribute('y1', cy); l.setAttribute('x2', cx + R * Math.cos(a)); l.setAttribute('y2', cy + R * Math.sin(a)); }
@@ -345,19 +341,110 @@
     tl.set({}, {}, TOTAL);   // la línea de tiempo dura exactamente TOTAL pantallas
 
     /* ---------- Utilidades de la coreografía (todo vive en la misma línea de tiempo con scrub) ---------- */
-    // Escritura real: las letras (o palabras, para la IA) aparecen una por una, sin fundido.
-    function escribir(el, inicio, dur, porPalabra) {
-      if (!el) return;
-      if (!el.classList.contains("rp-stream")) animarTeclado(tl, el.closest(".relato-pantalla"), el, inicio, dur);
-      var unidades = [el];
-      if (Split) {
-        var s = Split.create(el, { type: porPalabra ? 'words' : 'words, chars' });
-        unidades = porPalabra ? s.words : s.chars;
-      }
-      tocados.push.apply(tocados, unidades);
-      tl.fromTo(unidades, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001, ease: 'none',
-        stagger: unidades.length > 1 ? dur / (unidades.length - 1) : 0 }, inicio);
+    // Escritura real en el iPhone: cada letra aparece con SU tecla (que se hunde y muestra su globo), con ritmo irregular (más pausa
+    // al empezar cada palabra) y un cursor que acompaña a la última letra solo mientras se teclea. opc.parcial: cuántas letras se
+    // teclean antes de tocar una sugerencia del buscador, que completa el resto de golpe. opc.sug: muestra el autocompletar.
+    // Devuelve { fin, toque }: cuándo se teclea la última letra y cuándo se toca la sugerencia.
+    var semillaT = 11;
+    function azarT() { semillaT = (semillaT * 9301 + 49297) % 233280; return semillaT / 233280; }
+    function teclaDe(teclado, ch) {
+      var c = ch.toLowerCase();
+      var base = c === 'ñ' ? c : c.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return /^[a-zñ]$/.test(base) ? teclado.querySelector('[data-letra="' + base + '"]') : null;
     }
+    function escribir(el, inicio, dur, porPalabra, opc) {
+      if (!el) return { fin: inicio, toque: inicio };
+      var pantalla = el.closest('.relato-pantalla');
+      var teclado = pantalla && pantalla.querySelector('.rp-teclado');
+      if (porPalabra || !Split || !teclado) {   // la respuesta de la IA va por palabras, sin teclado
+        var unidades = [el];
+        if (Split) { var s0 = Split.create(el, { type: porPalabra ? 'words' : 'words, chars' }); unidades = porPalabra ? s0.words : s0.chars; }
+        tocados.push.apply(tocados, unidades);
+        tl.fromTo(unidades, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001, ease: 'none', stagger: unidades.length > 1 ? dur / (unidades.length - 1) : 0 }, inicio);
+        return { fin: inicio + dur, toque: inicio + dur };
+      }
+      opc = opc || {};
+      var sp = Split.create(el, { type: 'words, chars', charsClass: 'rp-c' });
+      var chars = sp.chars, n = chars.length, i;
+      tocados.push.apply(tocados, chars);
+      var parcial = opc.parcial != null ? Math.min(opc.parcial, n) : n;
+      var pesos = [], total = 0;
+      for (i = 0; i < parcial; i++) {
+        var w = 0.65 + azarT() * 0.9;
+        if (i > 0 && chars[i].parentNode !== chars[i - 1].parentNode) w += 0.55;
+        pesos.push(w); total += w;
+      }
+      var T0 = inicio + 0.14, disp = Math.max(0.1, dur - 0.14), acum = 0, tt = [];
+      for (i = 0; i < parcial; i++) { tt.push(T0 + acum / total * disp); acum += pesos[i]; }
+      var fin = tt[parcial - 1], espacio = teclado.querySelector('[data-letra=" "]');
+      var completa = !!opc.parcial && parcial < n;
+      var toqueSug = completa ? fin + 0.3 : fin;
+      var tOculta = completa ? toqueSug + 0.12 : fin + (opc.accion ? 0.4 : 0.2) + (opc.retardo || 0);
+      function toque(tecla, t) {
+        if (!tecla) return;
+        tocados.push(tecla);
+        tl.fromTo(tecla, { backgroundColor: '#ffffff', '--p': 0 }, { backgroundColor: '#aab2bd', '--p': 1, duration: 0.025, ease: 'none', immediateRender: false }, t)
+          .to(tecla, { backgroundColor: '#ffffff', '--p': 0, duration: 0.07, ease: 'power1.out' }, t + 0.03);
+      }
+      // el teclado sube y, con él, el campo de la conversación o de ChatGPT
+      tocados.push(teclado);
+      tl.fromTo(teclado, { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.2, ease: 'power3.out', immediateRender: false }, inicio)
+        .to(teclado, { autoAlpha: 0, yPercent: 100, duration: 0.18, ease: 'power2.in' }, tOculta);
+      var campo = pantalla.querySelector('.rp-envio, .rp-ia-compositor');
+      if (campo) {
+        tocados.push(campo);
+        tl.fromTo(campo, { y: 0 }, { y: function () { return -teclado.offsetHeight; }, duration: 0.2, ease: 'power3.out', immediateRender: false }, inicio)
+          .to(campo, { y: 0, duration: 0.18, ease: 'power2.in' }, tOculta);
+      }
+      // si el campo queda detrás del teclado (reseña), la pantalla se desplaza para dejarlo a la vista, como en iOS
+      if (opc.alzar) {
+        var cont = opc.alzar.closest('.rp-resenas');
+        if (cont) {
+          tocados.push(cont);
+          var subir = function () { return -Math.max(0, cont.offsetTop + opc.alzar.offsetTop + opc.alzar.offsetHeight + 16 - (pantalla.clientHeight - teclado.offsetHeight)); };
+          tl.fromTo(cont, { y: 0 }, { y: subir, duration: 0.2, ease: 'power3.out', immediateRender: false }, inicio)
+            .to(cont, { y: 0, duration: 0.18, ease: 'power2.in' }, tOculta);
+        }
+      }
+      // letras, teclas y cursor
+      for (i = 0; i < n; i++) {
+        var ch = chars[i], t = i < parcial ? tt[i] : toqueSug;
+        tl.fromTo(ch, { autoAlpha: 0, '--c': 0 }, { autoAlpha: 1, '--c': (i < parcial || i === n - 1) ? 1 : 0, duration: 0.001, ease: 'none' }, t);
+        if (i < parcial) {
+          toque(teclaDe(teclado, ch.textContent), t - 0.015);
+          if (i > 0 && ch.parentNode !== chars[i - 1].parentNode) toque(espacio, t - 0.06);   // la barra espaciadora entre palabras
+          if (i < parcial - 1) tl.to(ch, { '--c': 0, duration: 0.001, ease: 'none' }, tt[i + 1]);
+        }
+      }
+      tl.to(chars[n - 1], { '--c': 0, duration: 0.001, ease: 'none' }, tOculta);
+      if (completa && parcial - 1 >= 0) tl.to(chars[parcial - 1], { '--c': 0, duration: 0.001, ease: 'none' }, toqueSug);
+      // tecla de acción (buscar / enviar), cuando el texto se escribe entero
+      var ret = teclado.querySelector('.rp-ret');
+      if (opc.accion && ret && !completa) {
+        tocados.push(ret);
+        tl.fromTo(ret, { backgroundColor: '#aeb4bd', color: '#292c31' }, { backgroundColor: '#0a84ff', color: '#ffffff', duration: 0.04, ease: 'none', immediateRender: false }, fin + 0.12)
+          .to(ret, { backgroundColor: '#aeb4bd', color: '#292c31', duration: 0.12, ease: 'power1.out' }, fin + 0.26);
+      }
+      // la barra de búsqueda: el micrófono pasa a ser una ✕ en cuanto hay texto; en ChatGPT se activa el botón de enviar
+      var mic = pantalla.querySelector('.rp-bar-mic'), equis = pantalla.querySelector('.rp-bar-x'), envia = pantalla.querySelector('.rp-ia-enviar');
+      if (mic && equis) {
+        tocados.push(mic, equis);
+        tl.fromTo(mic, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.05, immediateRender: false }, tt[0] + 0.02)
+          .fromTo(equis, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, immediateRender: false }, tt[0] + 0.02);
+      }
+      if (envia) { tocados.push(envia); tl.fromTo(envia, { backgroundColor: '#d6d6d6' }, { backgroundColor: '#111111', duration: 0.1, immediateRender: false }, tt[0] + 0.02); }
+      // autocompletar del buscador (Google, Maps): aparece tras las primeras letras y se toca la primera sugerencia
+      var sug = opc.sug && pantalla.querySelector('.rp-sug');
+      if (sug) {
+        var fila = sug.querySelector('.rp-sug-fila');
+        tocados.push(sug, fila);
+        tl.fromTo(sug, { autoAlpha: 0, y: -4 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'power3.out', immediateRender: false }, tt[Math.min(3, parcial - 1)]);
+        tl.fromTo(fila, { backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: 'rgba(0,0,0,.07)', duration: 0.05, immediateRender: false }, toqueSug - 0.05)
+          .to(sug, { autoAlpha: 0, duration: 0.1, ease: 'power1.in' }, toqueSug + 0.08);
+      }
+      return { fin: fin, toque: toqueSug };
+    }
+    // Escritura sin teclado (el dueño, en el iPad): las letras aparecen una por una.
     function teclear(el, inicio, dur) {
       if (!el) return;
       var unidades = [el];
@@ -407,8 +494,7 @@
       { entra: ENTRADA_APP[1], cap: ideas[0] },
       { entra: ENTRADA_APP[2], cap: caps[1] },
       { entra: ENTRADA_APP[3], cap: ideas[1] },
-      { entra: ENTRADA_APP[4], cap: caps[2] },
-      { entra: ENTRADA_APP[5], cap: null }
+      { entra: ENTRADA_APP[4], cap: caps[2] }
     ];
     orden.forEach(function (o, i) {
       var siguiente = orden[i + 1];
@@ -417,96 +503,153 @@
 
     // 3) Lo que hace el cliente dentro de cada app (t = la app ya terminó de abrirse).
     var ESCENAS = [
-      function (p, t) {   // Google: escribe, aparecen los resultados y toca el sitio
-        escribir(p.querySelector('.rp-escribe'), t, 0.3);
-        aparecer(p.querySelector('.rp-resultados'), t + 0.75, { y: 8 }, 0.25);
+      function (p, t) {   // Google: escribe «constructora en cu», toca la sugerencia, aparecen los resultados y toca el sitio
+        var r = escribir(p.querySelector('.rp-escribe'), t, 1.04, false, { parcial: 18, sug: true });
+        aparecer(p.querySelector('.rp-resultados'), r.toque + 0.25, { y: 8 }, 0.25);
         var tuyo = p.querySelector('.rp-fila--tuyo');
         if (tuyo) {
           tocados.push(tuyo);
-          tl.fromTo(tuyo, { backgroundColor: 'rgba(74,99,120,0)' }, { backgroundColor: 'rgba(74,99,120,.16)', duration: 0.06 }, t + 1.35);
-          tocar(tuyo, t + 1.32);
+          tl.fromTo(tuyo, { backgroundColor: 'rgba(74,99,120,0)' }, { backgroundColor: 'rgba(74,99,120,.16)', duration: 0.06 }, r.toque + 0.85);
+          tocar(tuyo, r.toque + 0.82);
         }
       },
-      function (p, t) {   // Maps: cae el pin, sube la ficha y pide la ruta
-        animarMapa(tl, p, t);
-        tocados.push.apply(tocados, p.querySelectorAll('.rp-maps-consulta, .rp-pin, .rp-ficha, .rp-boton, .rp-ruta-panel, .rp-ruta-linea, .rp-ruta-origen'));
+      function (p, t) {   // Maps: escribe, toca la sugerencia, cae el pin, sube la ficha y pide la ruta
+        var r = escribir(p.querySelector('.rp-maps-consulta'), t, 0.79, false, { parcial: 13, sug: true });
+        var b = r.toque - 0.35;
+        var pin = p.querySelector('.rp-pin'), ficha = p.querySelector('.rp-ficha'), boton = p.querySelector('.rp-boton');
+        var panel = p.querySelector('.rp-ruta-panel'), trazos = p.querySelectorAll('.rp-ruta-linea'), origen = p.querySelector('.rp-ruta-origen');
+        tl.fromTo(pin, { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'back.out(1.4)' }, b + 0.55);
+        tl.fromTo(ficha, { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.24, ease: 'power2.out' }, b + 0.8);
+        tl.to(boton, { scale: 0.95, duration: 0.07, yoyo: true, repeat: 1 }, b + 1.5);
+        tl.to(ficha, { autoAlpha: 0, yPercent: 80, duration: 0.16 }, b + 1.62);
+        tl.fromTo(panel, { autoAlpha: 0, yPercent: 35 }, { autoAlpha: 1, yPercent: 0, duration: 0.24, ease: 'power2.out' }, b + 1.66);
+        tl.fromTo(trazos, { autoAlpha: 1, strokeDasharray: 300, strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.46, ease: 'power2.inOut' }, b + 1.65);
+        tl.fromTo(origen, { autoAlpha: 0, scale: 0.5, transformOrigin: 'center' }, { autoAlpha: 1, scale: 1, duration: 0.18 }, b + 1.66);
+        tocados.push.apply(tocados, [pin, ficha, boton, panel, origen].concat(Array.prototype.slice.call(trazos)));
       },
-      function (p, t) {   // Perfil: marca 5 estrellas, escribe la reseña y publica
+      function (p, t) {   // Perfil: toca las 5 estrellas, se abre la hoja de reseña, escribe y publica
         var estrellas = p.querySelectorAll('.rp-estrellas-in i');
         tocados.push.apply(tocados, estrellas);
         tl.fromTo(estrellas, { color: '#d8d2c6' }, { color: '#e0a93b', duration: 0.03, stagger: 0.05 }, t);
         tl.fromTo(estrellas, { scale: 1 }, { scale: 1.28, duration: 0.035, stagger: 0.05, yoyo: true, repeat: 1, ease: 'power2.out' }, t);
-        escribir(p.querySelector('.rp-escribe'), t + 0.5, 0.3);
-        tocar(p.querySelector('.rp-boton--publicar'), t + 1.0);
+        var hoja = p.querySelector('.rp-hoja'), tHoja = t + 0.5;
+        if (hoja) { tocados.push(hoja); tl.fromTo(hoja, { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.32, ease: 'power3.out' }, tHoja); }
+        var r = escribir(p.querySelector('.rp-hoja .rp-escribe'), tHoja + 0.4, 1.74, false, { retardo: 0.3 });
+        var tPub = r.fin + 0.33;
+        tocar(p.querySelector('.rp-hoja .rp-boton--publicar'), tPub);
+        if (hoja) tl.to(hoja, { autoAlpha: 0, yPercent: 100, duration: 0.28, ease: 'power2.in' }, tPub + 0.14);
       },
-      function (p, t) {   // WhatsApp: escribe, envía y llegan los dos tics azules
+      function (p, t) {   // WhatsApp: el cliente pide hora; el asistente responde con horas libres; elige y queda agendada
         var texto = p.querySelector('.rp-envio .rp-escribe');
-        escribir(texto, t, 0.3);
-        tocar(p.querySelector('.rp-envio-boton'), t + 0.34);
-        if (texto) tl.to(texto, { autoAlpha: 0, duration: 0.01 }, t + 0.38);
-        aparecer(p.querySelector('.rp-enviado'), t + 0.38, { scale: 0.86, y: 6 }, 0.16);
-        var tics = p.querySelector('.rp-ticks');
-        if (tics) { tocados.push(tics); tl.fromTo(tics, { color: '#9a9a9a' }, { color: '#34b7f1', duration: 0.04 }, t + 0.62); }
+        var r = escribir(texto, t, 1.69, false, {});
+        var tEnvio = r.fin + 0.28;
+        tocar(p.querySelector('.rp-envio-boton'), tEnvio);
+        if (texto) { tocados.push(texto); tl.to(texto, { autoAlpha: 0, duration: 0.01 }, tEnvio + 0.04); }
+        aparecer(p.querySelector('.rp-enviado'), tEnvio + 0.04, { scale: 0.86, y: 6 }, 0.16);
+        var tics = p.querySelector('.rp-enviado .rp-ticks');
+        if (tics) { tocados.push(tics); tl.fromTo(tics, { color: '#9a9a9a' }, { color: '#34b7f1', duration: 0.04 }, tEnvio + 0.3); }
+        // el encabezado pasa a «escribiendo…» mientras el asistente prepara la respuesta
+        var sub = p.querySelector('.rp-wa-sub-a'), escr = p.querySelector('.rp-wa-sub-b');
+        function escribiendo(desde, hasta) {
+          tocados.push(sub, escr);
+          tl.fromTo(sub, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06, immediateRender: false }, desde)
+            .fromTo(escr, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06, immediateRender: false }, desde)
+            .to(escr, { autoAlpha: 0, duration: 0.05 }, hasta - 0.02)
+            .to(sub, { autoAlpha: 1, duration: 0.05 }, hasta - 0.02);
+        }
+        // la conversación se desplaza hacia arriba a medida que llegan mensajes, como en WhatsApp
+        var chat = p.querySelector('.rp-chat'), hijos = chat ? Array.prototype.slice.call(chat.children) : [];
+        function desplazar(el, t) {
+          if (!chat || !el) return;
+          tocados.push.apply(tocados, hijos);
+          tl.to(hijos, { y: function () { return -Math.max(0, el.offsetTop + el.offsetHeight + 14 - chat.clientHeight); }, duration: 0.25, ease: 'power2.out' }, t);
+        }
+        var tBot1 = tEnvio + 1.25;
+        escribiendo(tEnvio + 0.5, tBot1);
+        aparecer(p.querySelector('.rp-bot-1'), tBot1, { y: 6, scale: 0.96 }, 0.18);
+        aparecer(p.querySelector('.rp-bot-opciones'), tBot1 + 0.2, { y: 6 }, 0.2);
+        desplazar(p.querySelector('.rp-bot-opciones'), tBot1 + 0.25);
+        var op = p.querySelector('.rp-bot-op'), tElige = tBot1 + 1.1;
+        if (op) {
+          tocados.push(op);
+          tocar(op, tElige);
+          tl.fromTo(op, { backgroundColor: '#ffffff' }, { backgroundColor: '#dbe9ff', duration: 0.06, immediateRender: false }, tElige + 0.02);
+        }
+        aparecer(p.querySelector('.rp-enviado-2'), tElige + 0.2, { scale: 0.86, y: 6 }, 0.16);
+        desplazar(p.querySelector('.rp-enviado-2'), tElige + 0.22);
+        var tics2 = p.querySelector('.rp-enviado-2 .rp-ticks');
+        if (tics2) { tocados.push(tics2); tl.fromTo(tics2, { color: '#9a9a9a' }, { color: '#34b7f1', duration: 0.04 }, tElige + 0.45); }
+        var tBot2 = tElige + 1.2;
+        escribiendo(tElige + 0.6, tBot2);
+        aparecer(p.querySelector('.rp-bot-2'), tBot2, { y: 6, scale: 0.96 }, 0.18);
+        desplazar(p.querySelector('.rp-bot-2'), tBot2 + 0.04);
       },
       function (p, t) {   // IA: pregunta, el agente busca y lee el sitio, responde citándolo
         var consulta = p.querySelector('.rp-ia-compositor .rp-escribe');
-        escribir(consulta, t, 0.3);
-        tl.to(p.querySelector('.rp-ia-compositor'), { autoAlpha: 0, duration: 0.08 }, t + 0.48);
-        aparecer(p.querySelector('.rp-burbuja--yo'), t + 0.5, { y: 6 }, 0.14);
-        aparecer(p.querySelector('.rp-agente'), t + 0.66, { y: 4 }, 0.1);
+        var r = escribir(consulta, t, 1.74, false, {});
+        var d = r.fin - 0.4;
+        tocar(p.querySelector('.rp-ia-enviar'), d + 0.38);
+        tl.to(p.querySelector('.rp-ia-compositor'), { autoAlpha: 0, duration: 0.08 }, d + 0.48);
+        aparecer(p.querySelector('.rp-burbuja--yo'), d + 0.5, { y: 6 }, 0.14);
+        aparecer(p.querySelector('.rp-agente'), d + 0.66, { y: 4 }, 0.1);
         var ico = p.querySelector('.rp-agente-ico');
-        if (ico) { tocados.push(ico); tl.fromTo(ico, { rotation: 0 }, { rotation: 360, duration: 0.56 }, t + 0.66); }
+        if (ico) { tocados.push(ico); tl.fromTo(ico, { rotation: 0 }, { rotation: 360, duration: 0.56 }, d + 0.66); }
         var paso1 = p.querySelector('.rp-paso--1'), paso2 = p.querySelector('.rp-paso--2');
         if (paso1 && paso2) {
           tocados.push(paso1, paso2);
-          tl.to(paso1, { autoAlpha: 0, duration: 0.04 }, t + 0.92);
-          tl.fromTo(paso2, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, t + 0.92);
+          tl.to(paso1, { autoAlpha: 0, duration: 0.04 }, d + 0.92);
+          tl.fromTo(paso2, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, d + 0.92);
         }
-        tl.to(p.querySelector('.rp-agente'), { autoAlpha: 0, duration: 0.1 }, t + 1.18);
-        aparecer(p.querySelector('.rp-burbuja--ia'), t + 1.22, { y: 6 }, 0.1);
-        escribir(p.querySelector('.rp-stream'), t + 1.24, 0.5, true);
-        aparecer(p.querySelector('.rp-ia-detalles'), t + 1.76, { y: 7 }, 0.25);
-      },
-      function (p, t) {   // Instagram: recorre las obras del perfil (pequeño scroll) y toca "Ver sitio web"
-        var grilla = p.querySelector('.rp-ig-grilla'), boton = p.querySelector('.rp-ig-btn--sitio');
-        if (grilla) {
-          tocados.push(grilla);
-          tl.fromTo(grilla, { yPercent: 0 }, { yPercent: -38, duration: 0.45, ease: 'power2.inOut' }, t + 0.05)
-            .to(grilla, { yPercent: -14, duration: 0.3, ease: 'power2.inOut' }, t + 0.6);
-        }
-        if (boton) {
-          tocados.push(boton);
-          tocar(boton, t + 1.0);
-          tl.fromTo(boton, { backgroundColor: '#efefef', color: '#111' }, { backgroundColor: '#0095f6', color: '#fff', duration: 0.08 }, t + 1.02);
-        }
+        tl.to(p.querySelector('.rp-agente'), { autoAlpha: 0, duration: 0.1 }, d + 1.18);
+        aparecer(p.querySelector('.rp-burbuja--ia'), d + 1.22, { y: 6 }, 0.1);
+        escribir(p.querySelector('.rp-stream'), d + 1.24, 0.5, true);
+        aparecer(p.querySelector('.rp-ia-detalles'), d + 1.76, { y: 7 }, 0.25);
       }
     ];
 
     // 4) iPhone: ya está en su pantalla de inicio cuando llega la sección; cada app se abre DESDE su
     // ícono (toque + zoom) y se cierra de vuelta hacia él antes de abrir la siguiente.
     if (telefono) {
-      var abierta = null;
+      var abierta = null, S0 = 0.5, ICONO = 15.5;   // las apps nacen a media escala, recortadas al tamaño y la forma de su ícono
+      var inicioHome = telefono.querySelector('.rp-home');
+      if (inicioHome) tocados.push(inicioHome);
+      // Recorte inicial = el cuadrado redondeado del ícono (en coordenadas de la app, antes de escalar)
+      function recorteIcono(p) {
+        var cs = getComputedStyle(p), x = parseFloat(cs.getPropertyValue('--x')) || 50, y = parseFloat(cs.getPropertyValue('--y')) || 20;
+        var ancho = p.offsetWidth || 1, alto = p.offsetHeight || 2, em = parseFloat(cs.fontSize) || 10;
+        var w = ICONO / S0, h = w * ancho / alto, radio = 0.23 * (ICONO / 100 * ancho) / S0 / em;
+        return 'inset(' + (y - h / 2).toFixed(2) + '% ' + (100 - x - w / 2).toFixed(2) + '% ' + (100 - y - h / 2).toFixed(2) + '% ' + (x - w / 2).toFixed(2) + '% round ' + radio.toFixed(2) + 'em)';
+      }
+      var RECORTE_TOTAL = 'inset(0% 0% 0% 0% round 0em)';
       orden.forEach(function (o, i) {
         var p = pantallas[i];
         if (!p) return;
-        var E = ENTRADA_APP[i];
-        if (abierta) tl.to(abierta, { scale: 0.16, borderRadius: '24%', autoAlpha: 0, duration: 0.26, ease: 'power2.inOut' }, E - 0.3);
+        var E = ENTRADA_APP[i], ini = recorteIcono(p);
+        tocados.push(p);
+        if (abierta) {
+          // cerrar la anterior: vuelve a su ícono; la pantalla de inicio recupera su tamaño
+          tl.to(abierta.p, { scale: S0, clipPath: abierta.ini, duration: 0.3, ease: 'power2.inOut' }, E - 0.3)
+            .to(abierta.p, { autoAlpha: 0, duration: 0.05, ease: 'none' }, E - 0.3 + 0.25);
+          if (inicioHome) tl.fromTo(inicioHome, { scale: 0.94 }, { scale: 1, duration: 0.3, ease: 'power2.inOut', immediateRender: false }, E - 0.3);
+        }
         if (apps[i]) {
           tl.to(apps[i], { scale: 0.93, duration: 0.05, ease: 'power2.out' }, E - 0.07);
           tl.to(apps[i], { scale: 1, duration: 0.1, ease: 'power2.out' }, E + 0.25);
         }
-        tl.fromTo(p, { scale: 0.16, borderRadius: '24%', autoAlpha: 0 },
-          { scale: 1, borderRadius: '0%', autoAlpha: 1, duration: 0.34, ease: 'power3.out' }, E);
+        // abrir: crece desde su ícono (recorte + escala con el mismo origen) y fundido corto; el inicio se aleja
+        tl.fromTo(p, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07, ease: 'none' }, E);
+        tl.fromTo(p, { scale: S0, clipPath: ini }, { scale: 1, clipPath: RECORTE_TOTAL, duration: 0.46, ease: 'power2.out' }, E);
+        if (inicioHome) tl.fromTo(inicioHome, { scale: 1 }, { scale: 0.94, duration: 0.42, ease: 'power3.out', immediateRender: false }, E);
         if (ESCENAS[i]) ESCENAS[i](p, E + 0.36);
-        abierta = p;
+        abierta = { p: p, ini: ini };
       });
     }
 
     // 5) iPad del dueño: cada acción del cliente llega a la app real donde la vería. La app cambia con el
     //    negocio (fundido corto, como al cambiar de app) y, justo después de la acción, cambia lo que
     //    corresponde: sube una cifra, aparece una fila o se abre el chat.
-    var VISTA_DE = [0, 1, 1, 2, 3, 0];
-    var telResena = pantallas[2], telWa = pantallas[3];
+    var VISTA_DE = [0, 1, 1, 2, 3];
+    var telResena = pantallas[2];
     var FOCO_EXTRA = [];   // cambios de turno dentro de una conversación: [quién habla, momento]
     var DIALOGO = {
       2: function (abre) {   // Reseña: el dueño toca Responder, escribe y publica; María lo ve en su iPhone
@@ -520,25 +663,10 @@
         FOCO_EXTRA.push(['cliente', abre + 1.66]);
         aparecer(telResena && telResena.querySelector('.rp-respuesta-dueno'), abre + 1.78, { y: 18 }, 0.3);
       },
-      3: function (abre) {   // WhatsApp: el dueño responde, Camila recibe y contesta, el dueño lo ve
-        var campo = seccion.querySelector('.rpa-wa-escribir');
-        tl.to(campo && campo.querySelector('.rpa-wa-placeholder'), { autoAlpha: 0, duration: 0.05 }, abre + 0.42);
-        teclear(campo && campo.querySelector('.rpa-teclea'), abre + 0.45, 0.6);
-        tocar(campo && campo.querySelector('.rpa-wa-enviar'), abre + 1.1);
-        tl.to(campo && campo.querySelector('.rpa-teclea'), { autoAlpha: 0, duration: 0.03 }, abre + 1.15)
-          .to(campo && campo.querySelector('.rpa-wa-placeholder'), { autoAlpha: 1, duration: 0.05 }, abre + 1.18);
-        aparecer(seccion.querySelector('[data-ipad-envia="3"]'), abre + 1.15, { y: 8, scale: 0.96 }, 0.2);
-        FOCO_EXTRA.push(['cliente', abre + 1.36]);
-        if (telWa) {
-          aparecer(telWa.querySelector('.rp-wa-entrante'), abre + 1.48, { y: 6, scale: 0.96 }, 0.18);
-          var segundo = telWa.querySelector('.rp-escribe--2');
-          escribir(segundo, abre + 1.85, 0.4);
-          tocar(telWa.querySelector('.rp-envio-boton'), abre + 2.3);
-          if (segundo) tl.to(segundo, { autoAlpha: 0, duration: 0.01 }, abre + 2.34);
-          aparecer(telWa.querySelector('.rp-enviado-2'), abre + 2.34, { scale: 0.86, y: 6 }, 0.16);
-        }
-        FOCO_EXTRA.push(['negocio', abre + 2.56]);
-        aparecer(seccion.querySelector('[data-ipad-recibe="3"]'), abre + 2.66, { y: 6, scale: 0.96 }, 0.2);
+      3: function (abre) {   // Agenda: el hueco de las 17:30 se ocupa solo y queda programado el recordatorio
+        var libre = seccion.querySelector('.rpa-ag-celda .rpa-ag-libre');
+        if (libre) { tocados.push(libre); tl.fromTo(libre, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.12, immediateRender: false }, abre + 0.05); }
+        aparecer(seccion.querySelector('[data-aparece="3b"]'), abre + 0.95, { y: 8 }, 0.28);
       }
     };
     var $$ = function (sel) { return Array.prototype.slice.call(seccion.querySelectorAll(sel)); };
@@ -647,9 +775,44 @@
       });
     }
 
+    // 6b) Puente entre los dos espacios (solo escritorio). Una unión suave oscurece el corte entre las dos fotos y, sobre ella,
+    //     una línea fina conecta el iPhone con el iPad: cuando el cliente actúa, una tarjeta sale por la línea y llega al iPad
+    //     justo cuando le baja el aviso al dueño. Un solo viaje por capítulo, sin bucles; solo transform y opacidad.
+    var puente = null;
+    var split = !movil && seccion.querySelector('.relato-split');
+    if (split) {
+      var AVISOS = ['Visita nueva', 'Indicaciones', 'Reseña nueva', 'Hora agendada', 'Consulta nueva'];
+      puente = document.createElement('div');
+      puente.className = 'relato-vinculo';
+      puente.setAttribute('aria-hidden', 'true');
+      puente.innerHTML = '<span class="rpu-hilo"></span><span class="rpu-luz"></span><div class="rpu-pista">' +
+        AVISOS.map(function (a) { return '<div class="rpu-viaje"><span class="rpu-tarjeta"><i></i>' + a + '</span></div>'; }).join('') + '</div>';
+      var union = document.createElement('div');
+      union.className = 'relato-union';
+      union.setAttribute('aria-hidden', 'true');
+      split.appendChild(union);
+      split.appendChild(puente);
+      var luz = puente.querySelector('.rpu-luz');
+      var viajes = Array.prototype.slice.call(puente.querySelectorAll('.rpu-viaje'));
+      var tarjetas = Array.prototype.slice.call(puente.querySelectorAll('.rpu-tarjeta'));
+      tocados.push(luz);
+      Array.prototype.push.apply(tocados, viajes);
+      Array.prototype.push.apply(tocados, tarjetas);
+      tl.set(viajes, { xPercent: -100 }, 0).set(tarjetas, { autoAlpha: 0, scale: 0.94 }, 0).set(luz, { opacity: 0 }, 0);
+      orden.forEach(function (o, i) {
+        if (!viajes[i]) return;
+        var t = ENTRADA_APP[i] + AVISO[i], s = t - 0.7;   // llega cuando baja el aviso en el iPad
+        tl.fromTo(viajes[i], { xPercent: -100 }, { xPercent: 0, duration: 0.56, ease: 'power3.inOut', immediateRender: false }, s)
+          .fromTo(tarjetas[i], { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.14, ease: 'power2.out', immediateRender: false }, s)
+          .to(tarjetas[i], { autoAlpha: 0, duration: 0.14, ease: 'power2.out' }, t - 0.1)
+          .fromTo(luz, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out', immediateRender: false }, s)
+          .to(luz, { opacity: 0, duration: 0.3, ease: 'power2.out' }, t - 0.08);
+      });
+    }
+
     // 7) Explicación paso a paso (columna izquierda): un capítulo a la vez; cada paso aparece cuando
     //    ocurre en los equipos y el anterior queda atenuado, para leer la secuencia completa.
-    var guionCaps = porIndice('data-guion', 6);
+    var guionCaps = porIndice('data-guion', 5);
     var indice = Array.prototype.slice.call(document.querySelectorAll('.relato-indice [data-indice]'));
     var ESTADO_HECHO = { opacity: 1, backgroundColor: '#1c231e', color: '#eef1e9', scale: 1,
       boxShadow: 'inset 0 0 0 1px rgba(232,240,226,.12)', duration: 0.24, ease: 'power2.out' };
@@ -693,15 +856,23 @@
     var guionCont = seccion.querySelector('.relato-guion');
     function fijarAlturaCapitulos() {
       if (!guionCont || !guionCaps.length) return;
-      var alto = 0, zona = 0;
+      guionCont.style.setProperty('--ajuste', 1);   // se mide sin escala
+      var alto = 0;
       guionCaps.forEach(function (g) {
         if (!g) return;
         var cab = g.querySelector('.rg-cab'), como = g.querySelector('.rg-como');
         if (!cab || !como) return;
-        zona = g.clientHeight;
         alto = Math.max(alto, como.offsetTop + como.offsetHeight - cab.offsetTop);
       });
-      guionCont.style.setProperty('--cap-desfase', Math.max(0, Math.round((zona - alto) / 2)) + 'px');
+      // El bloque (el más alto, el capítulo 1) se centra entre la barra superior y los botones, dejando 42 px libres sobre ellos
+      // (ahí aparece el aviso «Recorre la solución…»). Si no cabe, se reduce hasta un 14 % en pantallas bajas.
+      var nav = seccion.querySelector('.relato-indice'), mr = marco.getBoundingClientRect(), gr = guionCont.getBoundingClientRect();
+      var ini = 88, fin = nav ? nav.getBoundingClientRect().top - mr.top - 42 : gr.bottom - mr.top;
+      var disp = Math.max(0, fin - ini);
+      var f = alto > 0 ? Math.max(0.86, Math.min(1, disp / alto)) : 1;
+      var arriba = ini + Math.max(0, (disp - alto * f) / 2);
+      guionCont.style.setProperty('--ajuste', f.toFixed(3));
+      guionCont.style.setProperty('--cap-desfase', Math.max(0, Math.round((arriba - (gr.top - mr.top)) / f)) + 'px');
     }
     if (!movil) {
       fijarAlturaCapitulos();
@@ -719,7 +890,7 @@
     //    siguiente; después del 6 aparece el cierre. Pausar/Reproducir, anterior y siguiente junto a los íconos.
     //    Se pausa si la sección sale de la pantalla y se retoma al volver.
     var resumen = document.querySelector('.relato-resumen');
-    var VEL = 1.4, ESPERA = 3.6, FIN_RELATO = 28.9;   // segundos por unidad de la línea de tiempo; pausa entre capítulos
+    var VEL = 1.4, ESPERA = 3.6, FIN_RELATO = FIN_ULTIMO + 1.9;   // segundos por unidad de la línea de tiempo; pausa entre capítulos
     var reproduccion = null, esperaSiguiente = null, capEnCurso = 0, enPausa = false, empezado = false, aLaVista = false;
     var control = seccion.querySelector('.relato-control');
     var btnPausa = control && control.querySelector('.rc-pausa'), btnAntCap = control && control.querySelector('.rc-ant'), btnSigCap = control && control.querySelector('.rc-sig');
@@ -824,7 +995,7 @@
       marcarSalto();
       reproducirCap(0);
       mostrarPista();
-      liberarTrasAviso();
+      clearTimeout(timerLibre); liberar();   // el scroll queda libre al instante; el aviso sigue visible
       var primero = seccion.querySelector('.relato-indice [data-indice]');
       if (primero) primero.focus({ preventScroll: true });
     }
@@ -832,8 +1003,8 @@
     if (btnPausa) btnPausa.addEventListener('click', alternarPausa);
     if (btnAntCap) btnAntCap.addEventListener('click', capAnterior);
     if (btnSigCap) btnSigCap.addEventListener('click', capSiguiente);
-    // La sección se fija un tramo corto (2 pantallas) para que no se pase de largo con el scroll: el escenario
-    // se queda quieto mientras los capítulos se reproducen; si la persona sigue bajando, pasa a Servicios.
+    // La sección se fija un tramo corto (2 pantallas) mientras la animación está en curso, para que no se pase de largo; al saltarla
+    // o terminarla (liberar) el tramo se reduce a 1 px y la página sigue de inmediato hacia Servicios.
     var fijacion = movil ? null : ST.create({
       trigger: seccion, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 2); },
       pin: true, invalidateOnRefresh: true
@@ -841,7 +1012,14 @@
     // Bloqueo: mientras la animación está en curso no se puede bajar más allá de la sección. Se libera al tocar
     // "Saltar animación", cuando la animación termina sola o al usar un enlace del menú. Subir siempre se puede.
     var libre = false;
-    function liberar() { if (libre) return; libre = true; seccion.classList.add('relato-libre'); }
+    function liberar() {
+      if (libre) return;
+      libre = true; seccion.classList.add('relato-libre');
+      // Con la animación saltada o terminada ya no hay nada que retener: se suelta solo el pin del relato (sin refrescar los demás, que dejaba
+      // el pin del hero en su posición final y la página en negro al volver arriba). La persona está justo al inicio del tramo, así que no hay salto.
+      if (fijacion) fijacion.kill(true);
+      if (window.refrescarServicios) window.refrescarServicios();   // las tarjetas de Servicios recalculan solo su posición
+    }
     function avisarBloqueo() {
       if (!btnSaltarAnim || avisarBloqueo._t || saltado) return;   // tras saltar ya se ve el aviso
       btnSaltarAnim.classList.remove('llama'); void btnSaltarAnim.offsetWidth; btnSaltarAnim.classList.add('llama');
@@ -994,12 +1172,12 @@
     var cierre = $('.relato-final');
     var cierreTexto = cierre && cierre.querySelectorAll('.relato-cierre-antes, .relato-h, .relato-p, .relato-puente, .relato-leer');
     var cierreLinea = cierre && cierre.querySelector('.relato-cierre-linea');
-    if (indice[5]) tl.to(indice[5], ESTADO_HECHO, 27.2);
+    if (indice[4]) tl.to(indice[4], ESTADO_HECHO, FIN_ULTIMO + 0.2);
     // (el aviso "Recorre la solución…" no va en la línea de tiempo: ver mostrarPista)
     if (cierre) {
-      tl.fromTo(cierre, { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 0.8, ease: 'power2.inOut' }, 27.2);
-      tl.fromTo(cierreTexto, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.22, ease: 'power3.out' }, 27.65);
-      tl.fromTo(cierreLinea, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 28.0);
+      tl.fromTo(cierre, { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 0.8, ease: 'power2.inOut' }, FIN_ULTIMO + 0.2);
+      tl.fromTo(cierreTexto, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.22, ease: 'power3.out' }, FIN_ULTIMO + 0.65);
+      tl.fromTo(cierreLinea, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, FIN_ULTIMO + 1.0);
     }
 
     // El panel de respuesta de WhatsApp ya no se muestra: la notificación ampliada trae el mismo
@@ -1018,10 +1196,11 @@
       gsap.set([hero.querySelector('.hero-texto'), hero.querySelector('.hero-media'), $('.relato-historia'), $('.relato-escena'), $('.relato-rol-negocio')], { clearProps: 'all' });
       if (rotulos && contenedorRotulos) contenedorRotulos.insertBefore(rotulos, telefono);
       Array.prototype.forEach.call(seccion.querySelectorAll('.relato-velo'), function (v) { v.remove(); });
+      if (puente) { puente.remove(); var uni = seccion.querySelector('.relato-union'); if (uni) uni.remove(); }
       repetir.forEach(function (b) { b.removeEventListener('click', irACapitulo); });
       window.removeEventListener('resize', fijarAlturaCapitulos);
       ST.removeEventListener('refresh', fijarAlturaCapitulos);
-      if (guionCont) guionCont.style.removeProperty('--cap-desfase');
+      if (guionCont) { guionCont.style.removeProperty('--cap-desfase'); guionCont.style.removeProperty('--ajuste'); }
       detener();
       if (tramoRelato) tramoRelato.kill();
       if (window.lenis) window.lenis.off('scroll', sujetar);
@@ -1057,7 +1236,7 @@
     };
   });
 
-  // Con "reducir movimiento": los 6 capítulos quedan apilados y quietos; cada uno aparece con un fundido corto.
+  // Con "reducir movimiento": los 5 capítulos quedan apilados y quietos; cada uno aparece con un fundido corto.
   mm.add('(prefers-reduced-motion: reduce)', function () {
     if (!('IntersectionObserver' in window)) return;
     var capsQuietos = Array.prototype.slice.call(seccion.querySelectorAll('.rg-cap'));
@@ -1073,5 +1252,23 @@
     };
   });
 
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
+  // Un único refresco tardío (tras fuentes y carga, ya pasada la entrada del hero) y solo si el alto de la página cambió
+  var altoInicial = document.documentElement.scrollHeight;
+  Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
+    new Promise(function (ok) { if (document.readyState === 'complete') ok(); else window.addEventListener('load', ok, { once: true }); })
+  ]).then(function () {
+    setTimeout(function () { if (Math.abs(document.documentElement.scrollHeight - altoInicial) > 1) ST.refresh(); }, 2000);
+  });
+
+  /* Entrada del hero: se anima con GSAP (los estilos en línea sobreviven cuando ScrollTrigger mueve el hero en el DOM;
+     una animación CSS se reiniciaría y parpadearía). Una sola vez, al terminar de montar el pin. */
+  requestAnimationFrame(function () {
+    var textos = document.querySelectorAll('.hero-texto > *');
+    if (textos.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(textos, { autoAlpha: 0, y: 18 });
+      document.documentElement.classList.add('hero-listo');
+      gsap.to(textos, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.05, clearProps: 'transform' });
+    } else document.documentElement.classList.add('hero-listo');
+  });
 })();
