@@ -3,137 +3,1391 @@
 
 /* ---------- Servicios: 4 tarjetas. Texto a la izquierda (40 %), separador con luz y demostración a sangre hasta el borde derecho (60 %).
    La demostración ocupa todo el alto de la tarjeta. Mientras corre, la luz baja por el separador y la lista «Lo que ganas» se va completando. ---------- */
-.srv-lista{display:grid;gap:clamp(18px,2.2vw,30px);margin-top:clamp(32px,4vw,56px)}
-.srv{--srv-h:clamp(480px,calc(100svh - var(--nav-h) - 88px),640px);position:relative;scroll-margin-top:calc(var(--nav-h) + 16px);display:grid;grid-template-columns:minmax(0,4fr) 1px minmax(0,6fr);
-  height:var(--srv-h);overflow:hidden;box-sizing:border-box;background:#050505;border:1px solid rgba(232,240,226,.12);border-radius:20px}   /* negro, para separarse del fondo verde oscuro de la página */
-.srv:focus{outline:none}
-.srv:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
-.srv-txt{align-self:center;padding:clamp(26px,3vw,48px)}
-.srv-ico{width:30px;height:30px;color:var(--lima);margin-bottom:clamp(14px,1.6vw,20px)}
-.srv h3{text-wrap:balance;font-size:clamp(26px,2.7vw,40px);letter-spacing:-.045em;line-height:1.04;margin-bottom:clamp(10px,1.2vw,14px)}
-.srv-txt>p:not(.srv-gana-t){color:var(--texto-2);max-width:38ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
-/* Lo que gana el cliente: cada punto aparece cuando ocurre en la demostración */
-.srv-gana-t{margin-top:clamp(20px,2.4vw,30px);font-size:14px;color:var(--texto-3)}
-.srv-gana{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
-.srv-gana li{display:flex;align-items:flex-start;gap:10px;font-size:clamp(15px,1.1vw,17px);line-height:1.4;color:var(--texto)}
-.srv-gana i{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:rgba(147,192,47,.16);color:var(--lima);font:700 12px/1 var(--sans);font-style:normal}
-/* Separador: línea fina; la luz lima baja con el avance de la demo (solo transform) */
-.srv-sep{position:relative;background:var(--hilo-2)}
-.srv-sep-luz{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(147,192,47,.15),var(--lima));transform-origin:50% 0}
-.srv-sep-punto{position:absolute;left:-3px;top:0;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--lima);box-shadow:0 0 12px 2px rgba(147,192,47,.7);opacity:0}
-@media (max-width:899px){.srv{grid-template-columns:1fr;height:auto}.srv-sep{height:1px}.srv-demo{height:480px}}
-/* Apilado (escritorio): cada tarjeta queda fija arriba y la siguiente la cubre; la cubierta se reduce y se oscurece (js/servicios.js) */
-.srv::after{content:"";position:absolute;inset:0;z-index:20;background:#000;opacity:var(--vela,0);pointer-events:none;border-radius:inherit}
-@media (min-width:900px){
-  .srv-lista{gap:0}
-  .carta{position:sticky;top:calc(var(--nav-h) + 20px + var(--i) * 16px);padding-bottom:clamp(36px,6vh,64px)}
-  .srv{transform-origin:50% 0;box-shadow:0 -24px 48px -28px rgba(0,0,0,.8)}
+.srv-lista {
+  display: grid;
+  gap: clamp(18px, 2.2vw, 30px);
+  margin-top: clamp(32px, 4vw, 56px)
 }
+
+.srv {
+  --srv-h: clamp(520px, calc(100svh - 104px), 960px);   /* casi toda la pantalla: de bajo la barra (≈86 px) a 18 px del borde inferior */
+  position: relative;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) 1px minmax(0, 62fr);
+  height: var(--srv-h);
+  overflow: hidden;
+  box-sizing: border-box;}
+
+/* negro, para separarse del fondo verde oscuro de la página */
+.srv:focus {
+  outline: none
+}
+
+.srv:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 3px
+}
+
+.srv-txt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: clamp(18px, 2.2vh, 38px) clamp(22px, 2.4vw, 44px)
+}
+
+.srv-ico {
+  width: 30px;
+  height: 30px;
+  color: var(--lima);
+  margin-bottom: clamp(10px, 1.4vh, 18px)
+}
+
+.srv h3 {
+  text-wrap: balance;
+  font-size: clamp(26px, min(3vw, 5vh), 52px);
+  line-height: 1.04;
+  margin-bottom: clamp(14px, 2vh, 22px)
+}
+
+.srv-txt>p:not(.srv-gana-t) {
+  max-width: 40ch;
+  font-size: clamp(13px, min(.98vw, 1.8vh), 16px);
+  line-height: 1.44
+}
+
+/* Lo que gana el cliente: cada punto aparece cuando ocurre en la demostración */
+.srv-gana-t {
+  margin-top: clamp(12px, 1.8vh, 24px);
+  font-size: clamp(12.5px, 1.5vh, 14px);
+  color: var(--texto-3)
+}
+
+.srv-gana {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(6px, .9vh, 10px)
+}
+
+.srv-gana li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: clamp(13px, min(1vw, 1.82vh), 16px);
+  line-height: 1.32;
+  color: var(--texto)
+}
+
+.srv-gana i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba(147, 192, 47, .16);
+  color: var(--lima);
+  font: 700 12px/1 var(--sans);
+  font-style: normal
+}
+
+/* Separador: línea fina; la luz lima baja con el avance de la demo (solo transform) */
+.srv-sep {
+  position: relative;}
+
+.srv-sep-luz {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(147, 192, 47, .15), var(--lima));
+  transform-origin: 50% 0
+}
+
+.srv-sep-punto {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--lima);
+  box-shadow: 0 0 12px 2px rgba(147, 192, 47, .7);
+  opacity: 0
+}
+
+@media (max-width:899px) {
+  .srv {
+    grid-template-columns: 1fr;
+    height: auto
+  }
+
+  .srv-sep {
+    height: 1px
+  }
+
+  .srv-demo {
+    height: 480px
+  }
+}
+
+/* Apilado (escritorio): cada tarjeta queda fija arriba y la siguiente la cubre; la cubierta se reduce y se oscurece (js/servicios.js) */
+.srv::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+  opacity: var(--vela, 0);
+  pointer-events: none;}
+
+@media (min-width:900px) {
+  #servicios > .ancho {
+    max-width: none;
+    width: 100%;
+    padding-inline: clamp(14px, 1.8vw, 28px);
+    box-sizing: border-box
+  }
+
+  .srv-lista {
+    display: grid;
+    gap: 0;
+    margin-top: 0;
+    padding-top: 12px;
+    position: relative
+  }
+
+  .carta {
+    grid-area: 1/1;
+    position: relative;
+    top: auto;
+    margin: 0;
+    padding: 0
+  }
+
+  .carta:nth-child(1) {
+    z-index: 1
+  }
+
+  .carta:nth-child(2) {
+    z-index: 2
+  }
+
+  .carta:nth-child(3) {
+    z-index: 3
+  }
+
+  .carta:nth-child(4) {
+    z-index: 4
+  }
+
+  .srv-lista.cartas--escena {
+    overflow: hidden;
+    border-radius: 20px
+  }
+
+  .srv {
+    transform-origin: 50% 0;
+    box-shadow: 0 -24px 48px -28px rgba(0, 0, 0, .8)
+  }
+}
+
 /* Cierre en fila tipo acordeón: la tarjeta abierta usa el ancho visible (--fila-wo); las demás muestran una tira con ícono y título vertical */
-.carta-relleno{display:none;height:70vh}
-.cartas--fila-lista-previa .carta-relleno{display:block}
-.cartas--fila{overflow-x:clip}
-.cartas--fila .carta{pointer-events:none}
-.cartas--fila .srv{pointer-events:auto;grid-template-columns:calc(var(--fila-wo) * .4) 1px calc(var(--fila-wo) * .6 - 1px) minmax(0,1fr)}
-.carta-tira,.carta-abrir{display:none}
-.cartas--fila .carta-tira{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:5;box-sizing:border-box;width:var(--fila-s);flex-direction:column;align-items:center;
-  justify-content:space-between;padding:clamp(24px,2.6vw,36px) 0;background:#050505;border-right:1px solid var(--hilo-2);pointer-events:none}
-.carta-tira .srv-ico{width:28px;height:28px;margin:0}
-.carta-tira-t{margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-weight:600;font-size:clamp(15px,1.2vw,18px);letter-spacing:-.01em;color:var(--texto-2);white-space:nowrap}
-.cartas--fila .carta-abrir{display:block;position:absolute;top:0;bottom:0;left:0;z-index:8;width:var(--fila-s);margin:0;padding:0;border:0;background:none;cursor:pointer}
-.cartas--fila:not(.fila-lista) .carta-abrir{pointer-events:none;visibility:hidden}
-.cartas--fila .carta-abrir[aria-expanded="true"]{pointer-events:none}
-.carta-abrir:focus-visible{outline:2px solid var(--lima);outline-offset:-4px}
-.fila-lista .srv-demo{cursor:pointer}   /* clic en la demo abierta: se repite */
-.cartas--final{display:grid}
-.cartas--final .carta{grid-area:1/1;position:relative;top:auto;padding-bottom:0}
-.cartas--final .carta-relleno{display:none}
+
+.cartas--fila {
+  overflow-x: clip
+}
+
+.cartas--fila .carta {
+  pointer-events: none
+}
+
+.cartas--fila .srv {
+  pointer-events: auto;
+  grid-template-columns: calc(var(--fila-wo) * .37) 1px calc(var(--fila-wo) * .63 - 1px) minmax(0, 1fr)
+}
+
+.carta-tira,
+.carta-abrir {
+  display: none
+}
+
+.cartas--fila .carta-tira {
+  display: flex;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  width: var(--fila-s);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(24px, 2.6vw, 36px) 0;
+  pointer-events: none
+}
+
+.carta-tira .srv-ico {
+  width: 28px;
+  height: 28px;
+  margin: 0
+}
+
+.carta-tira-t {
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(15px, 1.2vw, 18px);
+  letter-spacing: -.01em;
+  white-space: nowrap
+}
+
+.cartas--fila .carta-abrir {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 8;
+  width: var(--fila-s);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer
+}
+
+.cartas--fila:not(.fila-lista) .carta-abrir {
+  pointer-events: none;
+  visibility: hidden
+}
+
+.carta-abrir:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: -4px
+}
+
+.cartas--final {
+  display: grid
+}
+
+.cartas--final .carta {
+  grid-area: 1/1;
+  position: relative;
+  top: auto;
+  margin-bottom: 0;
+  padding-bottom: 0
+}
 
 /* Demostraciones a sangre (js/servicios.js): el Chrome del hero ocupa toda el área; el iPhone del relato, centrado a todo el alto */
-.srv-demo{position:relative;z-index:0;min-width:0;overflow:hidden}   /* contexto propio: el velo de la tarjeta (::after) queda siempre encima */
+.srv-demo {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  overflow: hidden
+}
+
+/* contexto propio: el velo de la tarjeta (::after) queda siempre encima */
 /* Pantalla de notebook (solo la tapa, sin base) como contenedor de los Chrome: ocupa toda el área, a sangre hasta el borde superior,
    inferior y derecho de la tarjeta; el marco negro fino y la cámara simulan el bisel */
-.srv-demo--web,.srv-demo--apps{background:#000}
-.nb{position:absolute;inset:0}
-.nb-tapa{position:relative;box-sizing:border-box;height:100%;padding:clamp(12px,1.3vw,18px);background:#0b0b0c;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.nb-cam{position:absolute;top:calc(clamp(12px,1.3vw,18px) / 2 - 2.5px);left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1f2124;box-shadow:inset 0 0 0 1px #2c2f33}
-.demo-chrome{position:relative;height:100%;overflow:hidden;background:#000;border-radius:4px}
-.nb-base{display:none}
-.demo-chrome .hs-pc{border-radius:0}
-.demo-chrome .hs-vista{top:42px}
-.srv-demo--apps .hs-pag{opacity:1}
-.srv-demo--seo,.srv-demo--auto{display:grid;place-items:center;background:#000}
-.demo-movil{--telf-w:calc((var(--srv-h) - 48px) * .471);width:var(--telf-w);aspect-ratio:9/19.1;
-  border-radius:calc(var(--telf-w) * .118);overflow:hidden;border:1px solid var(--hilo-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.85)}
-.demo-movil .relato-pantalla{visibility:visible;opacity:1}
-.demo-movil .rp-resultados>*{flex-shrink:0}   /* en una pantalla más baja que la del relato, la ficha no se comprime: la lista sigue bajo el borde, como en un celular */
+.srv-demo--web,
+.srv-demo--apps {
+  background: #000
+}
+
+.nb {
+  position: absolute;
+  inset: 0
+}
+
+.nb-tapa {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: clamp(12px, 1.3vw, 18px);}
+
+.nb-cam {
+  position: absolute;
+  top: calc(clamp(12px, 1.3vw, 18px) / 2 - 2.5px);
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #1f2124;
+  box-shadow: inset 0 0 0 1px #2c2f33
+}
+
+.demo-chrome {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  border-radius: 4px
+}
+
+.nb-base {
+  display: none
+}
+
+.demo-chrome .hs-pc {
+  border-radius: 0
+}
+
+.demo-chrome .hs-vista {
+  top: 42px
+}
+
+.srv-demo--apps .hs-pag {
+  opacity: 1
+}
+
+.srv-demo--seo,
+.srv-demo--auto {
+  display: grid;
+  place-items: center;
+  background: #000
+}
+
+.demo-movil {
+  --telf-w: calc((var(--srv-h) - 48px) * .471);
+  width: var(--telf-w);
+  aspect-ratio: 9/19.1;
+  border-radius: calc(var(--telf-w) * .118);
+  overflow: hidden;}
+
+.demo-movil .relato-pantalla {
+  visibility: visible;
+  opacity: 1
+}
+
+.demo-movil .rp-resultados>* {
+  flex-shrink: 0
+}
+
+/* en una pantalla más baja que la del relato, la ficha no se comprime: la lista sigue bajo el borde, como en un celular */
 
 /* ---------- Franjas de llamada a la acción: una ancha y otra en línea ---------- */
-.franja{border-block:1px solid var(--hilo);background:var(--fondo-2)}
-.franja--ancha{padding-block:clamp(64px,8vw,120px)}
-.franja-grande{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.6vw,88px);letter-spacing:-.05em;line-height:1;text-wrap:balance;max-width:16ch;color:var(--texto)}
-.franja-sub{margin-top:18px;font-size:clamp(18px,1.5vw,22px);color:var(--texto-2);max-width:46ch}
-.franja--ancha .btn{margin-top:34px}
-.franja--linea{padding-block:clamp(26px,3vw,38px)}
-.franja-in{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
-.franja-txt{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.9vw,28px);letter-spacing:-.025em;line-height:1.2;color:var(--texto);max-width:36ch}
+.franja {
+  border-block: 1px solid var(--hilo);
+  background: var(--fondo-2)
+}
+
+.franja--ancha {
+  padding-block: clamp(64px, 8vw, 120px)
+}
+
+.franja-grande {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(40px, 5.6vw, 88px);
+  letter-spacing: -.05em;
+  line-height: 1;
+  text-wrap: balance;
+  max-width: 16ch;
+  color: var(--texto)
+}
+
+.franja-sub {
+  margin-top: 18px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  color: var(--texto-2);
+  max-width: 46ch
+}
+
+.franja--ancha .btn {
+  margin-top: 34px
+}
+
+.franja--linea {
+  padding-block: clamp(26px, 3vw, 38px)
+}
+
+.franja-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap
+}
+
+.franja-txt {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(20px, 1.9vw, 28px);
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  color: var(--texto);
+  max-width: 36ch
+}
 
 /* ---------- Cómo trabajamos: lista editorial (título | texto), sin tarjetas ---------- */
-.principios{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:clamp(8px,1vw,16px) 0 0;border-top:1px solid var(--hilo)}
-.principios li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(28px,5vw,80px);align-items:baseline;padding-block:clamp(22px,2.6vw,38px)}
-.principios h3{font-size:clamp(24px,2.5vw,34px);letter-spacing:-.04em;line-height:1.05}
-.principios p{color:var(--texto-2);max-width:56ch}
-.casos-espera{margin-top:clamp(36px,5vw,72px);padding:clamp(22px,2.4vw,32px) clamp(22px,2.8vw,40px);border:1px dashed var(--hilo-2);border-radius:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
-.casos-espera h3{font-size:clamp(20px,1.8vw,24px)}
-.casos-espera p{color:var(--texto-2)}
+.principios {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: clamp(8px, 1vw, 16px) 0 0;
+  border-top: 1px solid var(--hilo)
+}
+
+.principios li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px clamp(28px, 5vw, 80px);
+  align-items: baseline;
+  padding-block: clamp(22px, 2.6vw, 38px)
+}
+
+.principios h3 {
+  font-size: clamp(24px, 2.5vw, 34px);
+  letter-spacing: -.04em;
+  line-height: 1.05
+}
+
+.principios p {
+  color: var(--texto-2);
+  max-width: 56ch
+}
+
+.casos-espera {
+  margin-top: clamp(36px, 5vw, 72px);
+  padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.8vw, 40px);
+  border: 1px dashed var(--hilo-2);
+  border-radius: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px
+}
+
+.casos-espera h3 {
+  font-size: clamp(20px, 1.8vw, 24px)
+}
+
+.casos-espera p {
+  color: var(--texto-2)
+}
 
 /* ---------- Después de publicar: tres columnas de ancho distinto ---------- */
-.despues-lista{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:clamp(24px,3.4vw,56px)}
-.despues-lista li{border-top:1px solid var(--lima);padding-top:22px}
-.despues-lista h3{margin-bottom:10px}
-.despues-lista p{color:var(--texto-2)}
+.despues-lista {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr .85fr;
+  gap: clamp(24px, 3.4vw, 56px)
+}
+
+.despues-lista li {
+  border-top: 1px solid var(--lima);
+  padding-top: 22px
+}
+
+.despues-lista h3 {
+  margin-bottom: 10px
+}
+
+.despues-lista p {
+  color: var(--texto-2)
+}
 
 /* ---------- Contacto en dos paneles: canal directo + formulario ---------- */
-.contacto-dos{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center;text-align:left;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px)}
-.contacto-dos .contacto-info{display:flex;flex-direction:column;align-items:flex-start}
-.contacto-dos h2{font-size:clamp(36px,4.6vw,68px)}
-.contacto-dos h2+p{max-width:36ch}
-.contacto-datos{margin:34px 0 0;display:grid;gap:14px}
-.contacto-datos[hidden],.contacto-datos [hidden]{display:none}
-.contacto-datos dt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3)}
-.contacto-datos dd{margin:2px 0 0;color:var(--texto)}
-.contacto-datos a{color:var(--texto)}
-.contacto-form{display:grid;gap:20px;background:var(--fondo-2);border:1px solid var(--hilo);border-radius:16px;padding:clamp(22px,2.6vw,36px)}
-.form-titulo{font-family:var(--serif);font-weight:600;font-size:clamp(20px,1.8vw,24px);letter-spacing:-.03em;color:var(--texto)}
-.campo{display:grid;gap:8px}
-.campo label{font-size:15px;color:var(--texto-2)}
-.campo input,.campo textarea{width:100%;box-sizing:border-box;padding:12px 14px;background:var(--fondo);color:var(--texto);border:1px solid var(--hilo-2);border-radius:10px;font:inherit;font-size:16px;line-height:1.4;resize:vertical}
-.campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--lima);outline-offset:2px;border-color:transparent}
-.campo[data-error] input,.campo[data-error] textarea{border-color:#f2a79a}
-.campo-ayuda{font-size:14px;color:var(--texto-3)}
-.campo-err{font-size:14px;color:#f2a79a}
-.campo-err[hidden]{display:none}
-.contacto-form .btn{justify-self:start}
-.form-nota{font-size:14px;color:var(--texto-3)}
+.contacto-dos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  text-align: left;
+  padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 72px)
+}
+
+.contacto-dos .contacto-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start
+}
+
+.contacto-dos h2 {
+  font-size: clamp(36px, 4.6vw, 68px)
+}
+
+.contacto-dos h2+p {
+  max-width: 36ch
+}
+
+.contacto-datos {
+  margin: 34px 0 0;
+  display: grid;
+  gap: 14px
+}
+
+.contacto-datos[hidden],
+.contacto-datos [hidden] {
+  display: none
+}
+
+.contacto-datos dt {
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--texto-3)
+}
+
+.contacto-datos dd {
+  margin: 2px 0 0;
+  color: var(--texto)
+}
+
+.contacto-datos a {
+  color: var(--texto)
+}
+
+.contacto-form {
+  display: grid;
+  gap: 20px;
+  background: var(--fondo-2);
+  border: 1px solid var(--hilo);
+  border-radius: 16px;
+  padding: clamp(22px, 2.6vw, 36px)
+}
+
+.form-titulo {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(20px, 1.8vw, 24px);
+  letter-spacing: -.03em;
+  color: var(--texto)
+}
+
+.campo {
+  display: grid;
+  gap: 8px
+}
+
+.campo label {
+  font-size: 15px;
+  color: var(--texto-2)
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--hilo-2);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: vertical
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 2px;
+  border-color: transparent
+}
+
+.campo[data-error] input,
+.campo[data-error] textarea {
+  border-color: #f2a79a
+}
+
+.campo-ayuda {
+  font-size: 14px;
+  color: var(--texto-3)
+}
+
+.campo-err {
+  font-size: 14px;
+  color: #f2a79a
+}
+
+.campo-err[hidden] {
+  display: none
+}
+
+.contacto-form .btn {
+  justify-self: start
+}
+
+.form-nota {
+  font-size: 14px;
+  color: var(--texto-3)
+}
 
 /* ---------- Pie ---------- */
-.pie-in nav ul{flex-wrap:wrap;gap:8px 26px}
-.pie-copy{display:block;margin-top:6px;color:var(--texto-3)}
+.pie-in nav ul {
+  flex-wrap: wrap;
+  gap: 8px 26px
+}
 
+.pie-copy {
+  display: block;
+  margin-top: 6px;
+  color: var(--texto-3)
+}
 
 /* ---------- Títulos de sección centrados y secciones bien delimitadas ---------- */
-.seccion-cab{max-width:760px;margin-inline:auto;text-align:center}
-.seccion-cab .seccion-intro{margin-inline:auto}
-.seccion-cab .etiqueta{justify-content:center}
-main>section.seccion,main>section.contacto{border-top:1px solid var(--hilo-2)}
-main>.franja{border-color:var(--hilo-2)}
+.seccion-cab {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center
+}
+
+.seccion-cab .seccion-intro {
+  margin-inline: auto
+}
+
+.seccion-cab .etiqueta {
+  justify-content: center
+}
+
+main>section.seccion,
+main>section.contacto {
+  border-top: 1px solid var(--hilo-2)
+}
+
+main>.franja {
+  border-color: var(--hilo-2)
+}
 
 /* ---------- Proyectos reales: captura enlazada + nombre + enlace al sitio ---------- */
-.proyecto-img{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--hilo-2);background:#000}
-.proyecto-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:0;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-@media (hover:hover) and (pointer:fine){.proyecto-img:hover img{transform:scale(1.03)}}
-.proyecto-img:focus-visible,.proyecto-link:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
-.proyecto-link{display:inline-flex;gap:6px;margin-top:12px;color:var(--lima);font-weight:600;text-decoration:none}
-@media (hover:hover) and (pointer:fine){.proyecto-link:hover{text-decoration:underline;text-underline-offset:3px}}
-.sr-solo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.proyecto-img {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hilo-2);
+  background: #000
+}
+
+.proyecto-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 0;
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1)
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .proyecto-img:hover img {
+    transform: scale(1.03)
+  }
+}
+
+.proyecto-img:focus-visible,
+.proyecto-link:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 3px
+}
+
+.proyecto-link {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--lima);
+  font-weight: 600;
+  text-decoration: none
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .proyecto-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px
+  }
+}
+
+.sr-solo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap
+}
+
+/* Botón play individual (visible solo en la tarjeta abierta de la fila acordeón; estilos al final) */
+.srv-play {
+  display: none
+}
+
+/* En la fila, cada parte en su columna */
+.cartas--fila .srv-txt {
+  grid-column: 1;
+  grid-row: 1
+}
+
+.cartas--fila .srv-sep {
+  grid-column: 2;
+  grid-row: 1
+}
+
+.cartas--fila .srv-demo {
+  grid-column: 3;
+  grid-row: 1
+}
+
+/* Tarjeta expandida al presionar play: recupera el ancho y el diseño originales (40 % texto · 60 % demo) sobre la fila */
+.cartas--fila .srv--expandida {
+  grid-template-columns: minmax(0, 4fr) 1px minmax(0, 6fr) 0
+}
+
+.fila-lista .srv--expandida .srv-play {
+  display: none
+}
+
+/* El play va abajo al centro, como píldora, para no tapar la imagen abstracta */
+.fila-lista .srv:not(.srv--expandida) .srv-play {
+  place-self: end center;
+  margin-bottom: clamp(22px, 4vh, 40px);
+  width: auto;
+  height: 46px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  font: 600 14.5px var(--sans)
+}
+
+.fila-lista .srv:not(.srv--expandida) .srv-play svg {
+  width: 18px;
+  height: 18px;
+  margin: 0
+}
+
+.fila-lista .srv:not(.srv--expandida) .srv-play span {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto
+}
+
+/* ============ Diseño de tarjetas según la referencia (solo forma y color; el contenido no cambia) ============
+   Grafito con degradado suave, borde claro y grueso de esquinas amplias, barra lima sobre el título,
+   etiqueta «Ejemplo» en la zona de la demo y botón contorneado con flecha lima. */
+
+.srv::after {
+  border-radius: inherit
+}
+
+/* El ícono del servicio (el mismo de su tira) encabeza el título: identifica la tarjeta al abrirla */
+.srv-txt .srv-ico {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin-bottom: clamp(14px, 2vh, 22px)
+}
+
+.srv h3 {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -.035em
+}
+
+.srv-txt>p:not(.srv-gana-t) {
+  color: #9fa59d
+}
+
+.srv-sep {
+  background: rgba(238, 241, 233, .1)
+}
+
+/* La demo descansa sobre la propia tarjeta (sin panel negro) */
+.srv-demo--seo,
+.srv-demo--auto,
+.srv-demo--web,
+.srv-demo--apps {
+  background: transparent
+}
+
+.nb-tapa {
+  background: #0b0c0c;
+  border-radius: 18px 0 0 0;
+  box-shadow: inset 0 0 0 1px rgba(238, 241, 233, .14)
+}
+
+.demo-movil {
+  border: 1.5px solid rgba(238, 241, 233, .22);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .9)
+}
+
+/* Etiqueta «Ejemplo» arriba a la derecha de la demo */
+.srv-demo::before {
+  content: "Ejemplo";
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 8;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(40, 52, 30, .92);
+  border: 1px solid rgba(147, 192, 47, .25);
+  color: #e8eedf;
+  font: 600 14px/1 var(--sans);
+  pointer-events: none
+}
+
+.cartas--fila .srv:not(.srv--expandida) .srv-demo::before {
+  display: none
+}
+
+/* Botón contorneado como «Ver ejemplo ›» */
+
+@media (hover:hover) and (pointer:fine) {
+  .fila-lista .srv-play:hover {
+    border-color: #fff;}
+}
+
+/* Tiras del acordeón con el mismo grafito y borde */
+
+.carta-tira-t {
+  color: #d6dbd3
+}
+
+/* En la fila acordeón: se muestra el cuadro final real en vivo de cada demo (nitidez 100 % nativa, cero borrosidad)
+   con un filtro editorial oscuro acorde a las cards; al reproducir (.srv--viva) vuelve al 100 % sin filtro */
+
+.cartas--fila .srv:not(.srv--viva) .srv-demo {
+  opacity: 1 !important;
+  pointer-events: none;
+  filter: saturate(.82) contrast(1.04) brightness(.84);
+  transition: filter .45s cubic-bezier(.16, 1, .3, 1)
+}
+
+.cartas--fila .srv:not(.srv--viva) .srv-demo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 80% at 55% 50%, rgba(10, 12, 11, 0) 45%, rgba(10, 12, 11, .55) 100%), linear-gradient(90deg, rgba(12, 13, 12, .5) 0%, transparent 22%)
+}
+
+.cartas--fila .srv.srv--viva .srv-demo {
+  filter: none
+}
+
+.cartas--fila .srv.srv--viva .srv-demo::after {
+  opacity: 0
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .fila-lista .srv:not(.srv--viva):hover .srv-demo {
+    filter: saturate(.92) contrast(1.04) brightness(.94)
+  }
+}
+
+/* «Ver animación» como enlace: texto blanco, flecha lima y subrayado lima grueso */
+.fila-lista .srv-play,
+.fila-lista .srv:not(.srv--expandida) .srv-play,
+.fila-lista .srv--viva .srv-play {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: auto;
+  padding: 0 0 8px;
+  gap: 8px;
+  color: #fff;
+  font: 700 clamp(17px, 1.4vw, 20px) var(--sans);
+  letter-spacing: -.01em
+}
+
+.fila-lista .srv-play::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% - 22px);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lima)
+}
+
+.fila-lista .srv-play svg {
+  order: 2;
+  width: 16px;
+  height: 16px;
+  color: var(--lima)
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .fila-lista .srv-play:hover {
+    background: transparent;
+    color: var(--lima);
+    transform: none
+  }
+}
+
+.fila-lista .srv-play:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 6px;
+  border-radius: 4px
+}
+
+/* ============ Modelo 1 · Obsidian Glass (referencia: demo-cards-servicios.html) ============
+   Tarjeta grafito neutra con brillo superior; al terminar cada demo queda una fotografía cinematográfica a sangre
+   (velo oscuro desde la izquierda para leer el texto). En la fila, las tarjetas muestran su foto; las tiras, apagadas. */
+.srv {
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 22px;
+  background: linear-gradient(165deg, #171717 0%, #0f0f0f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 28px 70px -24px rgba(0, 0, 0, .88)
+}
+
+.srv-txt,
+.srv-sep {
+  position: relative;
+  z-index: 2
+}
+
+.srv .srv-demo {
+  transition: opacity .6s ease
+}
+
+.cartas--fila .srv:not(.srv--viva) .srv-sep {
+  opacity: 0 !important
+}
+
+/* «Lo que ganas» como filas de vidrio */
+.srv-gana li {
+  padding: clamp(6px, .9vh, 10px) 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .08)
+}
+
+/* Logos originales correspondientes a cada servicio (sin fondo ni nombre) */
+.srv-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: clamp(12px, 1.5vh, 22px);
+  padding-top: clamp(10px, 1.2vh, 16px);
+  border-top: 1px solid rgba(255, 255, 255, .08)
+}
+
+.srv-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  will-change: transform, opacity
+}
+
+.srv-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .45))
+}
+
+.srv-logo--inv img {
+  filter: brightness(0) invert(1) drop-shadow(0 3px 8px rgba(0, 0, 0, .45))
+}
+
+/* Tiras del acordeón: grafito translúcido sobre su foto apagada */
+.cartas--fila .carta-tira {
+  background: linear-gradient(180deg, rgba(23, 23, 23, .82), rgba(15, 15, 15, .9));
+  border-right: 1px solid rgba(255, 255, 255, .09)
+}
+
+.carta-tira .srv-ico {
+  color: #b4bcb2
+}
+
+/* Automatización: portada y conversación comparten el mismo cristal. */
+.srv .srv-demo--auto {
+  padding-bottom: 26px;
+  background: radial-gradient(ellipse at 55% 43%, #252b22 0%, rgba(27, 31, 25, .48) 39%, transparent 73%);
+  transition: none;
+}
+
+.srv-demo--auto .demo-movil {
+  --telf-w: calc((var(--srv-h) - 106px) * .471);
+  width: min(var(--telf-w), 72%);
+  padding: 3px;
+  border: 1px solid #616760;
+  background: #0a0b0a;
+  box-shadow: 10px 27px 40px -15px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .07);
+  border-radius: calc(var(--telf-w) * .125);
+}
+
+.srv-auto-portada {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15em;
+  padding: 12% 10%;
+  background: linear-gradient(150deg, #1c211c, #111412 72%);
+  color: #eff2ec;
+  pointer-events: none;
+}
+
+.srv-auto-cuenta {
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  margin-bottom: 1em
+}
+
+.srv-auto-cuenta>span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.65em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #293929;
+  color: #b5d998;
+  font-weight: 700
+}
+
+.srv-auto-cuenta b,
+.srv-auto-cuenta small {
+  display: block;
+  line-height: 1.35
+}
+
+.srv-auto-cuenta b {
+  font-size: 1.04em
+}
+
+.srv-auto-cuenta small,
+.srv-auto-recordatorio {
+  color: #b2bcb1
+}
+
+.srv-auto-pregunta {
+  align-self: end;
+  max-width: 92%;
+  padding: .68em .85em;
+  background: #28392c;
+  color: #e9f3e8;
+  border-radius: .85em .85em .25em .85em;
+  line-height: 1.36;
+}
+
+.srv-auto-cita {
+  display: grid;
+  gap: .33em;
+  padding: 1.05em;
+  border: 1px solid #465b35;
+  border-radius: 1em;
+  background: linear-gradient(150deg, #2a3521, #1b241a);
+  line-height: 1.35;
+}
+
+.srv-auto-cita svg {
+  width: 1.65em;
+  height: 1.65em;
+  color: #afd270;
+  margin-bottom: .45em
+}
+
+.srv-auto-cita strong {
+  font-size: 1.29em;
+  line-height: 1.13
+}
+
+.srv-auto-cita time {
+  color: #c3df9e;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums
+}
+
+.srv-auto-recordatorio {
+  font-size: .88em
+}
+
+.srv-auto-recordatorio span {
+  color: #b4d77b;
+  margin-right: .2em
+}
+
+/* Una paleta común evita el destello blanco al abrir el chat. */
+.srv-demo--auto .relato-telefono-pantalla,
+.srv-demo--auto .relato-pantalla {
+  background: #191d19
+}
+
+.srv-demo--auto .rp-estado,
+.srv-demo--auto .rp-wa-cabecera,
+.srv-demo--auto .rp-burbuja {
+  color: #eff2ec
+}
+
+.srv-demo--auto .rp-wa-cabecera {
+  background: #222722;
+  border-color: #343c34
+}
+
+.srv-demo--auto .rp-wa-avatar {
+  background: #2d4334;
+  color: #c0e4cb
+}
+
+.srv-demo--auto .rp-wa-volver,
+.srv-demo--auto .rp-wa-acciones,
+.srv-demo--auto .rp-wa-sub-b {
+  color: #91d9ad
+}
+
+.srv-demo--auto .rp-wa-datos small,
+.srv-demo--auto .rp-wa-hora {
+  color: #adb9ae
+}
+
+.srv-demo--auto .rp-wa-chat {
+  background-color: #191d19;
+  background-image: radial-gradient(#363f36 .45px, transparent .6px)
+}
+
+.srv-demo--auto .rp-wa-fecha,
+.srv-demo--auto .rp-burbuja {
+  background: #292f2a
+}
+
+.srv-demo--auto .rp-wa-fecha {
+  color: #c1cdc0
+}
+
+.srv-demo--auto .rp-burbuja--yo {
+  background: #2a4133
+}
+
+.srv-demo--auto .rp-bot-opciones span {
+  background: #25382b;
+  border: 1px solid rgba(166, 210, 63, .52);
+  color: #f2f8f3;
+  font-weight: 600
+}
+
+.srv-demo--auto .rp-bot-cita {
+  background: #33432c;
+  color: #ecf4e8
+}
+
+.srv-demo--auto .rp-bot-cita svg {
+  color: #afd270
+}
+
+.srv-demo--auto .rp-envio {
+  background: #222722
+}
+
+.srv-demo--auto .rp-campo-chat {
+  background: #303830;
+  color: #eff2ec
+}
+
+.srv-demo--auto .rp-teclado {
+  background: #252b28;
+  color: #eff2ec
+}
+
+.srv-demo--auto .rp-qt {
+  color: #e0e9e0;
+  border-color: #444d46
+}
+
+.srv-demo--auto .rp-tecla:not(.rp-tecla-esp) {
+  background: #424b44;
+  box-shadow: 0 1px #151915
+}
+
+.srv-demo--auto .rp-tecla-esp,
+.srv-demo--auto .rp-teclado-inferior span {
+  background: #39443c !important;
+  box-shadow: 0 1px #151915
+}
+
+/* Botón individual «Reproducir animación» sobre la tarjeta abierta en el acordeón (siempre visible y clicable, sin mover el texto) */
+.cartas--fila .srv--abierta:not(.srv--expandida) .srv-play {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  grid-column: 3;
+  grid-row: 1;
+  place-self: start end;
+  margin: 20px 22px 0 0;
+  position: relative;
+  z-index: 25;
+  width: auto;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(166, 210, 63, .52);
+  background: rgba(12, 15, 13, .88);
+  color: #eef1e9;
+  font: 600 13.5px/1 var(--sans);
+  letter-spacing: -.01em;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1), background-color .22s, border-color .22s, color .22s;
+}
+.cartas--fila .srv--abierta:not(.srv--expandida) .srv-play::after { display: none !important; }
+.cartas--fila .srv--abierta:not(.srv--expandida) .srv-play svg {
+  order: 0;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  color: var(--lima);
+  flex: none;
+}
+.cartas--fila .srv--abierta:not(.srv--expandida) .srv-play span {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+}
+@media (hover:hover) and (pointer:fine) {
+  .cartas--fila .srv--abierta:not(.srv--expandida) .srv-play:hover {
+    background: var(--lima);
+    border-color: var(--lima);
+    color: #0b0d0e;
+    transform: translateY(-2px);
+  }
+  .cartas--fila .srv--abierta:not(.srv--expandida) .srv-play:hover svg { color: #0b0d0e; }
+}
+.cartas--fila .carta-abrir { pointer-events: auto !important; visibility: visible !important; }
+.cartas--fila .carta-abrir[aria-expanded="true"] { pointer-events: none !important; }
+
+/* Imagen editorial de alta nitidez en el panel visual de la fila acordeón (ej. SEO) */
+.srv-foto-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 1.2vw, 18px);
+  background: #0d0e0d;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s cubic-bezier(.16, 1, .3, 1);
+  box-sizing: border-box;
+}
+.srv-foto-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform .65s cubic-bezier(.16, 1, .3, 1);
+}
+.cartas--fila .srv--con-foto:not(.srv--viva) .srv-demo {
+  filter: none;
+}
+.cartas--fila .srv--con-foto:not(.srv--viva) .srv-demo::after {
+  opacity: 0;
+}
+.cartas--fila .srv--con-foto:not(.srv--viva) .srv-demo > :not(.srv-foto-panel) {
+  opacity: 0 !important;
+  transition: opacity .35s ease;
+}
+.cartas--fila .srv--con-foto:not(.srv--viva) .srv-foto-panel {
+  opacity: 1;
+}
+@media (hover:hover) and (pointer:fine) {
+  .cartas--fila .srv--con-foto.srv--abierta:not(.srv--viva):hover .srv-foto-panel img {
+    transform: scale(1.03);
+  }
+}
+/* Botón para cerrar la tarjeta expandida (también con Escape); la etiqueta «Ejemplo» se corre a su izquierda */
+.srv-cerrar {
+  display: none
+}
+
+.fila-lista .srv--expandida .srv-cerrar {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 12;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(238, 241, 233, .28);
+  background: rgba(10, 10, 10, .78);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .2s cubic-bezier(.16, 1, .3, 1)
+}
+
+.srv-cerrar svg {
+  width: 18px;
+  height: 18px
+}
+
+.srv-cerrar:active {
+  transform: scale(.94)
+}
+
+.srv-cerrar:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 3px
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .srv-cerrar:hover {
+    background: rgba(238, 241, 233, .12);
+    border-color: #fff
+  }
+}
+
+.fila-lista .srv--expandida .srv-demo::before {
+  right: 66px
+}
+
+/* Tiras del acordeón: al pasar el mouse se iluminan (solo una pista; abrir sigue siendo con clic o Enter) */
+.cartas--fila .carta-tira::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(166, 210, 63, .1), rgba(238, 241, 233, .05));
+  opacity: 0;
+  transition: opacity .25s ease
+}
+
+.carta-tira-t {
+  transition: color .25s ease
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .cartas--fila .srv:has(.carta-abrir:hover) .carta-tira::before {
+    opacity: 1
+  }
+
+  .cartas--fila .srv:has(.carta-abrir:hover) .carta-tira .srv-ico {
+    color: var(--lima)
+  }
+
+  .cartas--fila .srv:has(.carta-abrir:hover) .carta-tira-t {
+    color: #fff
+  }
+}

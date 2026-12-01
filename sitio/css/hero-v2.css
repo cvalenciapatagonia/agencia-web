@@ -5,7 +5,7 @@
    Botones 01 Píldora blanca + glass · Velo Arriba + Abajo (editorial) 60 % · Foto 88 %.
    Valores copiados del configurador. Se carga al final para mandar sobre los estilos anteriores del hero.
    ============================================================================================ */
-.hv{--hv-bg:#0d110f;--hv-text:#eef1e9;--hv-text-2:#b4bcb2;--hv-text-3:#838d83;--hv-accent:#93c02f;--hv-accent-2:#a6d23f;--hv-rgb:147,192,47;
+.hv{--hv-bg:#0a0a0a;--hv-text:#eef1e9;--hv-text-2:#b4bcb2;--hv-text-3:#838d83;--hv-accent:#93c02f;--hv-accent-2:#a6d23f;--hv-rgb:147,192,47;
   --hv-border:rgba(238,242,245,.09);--hv-border-2:rgba(238,242,245,.16);--hv-ease:cubic-bezier(.16,1,.3,1);
   --hv-display:"Plus Jakarta Sans",sans-serif;--hv-body:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
   position:relative;min-height:100svh;height:auto;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
@@ -13,9 +13,11 @@
 
 /* Fondo: foto + velo editorial (arriba y abajo) + grano */
 .hv-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hv-fondo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+.hv-fondo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;filter:saturate(.28) sepia(.12) brightness(.95) contrast(1.05)}   /* casi sin azul: la foto deja de teñir la paleta */
 .hv-velo{position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(8,12,16,.6) 0%,rgba(8,12,16,.11) 36%,rgba(8,12,16,.13) 64%,rgba(8,12,16,.75) 100%)}
+  background:
+    radial-gradient(ellipse 66% 62% at 50% 46%,rgba(4,5,4,0) 0%,rgba(4,5,4,.15) 58%,rgba(4,5,4,.8) 100%),
+    linear-gradient(to bottom,rgba(4,5,4,.65) 0%,rgba(4,5,4,.22) 36%,rgba(4,5,4,.26) 64%,rgba(4,5,4,.88) 100%)}   /* velo negro neutro (antes azulado) y bordes casi negros */
 .hv-grano{position:absolute;inset:0;z-index:2;opacity:.04;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
@@ -46,29 +48,22 @@
 .hv-prim:focus-visible,.hv-sec:focus-visible{outline:2px solid var(--hv-accent-2);outline-offset:3px}
 
 /* Command Dock: rayo en el borde + foco al cursor + pastilla tubelight */
-.hv-dock{position:relative;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:1140px;margin:22px auto 0;padding:8px;border-radius:18px;
-  background:rgba(15,20,26,.84);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(var(--hv-rgb),.26);
-  box-shadow:0 24px 60px -14px rgba(0,0,0,.9),0 0 42px -16px rgba(var(--hv-rgb),.30);overflow:hidden;isolation:isolate;list-style:none}
-.hv-dock::before{content:"";position:absolute;inset:-160%;pointer-events:none;z-index:0;
-  background:conic-gradient(from 0deg,transparent 0deg 295deg,rgba(var(--hv-rgb),.25) 318deg,var(--hv-accent-2) 345deg,transparent 360deg)}
-.hv-dock::after{content:"";position:absolute;inset:1.5px;border-radius:16.5px;z-index:1;pointer-events:none;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--hv-rgb),.18),transparent 68%),linear-gradient(180deg,rgba(18,24,30,.95) 0%,rgba(11,15,19,.98) 100%)}
-.hv-tubo{position:absolute;top:8px;left:0;height:calc(100% - 16px);border-radius:12px;pointer-events:none;z-index:2;
-  background:linear-gradient(180deg,rgba(var(--hv-rgb),.24) 0%,rgba(var(--hv-rgb),.06) 100%);border:1px solid rgba(var(--hv-rgb),.50);
+.hv-dock{position:relative;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin:22px auto 0;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(var(--hv-rgb),.26);overflow:hidden;isolation:isolate;list-style:none}
+.hv-dock::before{content:"";position:absolute;inset:-160%;pointer-events:none;z-index:0;}
+.hv-dock::after{content:"";position:absolute;z-index:1;pointer-events:none;}
+.hv-tubo{position:absolute;left:0;pointer-events:none;z-index:2;border:1px solid rgba(var(--hv-rgb),.50);
   transition:transform .38s var(--hv-ease),width .38s var(--hv-ease)}
-.hv-tubo::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:48%;height:3px;border-radius:999px;background:var(--hv-accent-2);box-shadow:0 0 14px 2px rgba(var(--hv-rgb),.9)}
+.hv-tubo::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);border-radius:999px;}
 .hv-dock li{position:relative;z-index:3;display:flex}
 .hv-dock li+li::before{content:"";position:absolute;left:-3px;top:22%;height:56%;width:1px;background:var(--hv-border)}
-.hv-dock a{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:12px;text-decoration:none;color:var(--hv-text-2);transition:color .25s var(--hv-ease)}
+.hv-dock a{display:flex;align-items:center;width:100%;text-decoration:none;color:var(--hv-text-2);transition:color .25s var(--hv-ease)}
 .hv-dock a.on,.hv-dock a:hover{color:#fff}
 .hv-dock a:focus-visible{outline:2px solid var(--hv-accent-2);outline-offset:-2px}
-.hv-ico{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(238,242,245,.06);border:1px solid var(--hv-border);color:var(--hv-text-2);
+.hv-ico{flex:none;display:grid;place-items:center;background:rgba(238,242,245,.06);border:1px solid var(--hv-border);color:var(--hv-text-2);
   transition:background-color .25s var(--hv-ease),border-color .25s var(--hv-ease),color .25s var(--hv-ease),box-shadow .25s var(--hv-ease)}
-.hv-ico svg{width:18px;height:18px}
-.hv-dock a.on .hv-ico,.hv-dock a:hover .hv-ico{background:var(--hv-accent);border-color:var(--hv-accent-2);color:#080c10;box-shadow:0 0 18px rgba(var(--hv-rgb),.55)}
 .hv-txt{display:flex;flex-direction:column;gap:2px;text-align:left}
-.hv-txt strong{font-size:14px;font-weight:600}
-.hv-txt small{font-size:11.5px;color:var(--hv-text-3)}
+.hv-txt strong{font-weight:600}
+.hv-txt small{color:var(--hv-text-3)}
 .hv-dock a.on small,.hv-dock a:hover small{color:var(--hv-text-2)}
 .hv-flecha{margin-left:auto;font-size:13px;color:var(--hv-text-3)}
 .hv-dock a.on .hv-flecha,.hv-dock a:hover .hv-flecha{color:var(--hv-accent-2)}
@@ -81,22 +76,67 @@
 @keyframes hvRayo{to{transform:rotate(360deg)}}
 @keyframes hvFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
-/* Navbar: píldora flotante glass (escritorio) */
+/* Navbar: píldora flotante glass con riel centrado tipo dial en verde lima (escritorio) */
 @media (min-width:900px){
   .cabecera{inset:16px 0 auto 0}
-  .cabecera-in,.con-scroll .cabecera-in{width:min(920px,calc(100% - 48px));max-width:none;margin-inline:auto;padding:10px 14px 10px 22px;border-radius:999px;
-    border:1px solid rgba(238,242,245,.16);background:rgba(14,19,25,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:none;justify-content:space-between}
-  .con-scroll .cabecera-in{background:rgba(14,19,25,.9)}
-  .cabecera .marca-logo{height:34px}
-  .cabecera .menu-lista a{font-family:"Inter",sans-serif;font-size:13.5px;font-weight:500}
-  .nav-cta{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:rgba(147,192,47,.16);border:1px solid rgba(147,192,47,.42);
+  .cabecera-in,.con-scroll .cabecera-in{width:min(960px,calc(100% - 48px));max-width:none;margin-inline:auto;padding:6px 8px 6px 20px;border-radius:999px;
+    border:1px solid rgba(238,242,245,.16);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:none;justify-content:space-between;gap:14px}
+  .cabecera .marca{min-height:36px;margin-right:0;flex:none;position:relative;z-index:3}
+  .cabecera .marca-logo{height:32px}
+  .cabecera .menu{flex:1 1 auto;min-width:0;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;padding-block:2px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+  .cabecera .menu-lista{position:relative;display:inline-flex;align-items:center;gap:4px;
+    transform:translate3d(var(--dial-x,0px),0,0);transition:transform .56s cubic-bezier(.22,1,.36,1);will-change:transform}
+  .cabecera .menu-lista li{position:relative;z-index:1;display:flex}
+  .cabecera .menu-lista li.menu-pill{position:absolute;left:0;top:50%;z-index:0;display:block;width:var(--pill-w,0px);height:34px;border-radius:999px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(166,210,63,.20),rgba(147,192,47,.09));border:1px solid rgba(178,228,66,.52);
+    box-shadow:0 6px 20px -6px rgba(147,192,47,.42),inset 0 1px 0 rgba(255,255,255,.14);
+    opacity:var(--pill-o,0);transform:translate3d(var(--pill-x,0px),-50%,0);
+    transition:transform .52s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),opacity .26s ease}
+  .cabecera .menu-lista li.menu-pill::before{content:"";position:absolute;top:-1.5px;left:50%;transform:translateX(-50%);width:24px;height:2px;border-radius:999px;
+    background:#c5f255;box-shadow:0 0 10px rgba(197,242,85,.75)}
+  .cabecera .menu-lista li.menu-pill.sin-trans{transition:none!important}
+  .cabecera .menu-lista a{min-height:36px;padding:0 15px;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+    white-space:nowrap;color:var(--hv-text-2);background:transparent;box-shadow:none;transition:color .28s ease,background-color .22s ease}
+  .cabecera .menu-lista.en-seccion a:not([aria-current="true"]){color:rgba(238,241,233,.44)}
+  .cabecera .menu-lista a:hover:not([aria-current="true"]){color:#eef1e9;background:rgba(238,241,233,.06)}
+  .cabecera .menu-lista a[aria-current="true"]{color:#c5f255;background:transparent;box-shadow:none;text-shadow:0 0 18px rgba(166,210,63,.32)}
+  .nav-cta{flex:none;position:relative;z-index:3;display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;background:rgba(147,192,47,.16);border:1px solid rgba(147,192,47,.42);
     color:#fff;font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
   .nav-cta:focus-visible{outline:2px solid #a6d23f;outline-offset:3px}
 }
-@media (max-width:899px){.nav-cta{display:none}.hv-dock{grid-template-columns:1fr 1fr}}
+@media (max-width:899px){
+  .nav-cta,.cabecera .menu-pill{display:none!important}
+  .cabecera .menu-lista a[aria-current="true"]{color:#b8e64c;background:transparent;box-shadow:none;font-weight:700}
+  .hv-dock{grid-template-columns:1fr 1fr}
+}
 
 /* El botón flotante de WhatsApp tapaba el extremo del dock: en escritorio aparece recién al bajar (el hero ya tiene sus botones) */
 @media (min-width:900px){
   html:not(.con-scroll) .wa-flotante{opacity:0;pointer-events:none;visibility:hidden}
   .wa-flotante{transition:opacity .3s ease,visibility .3s}
 }
+
+/* Dock más delgado y del mismo ancho que la barra de navegación; tonos negros neutros (sin azul) */
+.hv-dock{max-width:920px;gap:4px;border-radius:16px;background:rgba(14,15,14,.86);}
+.hv-dock::after{inset:1.5px;border-radius:14.5px;}
+.hv-tubo{border-radius:11px}
+.hv-dock a{gap:10px;border-radius:11px}
+.hv-ico{width:28px;height:28px;border-radius:8px}
+.hv-ico svg{width:15px;height:15px}
+.hv-txt strong{font-size:13.5px}
+.hv-txt small{font-size:11px}
+@media (min-width:900px){
+  .cabecera-in,.con-scroll .cabecera-in{background:rgba(14,15,14,.8)}
+  .con-scroll .cabecera-in{background:rgba(14,15,14,.92)}
+}
+.hv-dock{padding:4px}.hv-tubo{top:4px;height:calc(100% - 8px)}.hv-dock a{padding:5px 12px}
+
+/* Menos neón en el dock: rayo del borde apenas visible, pastilla y luz superior suaves, ícono activo sin resplandor */
+.hv-dock{border-color:rgba(238,241,233,.12);box-shadow:0 20px 50px -16px rgba(0,0,0,.9)}
+.hv-dock::before{background:conic-gradient(from 0deg,transparent 0deg 300deg,rgba(166,210,63,.08) 325deg,rgba(166,210,63,.32) 348deg,transparent 360deg)}
+.hv-dock::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--hv-rgb),.06),transparent 68%),linear-gradient(180deg,rgba(20,20,20,.97) 0%,rgba(10,10,10,.98) 100%)}
+.hv-tubo{background:rgba(238,241,233,.05);border-color:rgba(166,210,63,.28)}
+.hv-tubo::before{width:36%;height:2px;background:rgba(166,210,63,.8);box-shadow:none}
+.hv-dock a.on .hv-ico,.hv-dock a:hover .hv-ico{background:rgba(147,192,47,.16);border-color:rgba(147,192,47,.38);color:var(--hv-accent-2);box-shadow:none}

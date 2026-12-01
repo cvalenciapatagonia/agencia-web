@@ -1,6 +1,6 @@
-/* Hero: el notebook muestra UNA animación breve (la web de la constructora: se completa el formulario y se confirma la solicitud) y queda en reposo
-   con el formulario completo. También entra el texto del hero, una sola vez. Solo transform y opacity; el scroll de la página queda libre.
-   Con «reducir movimiento» el notebook queda directamente en reposo. Todas las clases del notebook llevan el prefijo hs-. */
+/* Hero: entrada del texto (una vez) y transición hacia Servicios con GSAP + ScrollTrigger (escritorio y con movimiento permitido):
+   el hero queda fijo y se oscurece mientras sube Servicios; luego el encabezado de Servicios queda fijo mientras aparecen los 6 logos
+   conectados y se esfuma dando paso a las tarjetas. Solo transform y opacity; sin inercia propia (Lenis ya suaviza). */
 (function () {
   'use strict';
   var raiz = document.documentElement;
@@ -29,66 +29,204 @@
       tl.to(heroSec.querySelector('.hero-texto'), { y: -40, opacity: 0, ease: 'power1.in', duration: 0.7 }, 0)
         .to(heroSec.querySelector('.hv-fondo'), { scale: 0.97, ease: 'none', duration: 1 }, 0)
         .fromTo(velo, { opacity: 0 }, { opacity: 0.9, ease: 'power1.inOut', duration: 1 }, 0)
-        .fromTo(servicios, { '--borde': 0 }, { '--borde': 1, ease: 'power1.out', duration: 0.35 }, 0);   // el borde difuso de Servicios nace al empezar a subir
-      return function () { fijo.kill(); velo.remove(); };
+        .fromTo(servicios, { '--borde': 0 }, { '--borde': 1, ease: 'power1.out', duration: 0.35 }, 0);
+      // Portada de Servicios (100svh, tamaño hero):
+      // 1) Al subir sobre el hero se asienta SOLO el título.
+      // 2) Luego la portada queda fija mientras aparecen uno a uno los 6 logos originales (sin fondo ni nombre),
+      //    cada uno conectándose con el título, luego se conectan entre sí y finalmente todo se esfuma dando paso a las cards.
+      var cab = servicios.querySelector('.seccion-cab'), listaSrv = servicios.querySelector('.srv-lista');
+      var cabIn = null, orb = null, tlCab = null, trazarRed = null;
+      if (cab) {
+        cabIn = document.createElement('div');
+        cabIn.className = 'seccion-cab-in';
+        while (cab.firstChild) cabIn.appendChild(cab.firstChild);
+        cab.appendChild(cabIn);
+
+        var partes = cabIn.querySelectorAll('.etiqueta, h2, .seccion-intro');
+        tl.fromTo(partes, { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out', immediateRender: true }, 0.38);
+
+        // 6 logos originales en orden circular exacto (GBP → Google → Maps → Gemini → Claude → ChatGPT)
+        // Ángulos en radianes sobre una elipse perfecta alrededor del título para que todos los puntos se unan sin cabos sueltos
+        var LOGOS_ORB = [
+          { src: 'assets/img/logos/gbp.svg',         ang: -2.48, col: '#4285F4', glow: 'rgba(66,133,244,.45)' },
+          { src: 'assets/img/logos/google.svg',      ang:  3.14159, col: '#EA4335', glow: 'rgba(66,133,244,.42)' },
+          { src: 'assets/img/logos/google-maps.svg', ang:  2.48, col: '#34A853', glow: 'rgba(52,168,83,.45)' },
+          { src: 'assets/img/logos/gemini.svg',      ang:  0.66, col: '#8B72E8', glow: 'rgba(139,114,232,.50)' },
+          { src: 'assets/img/logos/claude.svg',      ang:  0,    col: '#D97757', glow: 'rgba(217,119,87,.48)' },
+          { src: 'assets/img/logos/chatgpt.svg',     ang: -0.66, col: '#E8ECE6', glow: 'rgba(255,255,255,.32)', inv: true }
+        ];
+        // Orden de aparición: izquierda arriba→abajo (0,1,2) y luego derecha arriba→abajo (5,4,3)
+        var ORDEN_AP = [0, 1, 2, 5, 4, 3];
+
+        var NS = 'http://www.w3.org/2000/svg';
+        orb = document.createElement('div');
+        orb.className = 'srv-orb';
+        orb.setAttribute('aria-hidden', 'true');
+
+        var svgNet = document.createElementNS(NS, 'svg');
+        svgNet.setAttribute('class', 'srv-orb-net');
+        var defs = document.createElementNS(NS, 'defs');
+        svgNet.appendChild(defs);
+        orb.appendChild(svgNet);
+
+        function crearGrad(id, c1, o1, c2, o2) {
+          var g = document.createElementNS(NS, 'linearGradient');
+          g.setAttribute('id', id);
+          g.setAttribute('gradientUnits', 'userSpaceOnUse');
+          var s1 = document.createElementNS(NS, 'stop'); s1.setAttribute('offset', '0%'); s1.setAttribute('stop-color', c1); s1.setAttribute('stop-opacity', o1);
+          var s2 = document.createElementNS(NS, 'stop'); s2.setAttribute('offset', '100%'); s2.setAttribute('stop-color', c2); s2.setAttribute('stop-opacity', o2);
+          g.appendChild(s1); g.appendChild(s2); defs.appendChild(g);
+          return g;
+        }
+        function crearTrazo(cls, strokeUrl) {
+          var p = document.createElementNS(NS, 'path');
+          p.setAttribute('class', cls);
+          p.setAttribute('pathLength', '1');
+          if (strokeUrl) p.setAttribute('stroke', 'url(#' + strokeUrl + ')');
+          p.style.strokeDasharray = '1';
+          p.style.strokeDashoffset = '1';
+          svgNet.appendChild(p);
+          return p;
+        }
+
+        // 1) Trazos radiales (logo i → nodo interior i) + doble nodo luminoso muy sutil en la llegada
+        var rads = LOGOS_ORB.map(function (lg, idx) {
+          var gid = 'orb-rad-g-' + idx;
+          var grad = crearGrad(gid, lg.col, '0.38', '#a6d23f', '0.32');
+          var path = crearTrazo('srv-orb-rad', gid);
+          var grp = document.createElementNS(NS, 'g');
+          var halo = document.createElementNS(NS, 'circle'); halo.setAttribute('r', '5'); halo.setAttribute('class', 'srv-orb-halo');
+          var dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '1.9'); dot.setAttribute('class', 'srv-orb-dot');
+          grp.appendChild(halo); grp.appendChild(dot); svgNet.appendChild(grp);
+          return { path: path, grad: grad, grp: grp, halo: halo, dot: dot };
+        });
+
+        // 2) Anillo exterior cerrado (conecta los 6 logos entre sí: 0→1→2→3→4→5→0)
+        var anilloExt = LOGOS_ORB.map(function (lg, idx) {
+          var next = LOGOS_ORB[(idx + 1) % 6], gid = 'orb-ext-g-' + idx;
+          var grad = crearGrad(gid, lg.col, '0.48', next.col, '0.48');
+          return { path: crearTrazo('srv-orb-ring', gid), grad: grad };
+        });
+
+        // 3) Anillo interior cerrado (conecta los 6 nodos alrededor del título: t0→t1→t2→t3→t4→t5→t0)
+        var anilloInt = LOGOS_ORB.map(function () {
+          return crearTrazo('srv-orb-inner');
+        });
+
+        // 4) 6 logos originales puros (sin fondo ni nombre)
+        var orbItems = LOGOS_ORB.map(function (lg) {
+          var el = document.createElement('div');
+          el.className = 'srv-orb-item' + (lg.inv ? ' srv-orb-item--inv' : '');
+          el.style.setProperty('--og', lg.glow);
+          el.innerHTML = '<img src="' + lg.src + '" alt="" decoding="async">';
+          orb.appendChild(el);
+          return el;
+        });
+        cab.insertBefore(orb, cabIn);
+
+        // Curva cúbica suave sobre una elipse (tangente geométrica exacta entre ángulo a1 y a2)
+        function arcoElipse(cx, cy, rx, ry, a1, a2) {
+          var da = a2 - a1;
+          while (da > Math.PI) da -= Math.PI * 2;
+          while (da < -Math.PI) da += Math.PI * 2;
+          var k = (4 / 3) * Math.tan(da / 4);
+          var c1 = Math.cos(a1), s1 = Math.sin(a1), c2 = Math.cos(a2), s2 = Math.sin(a2);
+          var x1 = cx + rx * c1, y1 = cy + ry * s1;
+          var x2 = cx + rx * c2, y2 = cy + ry * s2;
+          var cp1x = x1 - k * rx * s1, cp1y = y1 + k * ry * c1;
+          var cp2x = x2 + k * rx * s2, cp2y = y2 - k * ry * c2;
+          return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+            ' C ' + cp1x.toFixed(1) + ' ' + cp1y.toFixed(1) + ' ' + cp2x.toFixed(1) + ' ' + cp2y.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+        }
+
+        // Recalcula todas las coordenadas en píxeles reales de `cab` para unión exacta en todos los puntos
+        trazarRed = function () {
+          var W = cab.clientWidth || 1200, H = cab.clientHeight || 720;
+          svgNet.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+          var cx = W * 0.5, cy = H * 0.52;
+          var rxOut = Math.min(W * 0.455, 560), ryOut = Math.min(H * 0.39, 295);
+          var rxIn  = Math.min(W * 0.365, 445), ryIn  = Math.min(H * 0.30, 222);
+
+          var ptsOut = [], ptsIn = [];
+          LOGOS_ORB.forEach(function (lg, i) {
+            var ca = Math.cos(lg.ang), sa = Math.sin(lg.ang);
+            var xo = cx + rxOut * ca, yo = cy + ryOut * sa;
+            var xi = cx + rxIn  * ca, yi = cy + ryIn  * sa;
+            ptsOut.push({ x: xo, y: yo });
+            ptsIn.push({ x: xi, y: yi });
+            orbItems[i].style.setProperty('--ox', xo.toFixed(1) + 'px');
+            orbItems[i].style.setProperty('--oy', yo.toFixed(1) + 'px');
+
+            // Radial suave del centro exacto del logo al nodo interior exacto
+            var mx = (xo + xi) * 0.5, my = (yo + yi) * 0.5;
+            rads[i].path.setAttribute('d', 'M ' + xo.toFixed(1) + ' ' + yo.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + yo.toFixed(1) + ' ' + xi.toFixed(1) + ' ' + yi.toFixed(1));
+            rads[i].grad.setAttribute('x1', xo.toFixed(1)); rads[i].grad.setAttribute('y1', yo.toFixed(1));
+            rads[i].grad.setAttribute('x2', xi.toFixed(1)); rads[i].grad.setAttribute('y2', yi.toFixed(1));
+            rads[i].halo.setAttribute('cx', xi.toFixed(1)); rads[i].halo.setAttribute('cy', yi.toFixed(1));
+            rads[i].dot.setAttribute('cx', xi.toFixed(1));  rads[i].dot.setAttribute('cy', yi.toFixed(1));
+          });
+
+          // Anillo exterior e interior: arcos elípticos exactos uniendo cada nodo con el siguiente
+          for (var i = 0; i < 6; i++) {
+            var j = (i + 1) % 6;
+            anilloExt[i].path.setAttribute('d', arcoElipse(cx, cy, rxOut, ryOut, LOGOS_ORB[i].ang, LOGOS_ORB[j].ang));
+            anilloExt[i].grad.setAttribute('x1', ptsOut[i].x.toFixed(1)); anilloExt[i].grad.setAttribute('y1', ptsOut[i].y.toFixed(1));
+            anilloExt[i].grad.setAttribute('x2', ptsOut[j].x.toFixed(1)); anilloExt[i].grad.setAttribute('y2', ptsOut[j].y.toFixed(1));
+            anilloInt[i].setAttribute('d', arcoElipse(cx, cy, rxIn, ryIn, LOGOS_ORB[i].ang, LOGOS_ORB[j].ang));
+          }
+        };
+        trazarRed();
+        window.addEventListener('resize', trazarRed);
+
+        // Estado inicial oculto mientras se asienta el título
+        gsap.set(orbItems, { opacity: 0, scale: 0.6 });
+        gsap.set(rads.map(function (r) { return r.grp; }), { opacity: 0, scale: 0, transformOrigin: 'center center' });
+
+        if (listaSrv) {
+          tlCab = gsap.timeline({
+            scrollTrigger: {
+              trigger: cab,
+              start: 'top top',
+              end: '+=240%',
+              pin: true,
+              pinSpacing: true,
+              scrub: true,
+              invalidateOnRefresh: true,
+              onRefresh: trazarRed
+            }
+          });
+          // Respiro inicial (0.00 → 0.10): el título queda asentado y legible solo antes de que empiecen los logos
+          // Acto 1 (0.10 → 0.48): aparecen los 6 logos UNO A UNO y cada uno traza su conexión exacta al nodo interior
+          ORDEN_AP.forEach(function (idx, paso) {
+            var t0 = 0.10 + paso * 0.062;
+            tlCab.to(orbItems[idx], { opacity: 1, scale: 1, duration: 0.072, ease: 'power2.out' }, t0)
+                 .to(rads[idx].path, { strokeDashoffset: 0, duration: 0.082, ease: 'power1.inOut' }, t0 + 0.022)
+                 .to(rads[idx].grp, { opacity: 1, scale: 1, duration: 0.04, ease: 'power2.out' }, t0 + 0.09);
+          });
+          // Acto 2 (0.50 → 0.66): se cierran el anillo exterior (logos entre sí) y el anillo interior (nodos unidos)
+          anilloExt.forEach(function (an, idx) {
+            tlCab.to(an.path, { strokeDashoffset: 0, duration: 0.13, ease: 'power1.inOut' }, 0.50 + idx * 0.015);
+          });
+          anilloInt.forEach(function (p, idx) {
+            tlCab.to(p, { strokeDashoffset: 0, duration: 0.13, ease: 'power1.inOut' }, 0.53 + idx * 0.014);
+          });
+          // Pausa de lectura amplia (0.66 → 0.84): toda la constelación cerrada queda armada y legible
+          // Acto 3 (0.84 → 1.00): todo se esfuma suavemente dando paso a las tarjetas
+          tlCab.to(orb, { scale: 1.08, opacity: 0, duration: 0.15, ease: 'power1.in' }, 0.84)
+               .to(cabIn, { y: -36, scale: 0.96, opacity: 0, duration: 0.16, ease: 'power1.in' }, 0.84);
+        }
+      }
+      return function () {
+        fijo.kill(); velo.remove();
+        if (trazarRed) window.removeEventListener('resize', trazarRed);
+        if (tlCab && tlCab.scrollTrigger) tlCab.scrollTrigger.kill();
+        if (orb) orb.remove();
+        if (cab && cabIn) {
+          gsap.set(cabIn.querySelectorAll('.etiqueta, h2, .seccion-intro'), { clearProps: 'opacity,transform' });
+          while (cabIn.firstChild) cab.insertBefore(cabIn.firstChild, cabIn);
+          cabIn.remove();
+        }
+      };
     });
   }
-
-  var esc = document.querySelector('.hs-hero .hs-esc'), pc = document.querySelector('.hs-hero .hs-pc');
-  if (!esc || !pc) return;
-  // Vidrio del notebook en fracciones de la foto: sup-izq, sup-der, inf-izq, inf-der.
-  var VIDRIO = [[.6511, .3914], [.9275, .3696], [.617, .7002], [.9028, .7214]];
-
-  function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
-  function mm(a, b) { var c = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) { var s = 0; for (var k = 0; k < 3; k++) s += a[3*i+k] * b[3*k+j]; c[3*i+j] = s; } return c; }
-  function mv(m, v) { return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]; }
-  function base(p) { var m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; var v = mv(adj(m), [p[3][0], p[3][1], 1]); return mm(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); }
-  function proyectar() {
-    var w = esc.clientWidth, h = esc.clientHeight;
-    var t = mm(base(VIDRIO.map(function (p) { return [p[0] * w, p[1] * h]; })), adj(base([[0, 0], [1512, 0], [0, 982], [1512, 982]])));
-    for (var i = 0; i < 9; i++) t[i] /= t[8];
-    pc.style.transform = 'matrix3d(' + [t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, t[8]].join(',') + ')';
-    pc.classList.add('proyectada');
-  }
-  proyectar();
-  window.addEventListener('resize', proyectar);
-  if (!gsap) return;
-
-  var $ = function (s) { return document.querySelector('.hs-hero ' + s); };
-  var ESC = 1512 / 1024, TOPE = 114, BAJA = 1400;   // escala de la captura, alto del Chrome y cuánto baja la página
-  var lienzo = $('.hs-lienzo'), campos = Array.prototype.slice.call(document.querySelectorAll('.hs-hero .hs-campo'));
-  var cursor = $('.hs-cursor'), clic = $('.hs-clic'), modal = $('.hs-modal[data-m="0"]');
-  gsap.set(lienzo, { scale: ESC });
-
-  // Estado de reposo: la página baja hasta el formulario, ya completo, sin cursor ni confirmación
-  function reposo() {
-    gsap.set(lienzo, { y: -BAJA });
-    gsap.set(campos, { clipPath: 'inset(0 0% 0 0)' });
-    gsap.set(modal, { autoAlpha: 0 });
-    gsap.set(cursor, { opacity: 0 });
-  }
-  if (reducido) { reposo(); return; }
-
-  var enviar = { x: 158 * ESC, y: TOPE + 1406 * ESC - BAJA };
-  var tl = gsap.timeline({ paused: true });
-  tl.set(lienzo, { y: 0 }, 0)
-    .set(campos, { clipPath: 'inset(0 100% 0 0)' }, 0)
-    .set(modal, { autoAlpha: 0 }, 0)
-    .set(cursor, { x: 1040, y: 640, opacity: 0, scale: 1 }, 0)
-    .to(lienzo, { y: -BAJA, duration: 1.4, ease: 'power2.inOut' }, 0.4)
-    .to(cursor, { opacity: 1, duration: 0.2 }, 1.7)
-    .to(campos, { clipPath: 'inset(0 0% 0 0)', duration: 0.28, ease: 'steps(10)', stagger: 0.24 }, 1.9)
-    .to(cursor, { x: enviar.x, y: enviar.y, duration: 0.55, ease: 'power2.inOut' }, 3.2)
-    .to(cursor, { scale: 0.85, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: '0 0' }, 3.8)
-    .fromTo(clic, { x: enviar.x, y: enviar.y, scale: 0, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.4, ease: 'power2.out', immediateRender: false }, 3.8)
-    .to(modal, { autoAlpha: 1, duration: 0.2 }, 3.95)
-    .fromTo(modal.firstElementChild, { scale: 0.95, y: 12 }, { scale: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 3.95)
-    .to(modal, { autoAlpha: 0, duration: 0.3 }, 5.4)
-    .to(cursor, { opacity: 0, duration: 0.3 }, 5.4);
-
-  // Arranca cuando la foto y la captura ya cargaron; una sola vez, y queda en reposo
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.hs-hero .hs-lienzo img, .hs-hero .hs-esc > img')), faltan = imgs.length;
-  function listo() { if (--faltan <= 0) tl.play(); }
-  imgs.forEach(function (i) { if (i.complete) listo(); else i.addEventListener('load', listo); });
-  if (!imgs.length) tl.play();
 })();

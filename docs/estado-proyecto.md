@@ -1,4 +1,109 @@
-# Estado del proyecto · 2026-11-18
+# Estado del proyecto · 2026-12-01
+
+## Estado al 2026-12-01 · AIZEN oscuro (leer primero)
+
+Todo lo que viene después de esta sección es historia (versión clara, relato, marca KAI) y **no describe la página actual**.
+
+**Dónde se trabaja** (desde el 2026-12-01; el usuario dijo: «trabajaremos la rama de pruebas como el main»)
+- La rama `prueba-hero-anti-generico` se trabaja **como main**: carpeta `C:\dev\Personales\Agencia_web-oscuro`, `node servidor.mjs 5184` → http://localhost:5184/.
+  Los cambios se hacen directamente aquí. **Todo sin commit.**
+- **Arquitectura (2026-12-01, definida por el usuario)**: `sitio/` (lo que se publica) contiene solo `index.html`, `css/`, `js/` y `assets/`,
+  sin estilos ni scripts dentro del HTML (ver `CLAUDE.md`). Las 12 páginas de prueba, sus estilos y scripts, los bocetos y los archivos sin uso
+  pasaron a `laboratorio/` (misma estructura, con copia de los archivos del sitio que usan) → `node servidor.mjs 5185 laboratorio`.
+  Respaldo previo: `…\scratchpad\respaldo-arquitectura\`.
+- **Otra sesión cambió el sitio el 2026-12-01 entre 12:39 y 14:03**: `servicios.js` (rev-20), `secciones.css`, `servicios-demos.css`,
+  `hero-v2.css` y `main.js`; además reemplazó y reactivó las fotos `srv-foto-*.jpg`. Lo de abajo sobre Servicios puede estar desactualizado.
+  Desde esos cambios, el menú «Servicios» lleva directo a la primera tarjeta, sin pasar por la órbita (es intencional según el código). La batería UX ya lo espera así.
+- La rama `main` (carpeta `C:\dev\Personales\Agencia_web`, puerto 5181) está en el mismo commit, 02b1f96. Queda como la última versión guardada y solo se toca si el usuario lo pide.
+
+**Página actual (`sitio/index.html`)**
+1. **Hero v2** (`#inicio`; `css/hero-v2.css`, `js/hero.js`, `js/hero-dock.js`): foto de fondo desaturada con velo negro neutro al 80 % y viñeta,
+   texto centrado, navbar píldora de 50 px y dock de servicios de 920 px (pastilla tipo «tubelight» y foco que sigue al cursor). El dock enlaza a `#srv-…`.
+2. **Transición hero → Servicios** con GSAP: el hero queda fijo y se oscurece mientras sube Servicios.
+3. **Servicios** (`#servicios`; `js/servicios.js`, `css/secciones.css`, `css/servicios-demos.css`, `css/hero-notebook.css`):
+   - Encabezado fijado (+240 %, 2,4 pantallas) con la órbita de 6 logos conectados (`js/hero.js`).
+   - Escenario fijado de 7 pantallas (`PANTALLAS` en `servicios.js`, 5.040 px a 720 de alto; `tlMaster`): 4 tarjetas suben, se apilan y cada una reproduce
+     su demo (web, apps, SEO y automatización) en un Chrome de macOS o un iPhone simulados, unas 1,5 pantallas por tarjeta. **Sin limitador de velocidad**:
+     el scroll es libre y las demos van ligadas a él (`scrub: true`).
+   - Al terminar, el acordeón queda **quieto 0,8 pantallas (respiro final con las tiras ya presionables)** y luego `terminar()` lo suelta como una **sección
+     normal de la página**: arma la fila tipo acordeón (tiras con `aria-expanded`), quita el espaciador del pin (la página pasa de 15.508 a 10.468 px)
+     y compensa el scroll. **Nada lo cubre ni lo desvanece**: Proyectos viene después en el flujo normal (ya no hay velo ni salida con transform).
+     En la fila, «Reproducir» expande la tarjeta y repite su demo; se cierra con ✕, con Escape o sola al terminar.
+4. **Proyectos** (`#proyectos`): 3 reales, al2construcciones.cl, dominseg.cl y cristianvalencia.cl (capturas `proyecto-*.webp`).
+5. `#proceso`, `#nosotros`, `#despues`, `#cotizacion`, `#preguntas` y `#contacto` (el formulario abre WhatsApp con el mensaje; número en `js/config.js`).
+- Orden del CSS (importa): lenis, base, demos, hero-notebook, refinamientos, movil, oscuro, secciones, servicios-demos, hero-v2.
+  JS: gsap, ScrollTrigger, SplitText, lenis, suave, config, main, hero, servicios, hero-dock, encabezados.
+- Tipografía: `--serif` Plus Jakarta Sans y `--sans` Inter. Paleta negra neutra (#0a0a0a, #0f0f0f, #151515, #1b1b1b) con grano fijo en `body::after`.
+
+**Revisión de código del 2026-12-01 (hecha y verificada)**
+- *Hero en negro al volver arriba*: la salida hacia Proyectos creaba un pin después de la carga y ScrollTrigger lo recalculaba todo, midiendo mal el pin
+  del hero. Ahora la salida es un transform con scrub, sin pin, y el pin del escenario se elimina con `stMaster.kill(true, true)`.
+- *«Reproducir» no animaba*: la línea de tiempo quedaba huérfana al sacarla de `tlMaster`. Ahora se agrega a `gsap.globalTimeline`.
+- *Enlaces del dock y del menú quedaban cortos*: el limitador reescribía el destino (ya eliminado). `alClicAncla` lleva cada `#srv-…` al momento de su
+  tarjeta (`inicioT`). Si la página se acorta a mitad del salto, este se reanuda hacia el destino.
+- *Logo*: `stopPropagation`, porque Lenis también saltaba a `#inicio`.
+- *Tarjeta expandida*: botón ✕ (`.srv-cerrar`), Escape y manejo del foco. Si se cierra a mitad, queda el cuadro final.
+- *Encabezados*: `main.js` ya no anima `.seccion-cab`, porque ya lo hace GSAP en `encabezados.js`.
+- *Regla 2*: `scrub: true` en el hero, la órbita, el escenario y la salida (antes 0,5–1,0, que era inercia sobre Lenis).
+  Los `resize` falsos se cambiaron por el evento `servicios:reescalar`.
+- *Eliminado*: ≈150 reglas CSS sin elementos y 103 declaraciones pisadas (CSS 119.761 → 100.384 bytes), 6 íconos sin uso del sprite y código JS muerto.
+  Comparados los estilos computados de 2.574 elementos: sin diferencias. Versiones de caché: `?v=rev-1` (`servicios.js?v=rev-7`).
+- *Verificado*: la batería UX (`qa.py cierre`, Playwright 1280×720) dio 0 fallas. Cubre botones, menú, dock, tiras, reproducir/cerrar, ida y vuelta
+  del scroll en cada tramo, formulario, teclado y movimiento reducido. fps en Chrome sin ventana: hero→Servicios 32–53, escenario 19–26 y
+  fila→final 32–33, iguales a los de antes de la revisión.
+
+**Cambio de scroll en Servicios (2026-12-01, pedido por el usuario: «el acordeón se hace difícil de alcanzar y de permanecer»)**
+Decidido con las skills `scroll-world-storytelling` (no tomar la rueda; 0,7–1,8 pantallas por escena), `gsap-scrolltrigger`, `apple-design`
+(nunca bloquear la entrada; lo que desaparece debe volver por el mismo camino), `design-motion-principles` (lo que se revisita no se anima) y `ui-ux-pro-max`.
+- Se quitó el limitador de velocidad (`limitarScrollTarjetas`) y la salida hacia Proyectos (`montarSalidaAProyectos`, `.servicios-velo` y el
+  `#proyectos::before`). El título de Proyectos entra ahora con `encabezados.js`, como los demás.
+- Recorrido de Servicios: de ~15 a ~9,4 pantallas fijadas (órbita 320 % → 240 %; escenario 11,5 → 7 pantallas). Para ajustarlo: `PANTALLAS` y la
+  duración de la última interpolación vacía (`tlMaster.to({}, {duration: 8}…)`, el respiro final) en `servicios.js`; `end: '+=240%'` en `hero.js`.
+- `navegando` y el limitador ya no existen: queda `destinoNav` (menú y dock), que `terminar()` retoma si la página se acorta durante un salto;
+  se cancela con la rueda, el toque o a los 6 s.
+- Respaldo previo: `…\scratchpad\respaldo-scroll\`. Prueba nueva: `scroll_final.py` (final del acordeón, sin velo ni cubierta, clic durante el respiro, ritmo normal).
+
+**Tarjetas de Servicios (2026-12-01, después del scroll)**
+- Alto casi de pantalla completa: `--srv-h: clamp(520px, calc(100svh - 104px), 960px)` en `secciones.css` (de bajo la barra, ≈86 px, a ~18 px del borde).
+- Jerarquía del título: título `clamp(26px, min(3vw, 5vh), 52px)` (antes 24–40), descripción más chica y tenue (`#9fa59d`, hasta 16 px), más aire entre ambos,
+  y el ícono del servicio (el mismo de su tira) reemplaza a la barrita lima. Sin números ni colores por servicio (decisión con `frontend-design` y la paleta de un solo acento).
+- Hover en las tiras: se iluminan (`:has(.carta-abrir:hover)`, solo con mouse); abrir sigue siendo con clic o Enter (nada abre solo al pasar el mouse).
+
+- Transición órbita → tarjetas: sin tramo negro y **sin que la tarjeta suba** (el solape con subida se probó y no gustó). La órbita se esfuma animada y la
+  tarjeta 1 aparece con un fundido en su lugar: `medir()` pone `margin-top` negativo a la lista para que el escenario empiece justo donde termina la órbita
+  (`margenPin()`), y `tlMaster` anima la `opacity` de la lista de 0 a 1 en su primer segundo (~60 px). Sin pins nuevos; el escenario se adelantó ~650 px.
+
+- Probado y **descartado por el usuario**: tiras fijas a la derecha (la tarjeta abierta siempre a la izquierda). Quedó en la rama `prueba-tiras-fijas`
+  (carpeta `C:\dev\Personales\Agencia_web-tiras`, puerto 5186); se queda el acordeón actual. También se descartó abrir las tarjetas con solo pasar el mouse y
+  el solape con subida entre la órbita y las tarjetas. Un acordeón vertical solo se considera para móvil (etapa aparte).
+- Al subir desde el acordeón las tarjetas se quedan visibles (`gsap.set(lista, {opacity: 1})` tras `kill(true)` en `terminar()`).
+
+**Decisiones pendientes del usuario (no tocar sin su orden)**
+1. ¿Se siente bien el largo (7 pantallas el escenario, 2,4 la órbita)? Es la parte más sensible: ajustar con las constantes de arriba.
+2. Móvil (etapa aparte): el acordeón horizontal no funciona en pantallas angostas; ahí pasaría a vertical o a tarjetas. Falta ícono o «+» en las tiras (recomendación de `ui-ux-pro-max`).
+3. Foto final «Obsidian» de cada demo: la reactivó otra sesión (`FOTOS_FINALES` en `servicios.js`). Confirmar con el usuario si queda.
+4. `laboratorio/` (páginas de prueba, bocetos y archivos sin uso, ~32 MB): ¿se conserva, se borra o se guarda en git?
+   Ojo: las páginas de prueba pueden haber perdido estilos con la limpieza de CSS.
+5. Commit y paso a `main`.
+6. Rendimiento del escenario (19–26 fps sin GPU): medirlo en Chrome real.
+7. Etapa aparte, al final: versión móvil y optimización.
+
+**Herramientas de la sesión anterior** (carpeta temporal, puede borrarse al reiniciar):
+`C:\Users\cvale\AppData\Local\Temp\claude\4afb5a6e2ba9741d\1a36b293-e7aa-4702-b1e7-18a955db2181\scratchpad\`
+- `qa.py cierre` (batería UX completa), `qa_dock.py`, `fps_ab.py`, `estilos.py` + `comparar.py` (estilos antes/después), `css_muerto.py` y `css_limpiar.py`.
+- `deps.py` (qué archivos usa cada página) y `carga_check.py` (peticiones fallidas y errores de consola por página).
+- `respaldo-revision\`: copia de `index.html`, `css/` y `js/` previa a la revisión.
+
+**Lecciones técnicas (errores ya vistos)**
+- No crear pins de ScrollTrigger después de la carga: provocan un recálculo global que mide mal los pins anteriores.
+- Una línea de tiempo que se saca de su padre queda huérfana: agregarla a `gsap.globalTimeline`.
+- Lenis fija el destino de un ancla un cuadro después del clic (el limitador de velocidad, ya eliminado, chocaba con eso).
+- Al limpiar CSS, buscar las clases también en los JS: varias las crea el código (`fila-lista`, `srv--expandida`, `cartas--final`).
+
+**Preferencias del usuario** (además del `CLAUDE.md` y la memoria): ante preguntas, solo responder y esperar; ante órdenes claras, hacerlas
+completas y verificarlas con Playwright sin ventana. No abrir navegadores. No hacer commit ni push sin que lo pida.
+
+---
 
 > **Versión móvil: hero y servicios (2026-11-18)**: nuevo archivo `css/movil.css`, cargado **al final** (gana la cascada) y con todo
 > dentro de `@media (max-width:899px)`. Solo se adaptaron el hero y servicios; el resto sigue genérico.

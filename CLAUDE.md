@@ -23,19 +23,31 @@ Estado detallado y pendientes: `docs/estado-proyecto.md`.
    si existe una estándar. No apilar dos suavizados (Lenis ya suaviza: no agregar inercia propia encima).
 3. **Revisión antes de mostrar.** Toda animación o transición se revisa con `03-animacion-ui/review-animations`
    y se mide (fps) antes de presentarla. No mostrar versiones a medias.
-4. **Alcance.** Desde el 2026-11-30 la versión vigente y definitiva es **AIZEN (tema oscuro)** en la rama `main`
-   (carpeta `C:\dev\Personales\Agencia_web`). Las pruebas se hacen en ramas aparte (por ejemplo `prueba-hero-anti-generico`,
-   carpeta `C:\dev\Personales\Agencia_web-oscuro`) y pasan a `main` solo cuando el usuario lo pide. La antigua versión clara
+4. **Alcance.** Desde el 2026-12-01 la rama de pruebas **`prueba-hero-anti-generico` se trabaja como si fuera `main`**
+   (carpeta `C:\dev\Personales\Agencia_web-oscuro`, puerto 5184). Es la versión vigente de **AIZEN (tema oscuro)** y los
+   cambios se hacen directamente ahí. La rama `main` (carpeta `C:\dev\Personales\Agencia_web`, puerto 5181) quedó en la última
+   versión guardada y solo se toca si el usuario lo pide; commit y push, también solo cuando los pida. La antigua versión clara
    quedó reemplazada. La rama `video-fondo-negro` (carpeta `C:\dev\Personales\Agencia_web-video`) solo se toca si el usuario
    lo pide explícitamente. Cambiar solo lo pedido; antes de cambios de diseño grandes, explicar en corto y preguntar.
 5. **Revisión de diseño solo en escritorio**; móvil va al final, en etapa aparte.
 6. **Mostrar resultados**: NO abrir ningún navegador (ni Chrome ni el navegador interno). Al terminar, enviar una
    notificación y dejar el enlace clicable para que el usuario lo abra en Chrome, por ejemplo
-   [http://localhost:5181/](http://localhost:5181/). Para verificar y medir: Chrome sin ventana con Playwright.
+   [http://localhost:5184/](http://localhost:5184/). Para verificar y medir: Chrome sin ventana con Playwright.
+
+## Arquitectura (definida por el usuario el 2026-12-01)
+
+`sitio/` es lo que se publica (GitHub Pages, `.github/workflows/pages.yml`) y solo contiene:
+- `index.html`: estructura y contenido, sin estilos ni scripts escritos dentro. Los íconos van en el sprite SVG del inicio del `<body>`.
+- `css/`: los estilos. El orden de carga en `index.html` importa, porque los archivos posteriores sobrescriben a los anteriores.
+- `js/`: el comportamiento. `arranque.js` va en `<head>` y el resto al final del `<body>`; las librerías, en `js/vendor/`.
+- `assets/`: imágenes (`assets/img/`) y logos (`assets/img/logos/`).
+
+Pruebas, bocetos, referencias y archivos sin uso van en `laboratorio/`, fuera de lo publicado; nunca en `sitio/`.
 
 ## Servidores locales
 
-- Sitio vigente (`main`): `node servidor.mjs 5181` en `C:\dev\Personales\Agencia_web` → http://localhost:5181/
-- Rama de pruebas: `node servidor.mjs 5184` en `C:\dev\Personales\Agencia_web-oscuro` → http://localhost:5184/
+- **Sitio vigente** (rama `prueba-hero-anti-generico`, se trabaja como `main`): `node servidor.mjs 5184` en `C:\dev\Personales\Agencia_web-oscuro` → http://localhost:5184/
+- Laboratorio (páginas de prueba y bocetos): `node servidor.mjs 5185 laboratorio` en `C:\dev\Personales\Agencia_web-oscuro` → http://localhost:5185/
+- `main` (última versión guardada; solo si el usuario lo pide): `node servidor.mjs 5181` en `C:\dev\Personales\Agencia_web` → http://localhost:5181/
 - Versión con video (`video-fondo-negro`): `node servidor.mjs 5183` en `C:\dev\Personales\Agencia_web-video` → http://localhost:5183/
 

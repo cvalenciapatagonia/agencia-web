@@ -1,12 +1,13 @@
-// Servidor local sin dependencias para revisar el prototipo.
-// Uso: node servidor.mjs [puerto]   →   http://localhost:5181 (o el puerto indicado)
+// Servidor local sin dependencias para revisar el sitio.
+// Uso: node servidor.mjs [puerto] [carpeta]   →   http://localhost:5181 (o el puerto indicado)
+//   carpeta: la que se sirve; por defecto «sitio». Ejemplo: node servidor.mjs 5185 laboratorio
 // Responde peticiones por rangos, necesarias para adelantar o retroceder el video.
 import { createServer } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const raiz = resolve(fileURLToPath(new URL('./sitio', import.meta.url)));
+const raiz = resolve(fileURLToPath(new URL('./' + (process.argv[3] || 'sitio') + '/', import.meta.url)));
 const puerto = Number(process.argv[2]) || Number(process.env.PORT) || 5181;
 const tipos = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
